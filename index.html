@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JavaScript Sandbox</title>
+    <meta charset="UTF-8" />
+</head>
+
+<body>
+    <div id="app"></div>
+    <button class="buttonMetaLogin" style="
+        background-color: #1877f2;
+        border: 0;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        font-family: Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+        height: 40px;
+        padding: 0 24px;
+      ">
+        Login with Facebook
+    </button>
+
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+    <script defer>
+        document.addEventListener("DOMContentLoaded", () => {
+            const loginButton = document.querySelector(".buttonMetaLogin");
+            window.fbAsyncInit = function () {
+                FB.init({
+                    appId: "1286438319290636", // Replace with your Meta app ID
+                    autoLogAppEvents: true,
+                    xfbml: true,
+                    version: "v21.0", // Latest version when this doc was published
+                });
+            };
+
+            // Handle WhatsApp Embedded Signup
+            function launchEmbeddedSignup() {
+                console.log("clicked");
+                // Launch Facebook login
+                FB.login(
+                    function (response) {
+                        console.log(response);
+                        // Since you are using Twilio's APIs, you do not need to do anything with the response here.
+                    },
+                    {
+                        config_id: "1325697891987698",
+                        auth_type: "rerequest", // Avoids 'user is already logged' in errors if users click the button again before refreshing the page
+                        response_type: "code",
+                        override_default_response_type: true,
+                        extras: {
+                            sessionInfoVersion: 3, // Required to get WABA ID
+                            setup: {
+                                solutionID: "629960016155200", // This is the Partner Solution ID
+                            },
+                        },
+                    }
+                );
+            }
+
+            // Define session handler
+            const embeddedSignupInfoListener = (event) => {
+                if (!event.origin.endsWith("facebook.com")) return;
+                try {
+                    const data = JSON.parse(event.data);
+                    if (data.type === "WA_EMBEDDED_SIGNUP") {
+                        // if user finishes the Embedded Signup flow
+                        if (
+                            data.event === "FINISH" ||
+                            data.event === "FINISH_ONLY_WABA"
+                        ) {
+                            const { phone_number_id, waba_id } = data.data;
+                            console.log(
+                                "Phone number ID ",
+                                phone_number_id,
+                                " WhatsApp business account ID ",
+                                waba_id
+                            );
+
+                            // if user cancels the Embedded Signup flow
+                        } else if (data.event === "CANCEL") {
+                            const { current_step } = data.data;
+                            console.warn("Cancel at ", current_step);
+
+                            // if user reports an error during the Embedded Signup flow
+                        } else if (data.event === "ERROR") {
+                            const { error_message } = data.data;
+                            console.error("error ", error_message);
+                        }
+                    }
+                } catch {
+                    console.log("Non JSON Responses", event.data);
+                }
+            };
+
+            // Listen for Embedded Signup events
+            window.addEventListener("message", embeddedSignupInfoListener);
+
+            // When the user navigates away from the page, remove the event listener
+            window.addEventListener("beforeunload", () =>
+                window.removeEventListener("message", embeddedSignupInfoListener)
+            );
+
+            if (loginButton) {
+                loginButton.addEventListener("click", launchEmbeddedSignup);
+            }
+        });
+    </script>
+</body>
+
+</html>
