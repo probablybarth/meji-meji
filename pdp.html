@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail Page</title>
+    <link rel="stylesheet" href="pdp.css">
+    <link rel="stylesheet" href="navbar.css">
+    <script src="product-gallery.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-left desktop-only">
+            <span class="nav-item">Shop</span>
+            <span class="nav-item">Dairy</span>
+            <span class="nav-item">Gallery</span>
+          </div>
+          <div class="nav-left mobile-only">
+            <span class="nav-item">Menu</span>
+          </div>
+          
+          <div class="nav-center">
+            <img src="/mejimeji_logo.png" alt="Logo" class="nav-logo">
+          </div>
+          
+          <div class="nav-right desktop-only">
+            <span class="nav-item">search</span>
+            <span class="nav-item">Customer Service</span>
+            <span class="nav-item">USA | $</span>
+            <span class="nav-item">Cart | 0</span>
+          </div>
+          <div class="nav-right mobile-only">
+            <span class="nav-item">Cart | 0</span>
+          </div>
+        </div>
+    </nav>
+    <div class="pdp-container">
+        <!-- FIRST ROW: Product Info (Header) -->
+        <header class="pdp-row pdp-header">
+            <div class="header-content">
+                <div class="product-meta desktop-only">
+                    <h1 class="product-title">Black Star Jersey</h1>
+                    <span class="product-price">$120.00</span>
+                </div>
+                <div class="product-description">
+                    <p>Experience the ultimate comfort and style with our signature Black Star Jersey. Crafted from premium materials for a perfect fit. <button class="more-btn">more</button></p>
+                    
+                </div>
+            </div>
+        </header>
+
+        <!-- SECOND ROW: Image Gallery -->
+        <product-gallery class="pdp-row pdp-images">
+            <div class="image-container">
+                <img src="https://mejimeji.co/cdn/shop/files/66769e3395578e14434c7ffe_35.jpg?v=1771397006" alt="Black Star Jersey Front">
+            </div>
+            <div class="image-container">
+                <img src="https://mejimeji.co/cdn/shop/files/66769e33cc2102f74533ef50_33.jpg?v=1771397006" alt="Finger of God">
+            </div>
+            <div class="image-container">
+                <img src="https://mejimeji.co/cdn/shop/files/66769e33cc2102f74533ef50_33.jpg?v=1771397006" alt="Sisi Ologe">
+            </div>
+        </product-gallery>
+
+        <!-- THIRD ROW: Variants (Footer) -->
+        <footer class="pdp-row pdp-footer">
+            <div class="footer-content">
+                <!-- Mobile Only Title/Price grouped with variants -->
+                <div class="product-meta mobile-only">
+                    <h1 class="product-title">Black Star Jersey</h1>
+                    <span class="product-price">$120.00</span>
+                </div>
+
+                <div class="variants-container">
+                    <div class="variant-group">
+                        <div class="variant-group-sizes">
+                            <label>Size</label>
+                            <button class="size-guide-btn">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="10" viewBox="0 0 16 10" fill="none">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M-7.95536e-09 10L2.98023e-07 4L1 4L1 10L-7.95536e-09 10Z" fill="#324038"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15 10L15 4L16 4L16 10L15 10Z" fill="#324038"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M6 10L6 4L7 4L7 10L6 10Z" fill="#324038"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M9 10L9 4L10 4L10 10L9 10Z" fill="#324038"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M3 10L3 4.37114e-08L4 0L4 10L3 10Z" fill="#324038"></path>
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 10L12 4.37114e-08L13 0L13 10L12 10Z" fill="#324038"></path>
+                                      </svg>
+                                </span>
+                                Sizing Guide
+                            </button>
+                        </div>
+                        <div class="options sizes">
+                            <button class="option">XS</button>
+                            <button class="option">S</button>
+                            <button class="option">M</button>
+                            <button class="option">L</button>
+                            <button class="option">XL</button>
+                        </div>
+                    </div>
+                    <div class="variant-group">
+                        <label>Color</label>
+                        <div class="options colors">
+                            <a href="#" class="color-badge" style="background-color: #ff4d4d;" title="Red"></a>
+                            <a href="#" class="color-badge" style="background-color: #4d94ff;" title="Blue"></a>
+                            <a href="#" class="color-badge active" style="background-color: #000000;" title="Black"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="add-to-cart-btn">
+                    <span>
+                        add to Bag
+                    </span>
+                    <span>
+                        $120.00
+                    </span>
+                </button>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

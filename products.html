@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="products.css" />
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="announcement-container" id="announcementBanner">
+      <span>
+        <img src="/anouncement-image.png" alt="Smart Watch" />
+      </span>
+      <div class="announcement-banner">
+        <div class="banner-content">
+          <span>Welcome to exploration.com!</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 10 11" fill="none" style="flex-shrink: 0;">
+            <path d="M5.23083 0L6.46566 3.80041H10.4616L7.22883 6.14919L8.46365 9.94959L5.23083 7.60081L1.99802 9.94959L3.23284 6.14919L2.43187e-05 3.80041H3.99601L5.23083 0Z" fill="#191919"></path>
+          </svg>
+          <span>Welcome to exploration.com!</span>
+        </div>
+        <button class="close-banner" id="closeBanner" aria-label="Close announcement">
+          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+            <rect x="0.25" y="0.25" width="24" height="24" rx="12" fill="white"/>
+            <rect x="0.25" y="0.25" width="24" height="24" rx="12" stroke="#898989" stroke-width="0.5"/>
+            <path d="M8.25 17.25L7.25 16.25L11.25 12.25L7.25 8.25L8.25 7.25L12.25 11.25L16.25 7.25L17.25 8.25L13.25 12.25L17.25 16.25L16.25 17.25L12.25 13.25L8.25 17.25Z" fill="#0A0A0A"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-left desktop-only">
+          <span class="nav-item">Shop</span>
+          <span class="nav-item">Dairy</span>
+          <span class="nav-item">Gallery</span>
+        </div>
+        <div class="nav-left mobile-only">
+          <span class="nav-item">Menu</span>
+        </div>
+        
+        <div class="nav-center">
+          <img src="/mejimeji_logo.png" alt="Logo" class="nav-logo">
+        </div>
+        
+        <div class="nav-right desktop-only">
+          <span class="nav-item">search</span>
+          <span class="nav-item">Customer Service</span>
+          <span class="nav-item">USA | $</span>
+          <span class="nav-item">Cart | 0</span>
+        </div>
+        <div class="nav-right mobile-only">
+          <span class="nav-item">Cart | 0</span>
+        </div>
+      </div>
+    </nav>
+    <main class="product-container">
+      <img class="decoration-img" src="/group-52-p-800.png" />
+      
+      <div class="product-grid">
+        <!-- Product Card 1 -->
+        <div class="product-card">
+          <div class="product-image-container">
+             <div class="product-badge">New In</div>
+             <p class="placeholder-text">22</p>
+            <!-- <img class="primary-image" src="https://cdn.shopify.com/s/files/1/1998/2077/files/TankAir_2PeacocksKissing_Milk_FlatLay_720x.jpg?v=1778529211" alt="Smart Watch" /> -->
+            <img class="primary-image" src="/meji_meji_komije copy.png" alt="Smart Watch" />
+            <img class="secondary-image" src="https://mejimeji.co/cdn/shop/files/66769e3395578e14434c7ffe_35.jpg?v=1771397006" alt="Smart Watch Variant" />
+            <!-- <img class="secondary-image" src="https://cdn.shopify.com/s/files/1/1998/2077/files/TankAir_2PeacocksKissing_Milk_PDP_9_720x.jpg?v=1778275805" alt="Smart Watch Variant" /> -->
+            <div class="variant-selector">
+              <span class="variant">XS</span>
+              <span class="variant">S</span>
+              <span class="variant sold-out">M</span>
+              <span class="variant">L</span>
+              <span class="variant">XL</span>
+              <span class="variant">2XL</span>
+              <span class="variant sold-out">3XL</span>
+            </div>
+            <button class="notify-me-btn">
+              notify me when In-stock
+            </button>
+          </div>
+          <div class="product-info">
+            <h2 class="product-title">Ko mi je</h2>
+            <span class="product-price soldout">soldout<sup>22</sup></span>
+          </div>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="product-card">
+          <div class="product-image-container">
+             <div class="product-badge">Restocked</div>
+             <p class="placeholder-text">22</p>
+            <img class="primary-image" src="/black_star_jersey_front.png" alt="Headphones" />
+            <!-- <img class="primary-image" src="https://cdn.shopify.com/s/files/1/1998/2077/files/TankAir_WovenRippleSkirt_Black_Flat_d8f3e45d-f12c-4586-b249-cd5514edc0b8_720x.jpg?v=1778277471" alt="Headphones" /> -->
+            <img class="secondary-image" src="/DSC_6262_1.jpg" alt="Headphones Variant" />
+            <div class="variant-selector">
+              <span class="variant sold-out">XS</span>
+              <span class="variant">S</span>
+              <span class="variant">M</span>
+              <span class="variant">L</span>
+              <span class="variant sold-out">XL</span>
+              <span class="variant">2XL</span>
+              <span class="variant">3XL</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <h2 class="product-title">Ghana Jersey</h2>
+            <span class="product-price">$159.00<sup>22</sup></span>
+          </div>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="product-card">
+          <div class="product-image-container">
+             <div class="product-badge">New In</div>
+             <p class="placeholder-text">22</p>
+            <img class="primary-image" src="/0EB6DF62-886A-4622-B30C-85E04DAC33CE (1).png" alt="Camera" />
+            <img class="secondary-image" src="/8773BF36-7499-4084-9C4F-3167012BC665.png" alt="Camera Variant" />
+            <div class="variant-selector">
+              <span class="variant">XS</span>
+              <span class="variant sold-out">S</span>
+              <span class="variant">M</span>
+              <span class="variant sold-out">L</span>
+              <span class="variant">XL</span>
+              <span class="variant">2XL</span>
+              <span class="variant">3XL</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <h2 class="product-title">Mama G Blue Dress</h2>
+            <span class="product-price">$499.00<sup>22</sup></span>
+          </div>
+        </div>
+
+        <!-- Product Card 4 -->
+        <div class="product-card">
+          <div class="product-image-container">
+             <div class="product-badge">New In</div>
+             <p class="placeholder-text">22</p>
+            <img class="primary-image" src="/sisi_ologe.png" alt="Sunglasses" />
+            <img class="secondary-image" src="/DSC_6358.jpg" alt="Sunglasses Variant" />
+            <div class="variant-selector">
+              <span class="variant">XS</span>
+              <span class="variant">S</span>
+              <span class="variant">M</span>
+              <span class="variant">L</span>
+              <span class="variant">XL</span>
+              <span class="variant sold-out">2XL</span>
+              <span class="variant sold-out">3XL</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <h2 class="product-title">Sisi Ologe</h2>
+            <span class="product-price">$120.00<sup>22</sup></span>
+          </div>
+        </div>
+
+        <!-- Product Card 5 -->
+        <div class="product-card">
+          <div class="product-image-container">
+             <div class="product-badge">Restocked</div>
+             <p class="placeholder-text">22</p>
+            <img class="primary-image" src="/finger_of_god (1).png" alt="Sneakers" />
+            <img class="secondary-image" src="/mm_fog_white3.jpg" alt="Sneakers Variant" />
+            <div class="variant-selector">
+              <span class="variant sold-out">XS</span>
+              <span class="variant sold-out">S</span>
+              <span class="variant">M</span>
+              <span class="variant">L</span>
+              <span class="variant">XL</span>
+              <span class="variant">2XL</span>
+              <span class="variant">3XL</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <h2 class="product-title">Finger Of God</h2>
+            <span class="product-price">$89.00<sup>22</sup></span>
+          </div>
+        </div>
+
+        <!-- Product Card 6 -->
+        <div class="product-card">
+          <div class="product-image-container">
+             <div class="product-badge">New In</div>
+             <p class="placeholder-text">22</p>
+            <img class="primary-image" src="/fog.png" alt="Backpack" />
+            <img class="secondary-image" src="/mm_fog_white3.jpg" alt="Backpack Variant" />
+            <div class="variant-selector">
+              <span class="variant">XS</span>
+              <span class="variant">S</span>
+              <span class="variant sold-out">M</span>
+              <span class="variant sold-out">L</span>
+              <span class="variant sold-out">XL</span>
+              <span class="variant">2XL</span>
+              <span class="variant">3XL</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <h2 class="product-title">Big Queen</h2>
+            <span class="product-price">$75.00<sup>22</sup></span>
+          </div>
+        </div>
+
+          <!-- Filter Container -->
+          <div class="filter-container" id="filterContainer">
+            <div class="filter-header" id="filterHeader">
+              <span>Filter</span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" id="filterIcon">
+                <path d="M7 0V14M0 7H14" stroke="#191919" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="filter-content" id="filterContent">
+              <div class="filter-section">
+                <span class="filter-section-title">Collection</span>
+                <div class="collection-list">
+                  <div class="collection-item">
+                    <input type="checkbox" id="coll1" name="collection" value="new-in">
+                    <label for="coll1">Soul Sistas</label>
+                  </div>
+                  <div class="collection-item">
+                    <input type="checkbox" id="coll2" name="collection" value="restocked">
+                    <label for="coll2">Mama G</label>
+                  </div>
+                  <div class="collection-item">
+                    <input type="checkbox" id="coll3" name="collection" value="sale">
+                    <label for="coll3">Detty Babes</label>
+                  </div>
+                </div>
+              </div>
+              <button class="add-filter-btn">Add Filter</button>
+            </div>
+          </div>
+
+          
+      </div>
+    </main>
+    <script>
+      // Announcement Banner Close Logic
+      const banner = document.getElementById('announcementBanner');
+      const closeBtn = document.getElementById('closeBanner');
+      if (banner && closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          banner.classList.add('hidden');
+        });
+      }
+
+      // Filter Container Toggle Logic
+      const filterContainer = document.getElementById('filterContainer');
+      const filterHeader = document.getElementById('filterHeader');
+      const filterContent = document.getElementById('filterContent');
+      
+      if (filterContainer && filterHeader) {
+        filterHeader.addEventListener('click', () => {
+          const isExpanded = filterContainer.classList.contains('expanded');
+          
+          if (isExpanded) {
+            filterContainer.style.height = '48px';
+            filterContainer.classList.remove('expanded');
+          } else {
+            const contentHeight = filterContent.scrollHeight;
+            const totalHeight = 48 + contentHeight + 20; // header + content + padding
+            filterContainer.style.height = totalHeight + 'px';
+            filterContainer.classList.add('expanded');
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
