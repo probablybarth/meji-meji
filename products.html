@@ -7,12 +7,15 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="products.css" />
     <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="cart-drawer.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   </head>
   <body>
+    <cart-drawer></cart-drawer>
     <div class="announcement-container" id="announcementBanner">
+
       <span>
         <img src="/anouncement-image.png" alt="Smart Watch" />
       </span>
@@ -240,6 +243,8 @@
           
       </div>
     </main>
+    <script src="cart-item.js"></script>
+    <script src="cart-drawer.js"></script>
     <script>
       // Announcement Banner Close Logic
       const banner = document.getElementById('announcementBanner');
@@ -270,6 +275,20 @@
           }
         });
       }
+
+      // Cart Drawer Trigger Logic
+      const cartDrawer = document.querySelector('cart-drawer');
+      const cartNavItems = document.querySelectorAll('.nav-item');
+      
+      cartNavItems.forEach(item => {
+        if (item.textContent.includes('Cart')) {
+          item.style.cursor = 'pointer';
+          item.addEventListener('click', () => {
+            if (cartDrawer) cartDrawer.open();
+          });
+        }
+      });
     </script>
+
   </body>
 </html>

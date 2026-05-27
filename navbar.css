@@ -6,7 +6,7 @@
     border-bottom: 0.5px solid var(--line-color);
     position: sticky;
     top: 0;
-    z-index: 998;
+    z-index: 999999;
     box-sizing: border-box;
   }
   
@@ -54,15 +54,16 @@
     display: none;
   }
   
-  .decoration-img {
-    width: 89%;
-    padding-block: 17px;
-    padding-left: 21px;
-  }
 
 
 
 @media (max-width: 768px) {
+
+    .navbar {
+        z-index: 999;
+      }
+  
+      
     .nav-container > .desktop-only {
       display: none !important;
     }

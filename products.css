@@ -5,6 +5,12 @@
   padding-left: 21px;
 }
 
+.decoration-img {
+  width: 89%;
+  padding-block: 17px;
+  padding-left: 21px;
+}
+
 
 /* --- Product Grid --- */
 .product-container {
@@ -354,7 +360,7 @@
   height: 48px;
   overflow: hidden;
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 10000;
+  z-index: 7700;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   cursor: pointer;
   display: flex;
