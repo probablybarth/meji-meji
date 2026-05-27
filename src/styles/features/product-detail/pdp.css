@@ -14,6 +14,8 @@ body, html {
     min-height: 100vh;
 }
 
+
+
 .pdp-container {
     display: flex;
     flex-direction: column; /* Default for mobile */
@@ -410,13 +412,13 @@ body, html {
     .pdp-footer {
         position: sticky;
         bottom: 0;
-        padding: 9px 12px;
-        background: #FEF9F0;
-        backdrop-filter: blur(10px);
-        border-top: 1px solid var(--border-color);
-        box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        /* padding: 9px 12px; */
+        /* background: #FEF9F0; */
+        /* backdrop-filter: blur(10px); */
+        /* border-top: 1px solid var(--border-color); */
+        box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
         z-index: 100;
-        border-radius: 18px 18px 0px 0px;
+        /* border-radius: 18px 18px 0px 0px;*/
     }
 
     .footer-content {
@@ -429,6 +431,7 @@ body, html {
     .product-meta.mobile-only {
         width: 100%;
         display: flex;
+        /* display: none; */
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
@@ -441,8 +444,12 @@ body, html {
         font-weight: 500;
     }
     .product-meta.mobile-only .product-price {
-        font-size: .8125rem;
-        font-weight: 500;
+        /* font-size: .8125rem; */
+        font-weight: 400;
+        font-family: "Inter Display";
+        font-size: 20px;
+        width: 100%;
+        text-align: center;
     }
 
     .variant-group {
@@ -483,4 +490,37 @@ body, html {
         align-items: center;
         justify-content: center;
     }
+}
+
+
+.top-product-meta{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    padding-block: 10px;
+    background: linear-gradient(180deg, rgba(253, 249, 240, 0.00) 14.38%, rgba(253, 249, 240, 0.25) 50.94%, rgba(253, 249, 240, 0.50) 76.86%, #FDF9F0 100%);
+    min-height: 70px;
+    justify-content: center;
+}
+
+.top-product-meta > .product-title{
+    font-size: clamp(20px, 8vw, 33px);
+    font-family: ZTChintzy;
+    color: #DD452A;
+    text-align: center;
+    text-shadow: 1px 2px 9px rgba(0, 0, 0, 0.57);
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: #F7DDA8;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 35px;
+    letter-spacing: 0.8px;
+    text-wrap: pretty;
+}
+
+.top-product-meta > .product-price{
+    font-family: "Inter Display";
+    font-size: 18px;
+    display: none;
 }
