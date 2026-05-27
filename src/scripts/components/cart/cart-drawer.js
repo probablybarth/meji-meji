@@ -86,15 +86,15 @@ class CartDrawer extends HTMLElement {
 
     loadDemoItems() {
         const items = [
-            { title: 'Ko mi je', price: 120.00, image: '/meji_meji_komije copy.png', quantity: 1 },
-            { title: 'Ghana Jersey', price: 159.00, image: '/black_star_jersey_front.png', quantity: 1 },
-            { title: 'Mama G Blue Dress', price: 499.00, image: '/0EB6DF62-886A-4622-B30C-85E04DAC33CE (1).png', quantity: 1 },
-            { title: 'Sisi Ologe', price: 120.00, image: '/sisi_ologe.png', quantity: 1 },
-            { title: 'Finger Of God', price: 89.00, image: '/finger_of_god (1).png', quantity: 1 },
-            { title: 'Sisi Ologe', price: 120.00, image: '/sisi_ologe.png', quantity: 1 },
-            { title: 'Sisi Ologe', price: 120.00, image: '/sisi_ologe.png', quantity: 1 },
-            { title: 'Sisi Ologe', price: 120.00, image: '/sisi_ologe.png', quantity: 1 },
-            { title: 'Finger Of God', price: 89.00, image: '/finger_of_god (1).png', quantity: 1 }
+            { title: 'Ko mi je', price: 120.00, image: 'public/assets/images/products/meji_meji_komije copy.png', quantity: 1 },
+            { title: 'Ghana Jersey', price: 159.00, image: 'public/assets/images/products/black_star_jersey_front.png', quantity: 1 },
+            { title: 'Mama G Blue Dress', price: 499.00, image: 'public/assets/images/products/0EB6DF62-886A-4622-B30C-85E04DAC33CE (1).png', quantity: 1 },
+            { title: 'Sisi Ologe', price: 120.00, image: 'public/assets/images/products/sisi_ologe.png', quantity: 1 },
+            { title: 'Finger Of God', price: 89.00, image: 'public/assets/images/products/finger_of_god (1).png', quantity: 1 },
+            { title: 'Sisi Ologe', price: 120.00, image: 'public/assets/images/products/sisi_ologe.png', quantity: 1 },
+            { title: 'Sisi Ologe', price: 120.00, image: 'public/assets/images/products/sisi_ologe.png', quantity: 1 },
+            { title: 'Sisi Ologe', price: 120.00, image: 'public/assets/images/products/sisi_ologe.png', quantity: 1 },
+            { title: 'Finger Of God', price: 89.00, image: 'public/assets/images/products/finger_of_god (1).png', quantity: 1 }
         ];
 
         const list = this.querySelector('#cartItemsList');
