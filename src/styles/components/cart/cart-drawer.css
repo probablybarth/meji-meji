@@ -4,7 +4,7 @@ cart-drawer {
     left: 50%;
     transform: translateX(-50%);
     width: 97vw;
-    max-height: 97vh;
+    max-height: 97svh;
     background: #FDF9F0;
     border-radius: 10px;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -47,6 +47,7 @@ cart-drawer.open {
     display: flex;
     align-items: center;
     justify-content: center;
+    color: black;
 }
 
 .cart-items {
@@ -206,6 +207,7 @@ cart-drawer.open {
     display: flex;
     align-items: center;
     justify-content: center;
+    color: black;
 }
 
 .qty-value {

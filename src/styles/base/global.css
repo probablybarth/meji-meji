@@ -100,3 +100,50 @@ header {
   font-weight: 900;
   font-style: italic;
 }
+
+ /* normal  */
+@font-face {
+  font-family: "Inter Display";
+  src: url('/public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Thin.otf');
+  font-weight: 100;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url('/public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-ExtraLight.otf');
+  font-weight: 200;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url('/public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Light.otf');
+  font-weight: 300;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url('/public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Regular.otf');
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url('/public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Medium.otf');
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url('/public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-SemiBold.otf');
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url('/public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Bold.otf');
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url('/public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-ExtraBold.otf');
+  font-weight: 800;
+}
+@font-face {
+  font-family: "Inter Display";
+  src: url('/public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Black.otf');
+  font-weight: 900;
+}
