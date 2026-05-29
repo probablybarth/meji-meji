@@ -31,11 +31,10 @@ class CartDrawer extends HTMLElement {
                     <span id="cartSubtotal">$0.00</span>
                 </div>
                 <div class="cart-actions">
-                    <button class="btn-checkout">Checkout</button>
-                    <button class="btn-view-cart">View Cart</button>
+                    <button class="btn-checkout text-label-xs">Checkout</button>
+                    <button class="btn-view-cart text-label-xs">View Cart</button>
                 </div>
-                <p style="
-                font-size: 13px;
+                <p class="text-body-small-regular" style="
                 padding-top: 10px;
                 padding-bottom: 2px;
                 margin: 0;">

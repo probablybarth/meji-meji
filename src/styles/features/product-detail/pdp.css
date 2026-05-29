@@ -8,7 +8,6 @@
 body, html {
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: var(--text-color);
     background-color: var(--bg-color);
     min-height: 100vh;
@@ -157,20 +156,15 @@ body, html {
 
 .product-title {
     margin: 0;
-    font-size: clamp(20px, 2.5vw, 30px);
-    font-weight: 500;
     text-transform: capitalize;
 }
 
 .product-price {
-    font-size: 18px;
     margin-top: 8px;
 }
 
 .product-description p {
     margin: 0 0 12px 0;
-    font-size: 14px;
-    line-height: 1.5;
     color: #555;
 }
 
@@ -178,10 +172,8 @@ body, html {
     background: none;
     border: none;
     text-decoration: underline;
-    font-size: 14px;
     cursor: pointer;
     padding: 0;
-    font-weight: 500;
 }
 
 .variant-group {
@@ -201,7 +193,6 @@ body, html {
     border: none;
     background-color: transparent;
     text-decoration: underline;
-    font-size: 14px;
     color: #324038;
     opacity: 0.8;
     cursor: pointer;
@@ -211,10 +202,7 @@ body, html {
 }
 
 .variant-group label {
-    font-size: 14px;
     text-transform: capitalize;
-    letter-spacing: 1.5px;
-    font-weight: 400;
     color: #324038;
 }
 
@@ -229,7 +217,6 @@ body, html {
     background: white;
     padding: 10px 16px;
     cursor: pointer;
-    font-size: 14px;
     width: 48px;
     transition: all 0.25s ease;
     height: 48px;
@@ -261,10 +248,7 @@ body, html {
     color: #fff;
     border: none;
     padding: 22px 20px;
-    font-size: 14px;
-    font-weight: 400;
     text-transform: capitalize;
-    letter-spacing: 1px;
     cursor: pointer;
     border-radius: 12px;
     transition: background-color 0.3s ease;
@@ -439,15 +423,9 @@ body, html {
     }
     
     .product-meta.mobile-only .product-title {
-        font-size: .8125rem;
-        font-weight: 400;
-        font-weight: 500;
     }
     .product-meta.mobile-only .product-price {
-        /* font-size: .8125rem; */
-        font-weight: 400;
         font-family: "Inter Display";
-        font-size: 20px;
         width: 100%;
         text-align: center;
     }
@@ -464,8 +442,6 @@ body, html {
     }
     
     .variant-group label{
-        font-size: .625rem;
-        font-weight: 500;
     }
     
     .variant-group-sizes{
@@ -473,7 +449,6 @@ body, html {
     }
 
     .size-guide-btn{
-        font-size: .8125rem;
     }
 
     .options{
@@ -481,7 +456,6 @@ body, html {
     }
 
     .option{
-        font-size: 12px;
         /* width: 35px; */
         flex: 1;
         height: 35px;
@@ -505,7 +479,6 @@ body, html {
 }
 
 .top-product-meta > .product-title{
-    font-size: clamp(20px, 8vw, 33px);
     font-family: ZTChintzy;
     color: #DD452A;
     text-align: center;
@@ -513,14 +486,10 @@ body, html {
     -webkit-text-stroke-width: 1px;
     -webkit-text-stroke-color: #F7DDA8;
     font-style: italic;
-    font-weight: 700;
-    line-height: 35px;
-    letter-spacing: 0.8px;
     text-wrap: pretty;
 }
 
 .top-product-meta > .product-price{
     font-family: "Inter Display";
-    font-size: 18px;
     display: none;
 }

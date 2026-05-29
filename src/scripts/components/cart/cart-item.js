@@ -26,16 +26,16 @@ class CartItem extends HTMLElement {
                 <img src="${this.image}" alt="${this.title}" class="cart-item-image">
                 <div class="cart-item-details">
                     <div class="cart-item-header">
-                        <span class="cart-item-title">${this.title}</span>
-                         <div class="cart-item-price">$${this.price.toFixed(2)}</div>
+                        <span class="cart-item-title text-label-xs">${this.title}</span>
+                         <div class="cart-item-price text-body-base-regular">$${this.price.toFixed(2)}</div>
                     </div>
                     <div class="cart-item-controls-container">
                         <div class="cart-item-quantity-controls">
-                            <button class="qty-btn minus">-</button>
-                                <span class="qty-value">${this.quantity}</span>
-                            <button class="qty-btn plus">+</button>
+                            <button class="qty-btn minus text-label-xs">-</button>
+                                <span class="qty-value text-body-small-regular">${this.quantity}</span>
+                            <button class="qty-btn plus text-label-xs">+</button>
                         </div>
-                        <button class="remove-item">
+                        <button class="remove-item text-body-small-regular">
                             Remove
                         </button>
                     </div>

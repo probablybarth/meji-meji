@@ -62,13 +62,9 @@
   color: #0A0A0A;
   padding: 5px 10px;
   border-radius: 20px;
-  font-family: 'Inter Tight', sans-serif;
-  font-size: 10px;
-  font-weight: 500;
   text-transform: uppercase;
   z-index: 5;
   border: 0.5px solid #898989;
-  line-height: 1;
 }
 
 .variant-selector {
@@ -94,9 +90,6 @@
 }
 
 .variant {
-  font-size: 14px;
-  font-family: 'Inter Tight', sans-serif;
-  font-weight: 400;
   color: #7C5B00;
   text-transform: uppercase;
 }
@@ -139,10 +132,8 @@
   left: 50%;
   transform: translate(-50%, -50%);
   font-family: "Classica Two", serif;
-  font-size: 10rem;
   color: #fbe0b1;
   z-index: 0;
-  line-height: 180px;
   margin: 0;
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: #fbe0b1;
@@ -165,20 +156,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: 8px 0;
-  font-family: "Inter Tight";
+  padding: 8px 4px;
 }
 
 .product-title {
-  font-size: 0.95rem;
-  font-weight: 500;
   margin: 0;
   color: var(--text-dark);
 }
 
 .product-price {
-  font-size: 0.95rem;
-  font-weight: 500;
   color: var(--text-dark);
 }
 
@@ -194,15 +180,12 @@
 
   
   .product-title {
-    font-size: 0.85rem;
   }
   
   .product-price {
-    font-size: 0.85rem;
   }
 
   .placeholder-text {
-    font-size: 6rem;
   }
 }
 
@@ -231,13 +214,11 @@
   border: 0.5px solid #898989;
   background: #FFF;
   box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.05);
-  font-family: 'Inter Tight', sans-serif;
   gap: 10px;
   margin-top: 10px;
 }
 
 .announcement-banner .banner-content {
-  font-size: 14px;
   color: #0A0A0A;
   margin-right: 10px;
   max-width: 300px;
@@ -290,22 +271,19 @@
 
 .notify-me-btn {
   position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 0;
+  left: 0;
+  width: 100%;
   background-color: var(--pill-black, rgba(0, 0, 0, 0.9));
   color: #fff;
   border: 1px solid #111111;
   padding: 10px 24px;
-  border-radius: 40px;
-  font-family: 'Inter Tight', sans-serif;
-  font-size: 11px;
-  font-weight: 400;
+  border-radius: 0 0 19px 19px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
   cursor: pointer;
   z-index: 20;
   white-space: nowrap;
+  box-sizing: border-box;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -314,13 +292,12 @@
 
 .notify-me-btn:hover {
   background-color: #4f1c2b;
-  transform: translateX(-50%) translateY(-2px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
   border-color: rgba(255, 255, 255, 0.4);
 }
 
 .notify-me-btn:active {
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
 }
 
 @media (max-width: 768px) {
@@ -341,17 +318,17 @@
     width: auto;
   }
   .notify-me-btn {
-    bottom: 2px;
     padding: 10px 8px;
+    border-radius: 0 0 10px 10px;
   }
 }
 
 /* --- Filter Container --- */
 .filter-container {
   position: sticky;
+  grid-column: 1 / -1;
+  justify-self: center;
   bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
   /* background: #FFF; */
   background: #FEF9F0;
   border: 0.5px solid #898989;
@@ -384,9 +361,6 @@
 }
 
 .filter-header span {
-  font-family: 'Inter Tight', sans-serif;
-  font-size: 14px;
-  font-weight: 400;
   text-transform: capitalize;
   color: #0A0A0A;
 }
@@ -415,9 +389,6 @@
 }
 
 .filter-section-title {
-  font-family: 'Inter Tight', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
   text-transform: uppercase;
   color: #898989;
   margin-bottom: 10px;
@@ -444,8 +415,6 @@
 }
 
 .collection-item label {
-  font-family: 'Inter Tight', sans-serif;
-  font-size: 14px;
   color: #0A0A0A;
   cursor: pointer;
 }
@@ -456,9 +425,6 @@
   border: 1.9px solid #111111;
   padding: 12px;
   border-radius: 20px;
-  font-family: 'Inter Tight', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
   cursor: pointer;
   transition: background 0.3s ease;
   width: 100%;
