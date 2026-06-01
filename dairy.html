@@ -1,363 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Layout Example</title>
-    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="src/styles/base/global.css">
-    <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-        }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meji Meji | Mama's Diary</title>
+    <link rel="stylesheet" href="src/styles/base/global.css" />
+    <link rel="stylesheet" href="src/styles/layout/navbar.css" />
+    <link rel="stylesheet" href="src/styles/layout/footer.css" />
+    <link rel="stylesheet" href="src/styles/features/diary/diary.css" />
+    <link rel="stylesheet" href="src/styles/features/diary/diarycard.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <nav class="navbar diary-navbar" aria-label="Primary navigation">
+      <div class="nav-container">
+        <div class="nav-left desktop-only">
+          <a class="nav-item text-label-xs" href="products.html">Shop</a>
+          <a class="nav-item text-label-xs" href="products.html">Explore</a>
+          <a class="nav-item text-label-xs" href="returns-exchanges.html">About</a>
+        </div>
+        <div class="nav-left mobile-only">
+          <a class="nav-item text-label-xs" href="products.html">Menu</a>
+        </div>
 
-        .parent-container {
-            display: flex;
-            flex-direction: row;
-            width: 100%;
-            height: 100vh;
-            overflow: hidden;
-        }
-        
-        .child-left {
-            flex: 1;
-            background: rgba(253, 249, 240, 0.20);
-            box-shadow: -17px 0 32px 0 rgba(0, 0, 0, 0.20) inset, -46px 0 21px 0 rgba(0, 0, 0, 0.04) inset;
-            display: flex;
-            /* align-items: center;
-            justify-content: center; */
-            flex-direction: column;
-            height: 100dvh;
-            position: relative;
-        }
+        <div class="nav-center">
+          <a href="index.html" aria-label="Meji Meji home">
+            <img src="public/assets/images/brand/mejimeji_logo.png" alt="Meji Meji" class="nav-logo" />
+          </a>
+        </div>
 
-        .child-left::after {
-            box-shadow: -17px 0 32px 0 rgba(0, 0, 0, 0.20) inset, -46px 0 21px 0 rgba(0, 0, 0, 0.04) inset;
-            content: '';
-            width: 100px;
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            height: 100dvh;
-            z-index: 20;
-        }
+        <div class="nav-right desktop-only">
+          <span class="nav-item text-label-xs">Search</span>
+          <span class="nav-item text-label-xs">Cart</span>
+          <span class="nav-item text-label-xs">0</span>
+        </div>
+        <div class="nav-right mobile-only">
+          <span class="nav-item text-label-xs">Cart | 0</span>
+        </div>
+      </div>
+    </nav>
 
-        .images-container {
-            display: grid;
-            grid-template-columns: 1fr;
-            grid-template-rows: 1fr;
-            place-items: center;
-            padding: 20px;
-        }
+    <main class="diary-page">
+      <section class="diary-intro" aria-labelledby="diary-heading">
+        <h1 id="diary-heading" class="diary-heading">Mama's Diary</h1>
+        <p class="diary-description text-body-large-regular">
+          Lorem ipsum dolor sit amet consectetur. Nec vitae id egestas cum fringilla ultrices risus iaculis
+        </p>
+      </section>
 
-        .image-box {
-            grid-area: 1 / 1 / 2 / 2; /* Stack all items in the same grid cell */
-            background: #ffffff;
-            padding: 10px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            max-width: 350px;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
-            z-index: 1;
-            -webkit-tap-highlight-color: transparent;
-        }
+      <section class="diary-grid" aria-label="Diary entries">
+        <a class="diary-card" href="#" aria-label="Read Lorem ipsum dolor alamet">
+          <img src="public/assets/images/diary/mama-diary-card.png" alt="Two people in Meji Meji pieces by the beach" />
+          <span class="diary-card-title">
+            <span>Lorem ipsum dolor</span>
+            <span>alamet</span>
+          </span>
+        </a>
+        <a class="diary-card" href="#" aria-label="Read Lorem ipsum dolor alamet">
+          <img src="public/assets/images/diary/mama-diary-card.png" alt="Two people in Meji Meji pieces by the beach" />
+          <span class="diary-card-title">
+            <span>Lorem ipsum dolor</span>
+            <span>alamet</span>
+          </span>
+        </a>
+        <a class="diary-card" href="#" aria-label="Read Lorem ipsum dolor alamet">
+          <img src="public/assets/images/diary/mama-diary-card.png" alt="Two people in Meji Meji pieces by the beach" />
+          <span class="diary-card-title">
+            <span>Lorem ipsum dolor</span>
+            <span>alamet</span>
+          </span>
+        </a>
+        <a class="diary-card" href="#" aria-label="Read Lorem ipsum dolor alamet">
+          <img src="public/assets/images/diary/mama-diary-card.png" alt="Two people in Meji Meji pieces by the beach" />
+          <span class="diary-card-title">
+            <span>Lorem ipsum dolor</span>
+            <span>alamet</span>
+          </span>
+        </a>
+        <a class="diary-card" href="#" aria-label="Read Lorem ipsum dolor alamet">
+          <img src="public/assets/images/diary/mama-diary-card.png" alt="Two people in Meji Meji pieces by the beach" />
+          <span class="diary-card-title">
+            <span>Lorem ipsum dolor</span>
+            <span>alamet</span>
+          </span>
+        </a>
+        <a class="diary-card" href="#" aria-label="Read Lorem ipsum dolor alamet">
+          <img src="public/assets/images/diary/mama-diary-card.png" alt="Two people in Meji Meji pieces by the beach" />
+          <span class="diary-card-title">
+            <span>Lorem ipsum dolor</span>
+            <span>alamet</span>
+          </span>
+        </a>
+        <a class="diary-card" href="#" aria-label="Read Lorem ipsum dolor alamet">
+          <img src="public/assets/images/diary/mama-diary-card.png" alt="Two people in Meji Meji pieces by the beach" />
+          <span class="diary-card-title">
+            <span>Lorem ipsum dolor</span>
+            <span>alamet</span>
+          </span>
+        </a>
+        <a class="diary-card" href="#" aria-label="Read Lorem ipsum dolor alamet">
+          <img src="public/assets/images/diary/mama-diary-card.png" alt="Two people in Meji Meji pieces by the beach" />
+          <span class="diary-card-title">
+            <span>Lorem ipsum dolor</span>
+            <span>alamet</span>
+          </span>
+        </a>
+      </section>
+    </main>
 
-        /* Offset the images to show the overlap effect */
-        .image-box:nth-child(1) {
-            transform: translate(-100px, -20px) rotate(-5deg);
-        }
-
-        .image-box:nth-child(2) {
-            transform: translate(100px, 10px) rotate(5deg);
-        }
-
-        .image-box:hover {
-            z-index: 10;
-            transform: scale(1.05) translate(var(--hover-x, 0), var(--hover-y, 0)) rotate(var(--hover-r, 0));
-        }
-        
-        .image-box:nth-child(1):hover {
-            --hover-x: -100px;
-            --hover-y: -20px;
-            --hover-r: -5deg;
-        }
-        
-        .image-box:nth-child(2):hover {
-            --hover-x: 100px;
-            --hover-y: 10px;
-            --hover-r: 5deg;
-        }
-
-        /* Modal Styles */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 10000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: zoom-out;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-            -webkit-tap-highlight-color: transparent;
-            backdrop-filter: blur(15px);
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-image-box {
-            background: #ffffff;
-            padding: 10px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            max-width: 90%;
-            max-height: 90%;
-            transform: scale(0.7) translateY(20px);
-            opacity: 0;
-            filter: blur(10px);
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease, filter 0.5s ease;
-            cursor: default;
-        }
-
-        .modal-overlay.active .modal-image-box {
-            transform: scale(1) translateY(0);
-            opacity: 1;
-            filter: blur(0);
-        }
-
-        .modal-image-box img {
-            max-width: 100%;
-            max-height: 80vh;
-            display: block;
-            object-fit: contain;
-        }
-
-        body.modal-open {
-            overflow: hidden;
-        }
-
-        .image-box img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: all 0.5s ease;
-        }
-
-        .child-right {
-            flex: 1;
-            background: #FDF9F0;
-            box-shadow: 49px 0 32px -32px rgba(0, 0, 0, 0.20) inset, 67px 0 21px -21px rgba(0, 0, 0, 0.04) inset;
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            overflow-y: scroll;
-            height: 100dvh;
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
-
-        .demo-text {
-            color: #000;
-            leading-trim: both;
-            text-edge: cap;
-            font-family: "Marck Script", cursive;
-            font-style: normal;
-            text-decoration-line: underline;
-            text-decoration-style: solid;
-            text-decoration-skip-ink: none;
-            text-decoration-color: rgba(0, 0, 0, 0.50);
-            text-decoration-thickness: 1.84%; /* 0.405px */
-            text-underline-offset: 40%; /* 8.8px */
-            text-underline-position: from-font;
-        } 
-
-        .demo-text::selection{
-            color: #ffffff;
-           background-color: #5B2333 ;
-        }
-
-        .page-title{
-            color: rgba(0, 0, 0, 0.20);
-            text-align: center;
-            leading-trim: both;
-            text-edge: cap;
-            -webkit-text-stroke-width: 0.62px;
-            -webkit-text-stroke-color: rgba(0, 0, 0, 0.90);
-            font-family: "Classica Two";
-            font-style: normal;
-            align-self: flex-end;
-            position: absolute;
-            bottom: 10px;
-            right: 20px;
-        }
-
-        .diary-title{
-            color: rgba(0, 0, 0, 0.60);
-            text-align: center;
-            leading-trim: both;
-            text-edge: cap;
-            -webkit-text-stroke-width: 0.62px;
-            -webkit-text-stroke-color: rgba(0, 0, 0, 0.60);
-            font-family: "Marck Script";
-            font-style: normal;
-            margin: 0 auto;
-        }
-
-
-        .dairy-background{
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            opacity: 0.95;
-        }
-
-        .dairy-background > img{
-            width: 100%;
-            height: 100%;
-        }
-        
-        @media (max-width: 600px) {
-            .child-left {
-                display: none;
-            }
-
-            .child-right {
-                box-shadow: none;
-            }
-        }
-
-        /* --- Announcement Banner --- */
-        .announcement-banner {
-          position: fixed;
-          top: 20px;
-          left: 20px;
-          display: inline-flex;
-          padding: 10px 0 9px 14px;
-          justify-content: flex-end;
-          align-items: center;
-          border-radius: 27px;
-          border: 0.5px solid #898989;
-          background: #FFF;
-          box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.05);
-          z-index: 9999;
-          gap: 10px;
-        }
-
-        .announcement-banner .banner-content {
-          color: #0A0A0A;
-          margin-right: 10px;
-        }
-
-        .close-banner {
-          width: 24px;
-          height: 24px;
-          aspect-ratio: 1/1;
-          fill: #FFF;
-          stroke-width: 0.5px;
-          stroke: #898989;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border: none;
-          background: none;
-          padding: 0;
-          margin-right: 2px;
-          position: absolute;
-          position: absolute;
-            top: -4px;
-            right: -11px;
-        }
-
-        .close-banner svg {
-          width: 100%;
-          height: 100%;
-        }
-
-        .announcement-banner.hidden {
-          display: none;
-        }
-    </style>
-</head>
-<body>
-    <div class="parent-container">
-        <div class="child-left">
-            <div class="dairy-background">
-                <img src="https://cdn.shopify.com/s/files/1/0594/8784/6487/files/Asset_10mama_s_diary.jpg?v=1779665027" alt="Dairy">
+    <footer class="site-footer diary-footer">
+      <div class="footer-container">
+        <div class="footer-top-container">
+          <div class="footer-top">
+            <div class="footer-column">
+              <h3 class="text-label-xs">Navigate</h3>
+              <ul>
+                <li><a class="text-body-base-regular" href="products.html">Shop</a></li>
+                <li><a class="text-body-base-regular" href="dairy.html">Mama's Diary</a></li>
+                <li><a class="text-body-base-regular" href="#">TV &amp; Radio</a></li>
+                <li><a class="text-body-base-regular" href="products.html">Gallery</a></li>
+              </ul>
             </div>
-            <span class="page-title text-heading-h2">Mummy’s Buka Love Story</span>
-        </div>
-        <div class="child-right">
-            <h1 class="diary-title text-heading-h2">
-                Mummy’s Buka Love Story
-            </h1>
-            <p class="demo-text text-body-large-regular">
-                On a chill Monday morning in Osun, Funmi wandered through closed shops, pondering the contrast between the calm streets in the city as compared to the bustling life of Lagos. Intrigued by a local buka adorned with hand-drawn blue designs, she stepped inside.Welcomed by an elderly woman with a radiant smile, Funmi attempted to converse in broken Yoruba as she placed her order. While waiting for her meal, she found solace in the sweet scent of the simmering stew until she was unexpectedly approached by a young man. Oblivious to his presence at first, He approached with an envelope she collected with a side eye as she picked her packed order and left the buka.
-            </p>
-            <div class="images-container">
-                <div class="image-box">
-                    <img src="https://mejimeji.co/cdn/shop/articles/9.jpg?v=1729387476" alt="Random 1">
-                </div>
-                <div class="image-box">
-                    <img src="https://mejimeji.co/cdn/shop/articles/66763437ad45e26b949d1ff9_Meji_-13.jpg?v=1721824765" alt="Random 2">
-                </div>
+            <div class="footer-column">
+              <h3 class="text-label-xs">Help</h3>
+              <ul>
+                <li><a class="text-body-base-regular" href="#">Contact Us</a></li>
+                <li><a class="text-body-base-regular" href="#">FAQs</a></li>
+                <li><a class="text-body-base-regular" href="#">Size Guide</a></li>
+                <li><a class="text-body-base-regular" href="#">My Order</a></li>
+                <li><a class="text-body-base-regular" href="returns-exchanges.html">Refund Policy</a></li>
+              </ul>
             </div>
-            <p class="demo-text text-body-large-regular">
-                Funmi arrived at work wondering about the unusual encounter as she opened the envelope to a note that read ‘Was wondering if the new mommy in town was looking for a boytoy’. The statement seemed to have reeled Funmi in, mostly because she got a good giggle out of it. The next day, she was at the buka again. He was there too, he seemed to have been waiting with another letter that was addressed to ‘mommy’ and leaving her meal paid for before she arrived.
+            <div class="footer-column">
+              <h3 class="text-label-xs">The Company</h3>
+              <ul>
+                <li><a class="text-body-base-regular" href="#">About Meji Meji</a></li>
+                <li><a class="text-body-base-regular" href="#">Careers</a></li>
+              </ul>
+            </div>
+            <div class="footer-column social-links">
+              <h3 class="text-label-xs">Social</h3>
+              <ul>
+                <li><a class="text-body-base-regular" href="#" aria-label="X">X</a></li>
+                <li><a class="text-body-base-regular" href="#" aria-label="Facebook">f</a></li>
+                <li><a class="text-body-base-regular" href="#" aria-label="YouTube">YouTube</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-column newsletter-column diary-newsletter">
+            <h3 class="text-label-xs">SIGN UP FOR MEJI MEJI UPDATES</h3>
+            <p class="text-body-small-regular">
+              Your big sis has hot gist for you. Sign up for our weekly newsletters &amp; Join the family! Even stand a chance to get free gifts &amp; get the latest updates sharp sharp.
             </p>
-            <p class="demo-text text-body-large-regular">
-                As Funmi continued receiving his heartfelt letters, weaving tales of their experiences and inside jokes that had been shared as they had meals together. The "Mommy" endearment, once a playful quirk, became a symbol of their growing affection. It had been days before Funmi realized this fine boy didn’t have a name nor did he have her number. Determined to get more information about him, she arrived the buka with no mystery man waiting. The elderly woman that ran the place called unto her, handing her a note along with packed food. He seemed to be one step ahead.
-            </p>
+            <form class="newsletter-form">
+              <input class="text-body-base-regular" type="email" aria-label="Email address" />
+              <button class="text-label-xs" type="submit">Subscribe</button>
+            </form>
+            <p class="legal-text text-body-small-regular">By subscribing, you agree to our Terms of Use and Privacy Policy.</p>
+          </div>
+
+          <img class="diary-footer-art" src="public/assets/images/decorative/group-52-p-800.png" alt="" aria-hidden="true" />
         </div>
-    </div>
-
-    <div id="image-modal" class="modal-overlay">
-        <div class="modal-image-box">
-            <img id="modal-img" src="" alt="Zoomed Image">
-        </div>
-    </div>
-
-    <script>
-        const modal = document.getElementById('image-modal');
-        const modalImg = document.getElementById('modal-img');
-
-        document.querySelectorAll('.image-box').forEach(box => {
-            box.addEventListener('click', () => {
-                const imgSrc = box.querySelector('img').src;
-                modalImg.src = imgSrc;
-                modal.classList.add('active');
-                document.body.classList.add('modal-open');
-            });
-        });
-
-        modal.addEventListener('click', () => {
-            modal.classList.remove('active');
-            document.body.classList.remove('modal-open');
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
-                modal.classList.remove('active');
-                document.body.classList.remove('modal-open');
-            }
-        });
-
-        // Announcement Banner Close Logic
-        const banner = document.getElementById('announcementBanner');
-        const closeBtn = document.getElementById('closeBanner');
-        if (banner && closeBtn) {
-            closeBtn.addEventListener('click', () => {
-                banner.classList.add('hidden');
-            });
-        }
-    </script>
-</body>
+      </div>
+    </footer>
+  </body>
 </html>

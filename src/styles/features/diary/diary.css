@@ -1,0 +1,205 @@
+html {
+  overflow-x: hidden;
+}
+
+@font-face {
+  font-family: "New Spirit";
+  src: url("../../../../public/assets/font/new spirit/fonnts.com-New-Spirit-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  padding-bottom: 0;
+  background: var(--bg-color);
+  overflow-x: hidden;
+}
+
+.diary-navbar {
+  position: relative;
+  border-bottom: 0;
+}
+
+.diary-navbar .nav-logo {
+  height: 56px;
+}
+
+.diary-navbar .nav-item {
+  color: #191919;
+}
+
+.diary-page {
+  width: 100%;
+  max-width: 100vw;
+  padding: 32px 32px 31px;
+}
+
+.diary-intro {
+  width: min(420px, 100%);
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.diary-heading {
+  margin: 0 0 12px;
+  color: #ffcc00;
+  font-family: "New Spirit", "Inter Display", Arial, sans-serif;
+  font-size: 44px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 44px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  -webkit-text-stroke: 2px #050505;
+  text-shadow:
+    2px 2px 0 #050505,
+    3px 3px 0 #050505;
+}
+
+.diary-description {
+  margin: 0;
+  color: #191919;
+}
+
+.diary-footer {
+  min-height: 333px;
+  background: #fff;
+  padding: 56px 60px 0;
+}
+
+.diary-footer .footer-top-container {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.9fr) minmax(420px, 1fr) minmax(260px, 334px);
+  align-items: start;
+  gap: 56px;
+}
+
+.diary-footer .footer-top {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.diary-footer .footer-column h3 {
+  margin-top: 0;
+  color: rgba(50, 64, 56, 0.8);
+}
+
+.diary-footer .footer-column a {
+  text-decoration: none;
+}
+
+.diary-footer .social-links {
+  grid-column: 1 / -1;
+}
+
+.diary-footer .social-links ul {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.diary-newsletter {
+  max-width: 480px;
+}
+
+.diary-newsletter h3 {
+  color: rgba(50, 64, 56, 0.8);
+}
+
+.diary-newsletter p {
+  min-width: 0;
+  margin: 0 0 28px;
+}
+
+.diary-newsletter .newsletter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 116px;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.diary-newsletter .newsletter-form input {
+  min-height: 58px;
+  border-radius: 16px;
+  border-color: rgba(0, 0, 0, 0.3);
+  background: #fff;
+}
+
+.diary-newsletter .newsletter-form button {
+  justify-content: center;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--brand-maroon);
+  text-transform: none;
+}
+
+.diary-footer-art {
+  align-self: end;
+  width: 100%;
+  max-width: 334px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 1100px) {
+  .diary-footer .footer-top-container {
+    grid-template-columns: 1fr;
+  }
+
+  .diary-footer-art {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .diary-navbar .nav-logo {
+    height: 42px;
+  }
+
+  .diary-page {
+    padding: 28px 12px 24px;
+  }
+
+  .diary-intro {
+    margin-bottom: 24px;
+  }
+
+  .diary-heading {
+    max-width: 100%;
+    font-size: clamp(28px, 8vw, 34px);
+    line-height: 34px;
+    -webkit-text-stroke-width: 1.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .diary-description {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .diary-footer {
+    width: 100%;
+    max-width: 100vw;
+    padding: 40px 20px 24px;
+  }
+
+  .diary-footer .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .diary-newsletter .newsletter-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .diary-newsletter .newsletter-form button {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 420px) {
+  .diary-page {
+    padding-inline: 8px;
+  }
+}
