@@ -112,7 +112,7 @@ body {
 .home-hero-content h2 {
   max-width: 780px;
   margin: 0;
-  font-family: ZTChintzy, "Inter Display", Arial, sans-serif;
+  font-family: "New Spirit", "Inter Display";
   font-style: italic;
   text-transform: uppercase;
 }
@@ -170,7 +170,7 @@ body {
 
 .home-section-header h2 {
   margin: 0;
-  font-family: "Inter Display", "Inter Tight", Arial, sans-serif;
+  font-family: "Inter Display";
 }
 
 .home-section-header a {
@@ -277,7 +277,7 @@ body {
 
 .home-editorial-copy h2 {
   margin: 0;
-  font-family: "Inter Display", "Inter Tight", Arial, sans-serif;
+  font-family: "Inter Display";
 }
 
 .home-editorial-copy a {

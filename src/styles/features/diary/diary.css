@@ -1,5 +1,5 @@
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @font-face {
@@ -13,7 +13,7 @@ html {
 body {
   padding-bottom: 0;
   background: var(--bg-color);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .diary-navbar {
@@ -44,7 +44,7 @@ body {
 .diary-heading {
   margin: 0 0 12px;
   color: #ffcc00;
-  font-family: "New Spirit", "Inter Display", Arial, sans-serif;
+  font-family: "New Spirit", "Inter Display";
   font-size: 44px;
   font-style: normal;
   font-weight: 700;

@@ -1,313 +1,63 @@
 .diary-detail-page {
+  display: flex;
+  flex-direction: row;
   position: relative;
+  min-height: 100vh;
   width: 100%;
-  max-width: 100vw;
-  overflow: hidden;
-}
-
-.diary-detail-hero,
-.diary-detail-story,
-.diary-detail-pager {
-  width: min(100%, 1440px);
-  margin: 0 auto;
-}
-
-.diary-detail-hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 744px) minmax(0, 696px);
-  min-height: 124px;
-  padding-top: 32px;
   overflow: visible;
-}
-
-.diary-detail-heading-row {
-  display: grid;
-  grid-template-columns: minmax(220px, 335px) minmax(280px, 344px);
+  padding: 32px;
   gap: 32px;
-  padding-left: 0;
-  z-index: 2;
 }
 
-.diary-detail-heading {
-  margin: 0;
-  max-width: 100%;
-  color: #ffcc00;
-  font-family: "New Spirit", "Inter Display", Arial, sans-serif;
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 44px;
-  letter-spacing: 0;
-  text-transform: capitalize;
-  white-space: nowrap;
-  -webkit-text-stroke: 2px #050505;
-  text-shadow:
-    2px 2px 0 #050505,
-    3px 3px 0 #050505;
+.diary-title-block {
+  width: 100%; 
+  gap: 32px;  
+  display: flex; 
+  flex-direction: row; 
+  align-items: flex-start;
+  align-self: flex-start;
+  position: sticky; 
+  top: 110px;
 }
 
-.diary-detail-intro {
-  margin: 0;
-  color: #191919;
-}
-
-.diary-detail-art {
-  position: absolute;
-  left: 0;
-  top: 124px;
-  width: 744px;
-  height: 762px;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.diary-detail-art span {
-  position: absolute;
-  display: block;
-  color: #f2482f;
-  font-family: "New Spirit", "Inter Display", Arial, sans-serif;
-  font-size: 42px;
-  font-weight: 700;
-  line-height: 0.86;
-  text-shadow:
-    3px 3px 0 #fff4e7,
-    5px 5px 0 rgba(242, 72, 47, 0.24);
-  width: 220px;
-}
-
-.diary-detail-art span:nth-child(1) {
-  left: -42px;
-  top: 78px;
-  transform: rotate(66deg);
-}
-
-.diary-detail-art span:nth-child(2) {
-  left: 120px;
-  top: 122px;
-  transform: rotate(72deg);
-}
-
-.diary-detail-art span:nth-child(3) {
-  left: 300px;
-  top: 72px;
-  transform: rotate(-13deg);
-}
-
-.diary-detail-art span:nth-child(4) {
-  left: 420px;
-  top: 230px;
-  transform: rotate(-67deg);
-}
-
-.diary-detail-art span:nth-child(5) {
-  left: 0;
-  top: 326px;
-  transform: rotate(-10deg);
-}
-
-.diary-detail-art span:nth-child(6) {
-  left: 188px;
-  top: 316px;
-  transform: rotate(-18deg);
-}
-
-.diary-detail-art span:nth-child(7) {
-  left: 126px;
-  top: 480px;
-  transform: rotate(19deg);
-}
-
-.diary-detail-art span:nth-child(8) {
-  left: -48px;
-  top: 620px;
-  transform: rotate(-12deg);
-}
-
-.diary-detail-story {
-  display: grid;
-  grid-template-columns: minmax(0, 744px) minmax(0, 696px);
-  min-height: 794px;
-}
-
-.diary-detail-media {
-  grid-column: 2;
-  width: calc(100% - 64px);
-  margin: 20px 32px 0;
-  aspect-ratio: 632 / 648;
-  overflow: hidden;
-  background: #cfcfcf;
-}
-
-.diary-detail-media img {
-  display: block;
+.diary-title {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.diary-detail-copy {
-  grid-column: 2;
-  display: grid;
-  grid-template-columns: minmax(180px, 276px) minmax(280px, 344px);
-  gap: 12px;
-  width: calc(100% - 64px);
-  margin: 20px 32px 0;
-}
-
-.diary-detail-copy h2,
-.diary-detail-copy p {
   margin: 0;
+  color: #ffcc00; 
+  -webkit-text-stroke: 2px #050505;
 }
 
-.diary-detail-copy p {
-  color: #191919;
-  overflow-wrap: break-word;
+.diary-content {
+  width: 100%; 
+  gap: 20px;  
+  display: flex; 
+  flex-direction: column;
 }
 
-.diary-detail-pager {
-  display: grid;
-  grid-template-columns: minmax(0, 344px) minmax(0, 344px);
-  justify-content: end;
-  gap: 24px;
-  padding: 0 32px 50px 0;
+.diary-text {
+  width: 100%; 
+  padding: 20px;
 }
 
-.diary-detail-pager a {
-  color: #050505;
-  text-decoration: none;
-}
-
-.diary-detail-pager a:last-child {
-  text-align: right;
-}
-
-@media (max-width: 1100px) {
-  .diary-detail-hero {
-    grid-template-columns: 1fr;
-    min-height: 138px;
-    padding: 32px;
-  }
-
-  .diary-detail-heading-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 77px;
-    padding-left: 0;
-  }
-
-  .diary-detail-heading {
-    font-size: 60px;
-    line-height: 60px;
-  }
-
-  .diary-detail-art {
-    display: none;
-  }
-
-  .diary-detail-story {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    padding: 0 32px;
-  }
-
-  .diary-detail-media,
-  .diary-detail-copy {
-    grid-column: 1;
-    width: 100%;
-    margin: 32px 0 0;
-  }
-
-  .diary-detail-media {
-    aspect-ratio: 960 / 984;
-  }
-
-  .diary-detail-copy {
-    grid-template-columns: minmax(0, 1fr) 344px;
-  }
-
-  .diary-detail-pager {
-    grid-template-columns: 344px 344px;
-    justify-content: start;
-    padding: 52px 32px 84px;
-  }
+.diary-navigation {
+  width: 100%; gap: 20px;  display: flex; justify-content: space-between;
 }
 
 @media (max-width: 768px) {
-  .diary-detail-page,
-  .diary-detail-hero,
-  .diary-detail-story,
-  .diary-detail-pager {
-    max-width: 100vw;
-  }
-
-  .diary-detail-hero {
-    min-height: 178px;
-    padding: 16px;
-  }
-
-  .diary-detail-heading-row {
-    display: flex;
+  .diary-detail-page {
     flex-direction: column;
-    align-items: center;
-    gap: 26px;
-    width: 100%;
-    max-width: 100%;
-    text-align: center;
-  }
-
-  .diary-detail-heading {
-    width: 100%;
-    font-size: clamp(30px, 9vw, 36px);
-    line-height: 1;
-    white-space: normal;
-    -webkit-text-stroke-width: 1.5px;
-  }
-
-  .diary-detail-intro {
-    width: 100%;
-    max-width: 361px;
-    padding: 0 6px;
-    overflow-wrap: break-word;
-  }
-
-  .diary-detail-art {
-    display: block;
-    left: -175px;
-    top: 110px;
-    width: 744px;
-    height: 762px;
-    opacity: 0.72;
-  }
-
-  .diary-detail-art span {
-    font-size: 34px;
-  }
-
-  .diary-detail-story {
-    position: relative;
-    z-index: 1;
-    padding: 0 16px;
-  }
-
-  .diary-detail-media {
-    margin-top: 52px;
-    aspect-ratio: 361 / 370;
-    max-width: 100%;
-  }
-
-  .diary-detail-copy {
-    display: block;
-    margin-top: 20px;
-    max-width: 100%;
-    overflow-wrap: break-word;
-  }
-
-  .diary-detail-copy h2 {
-    margin-bottom: 12px;
-  }
-
-  .diary-detail-pager {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 56px 16px;
+    min-height: auto;
     gap: 24px;
-    padding: 54px 16px 56px;
   }
+
+  .diary-title-block {
+    position: static;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .diary-text {
+  padding: 0px;
+}
 }
