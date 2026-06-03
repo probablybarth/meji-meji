@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="src/styles/layout/footer.css" />
     <link rel="stylesheet" href="src/styles/features/diary/diary.css" />
     <link rel="stylesheet" href="src/styles/features/diary/diary-detail.css" />
-</head>
+  </head>
   <body>
     <nav class="navbar diary-navbar" aria-label="Primary navigation">
       <div class="nav-container">
@@ -40,24 +40,25 @@
     </nav>
 
     <main class="diary-detail-page">
-      <div class="diary-title-block">
-        <h1 class="h1 diary-title">
-          SISTERS AT THE TIDE
-        </h1>
-        <div class="body-base-regular" style="width: 100%;">
-         Lorem ipsum dolor sit amet consectetur. Nec vitae id egestas cum fringilla ultrices risus iaculis. Imperdiet egestas venenatis rhoncus posuere.
-        </div>
-      </div>
-      <div class="diary-content">
-        <div style="width: 100%; height: 400px; background-color: #FEE090;"></div>
-        <div class="body-base-regular diary-text">
-         Lorem ipsum dolor sit amet consectetur. Est praesent diam amet eget ut sem vel. Risus elit egestas eget vel pharetra tortor adipiscing amet. Fringilla quis nibh nunc eget eu praesent elementum feugiat odio. Ac et purus ut tincidunt ut. Leo amet sem tellus lacus adipiscing nec. Lacinia fames quisque donec et sit nibh molestie egestas gravida. Pretium facilisis dignissim ut viverra egestas. Sed ullamcorper donec nibh cras nisi eu nunc. Donec ipsum dictumst lacus mi habitasse suscipit sit. Maecenas porttitor volutpat iaculis pellentesque ut. Sed iaculis sed risus consectetur enim habitant.
-        </div>
-        <div class="diary-navigation">
-        <div class="label-m">Previous</div>
-        <div class="label-m">Next</div>
-      </div>
-      </div>     
+      <header class="diary-title-block">
+        <h1 class="h1 diary-title">SISTERS AT THE TIDE</h1>
+        <p class="body-base-regular diary-summary">
+          Lorem ipsum dolor sit amet consectetur. Nec vitae id egestas cum fringilla ultrices risus iaculis. Imperdiet egestas venenatis rhoncus posuere.
+        </p>
+      </header>
+
+      <article class="diary-content">
+        <figure class="diary-feature-image" role="img" aria-label="Sisters at the tide feature image"></figure>
+
+        <p class="body-base-regular diary-text">
+          Lorem ipsum dolor sit amet consectetur. Est praesent diam amet eget ut sem vel. Risus elit egestas eget vel pharetra tortor adipiscing amet. Fringilla quis nibh nunc eget eu praesent elementum feugiat odio. Ac et purus ut tincidunt ut. Leo amet sem tellus lacus adipiscing nec. Lacinia fames quisque donec et sit nibh molestie egestas gravida. Pretium facilisis dignissim ut viverra egestas. Sed ullamcorper donec nibh cras nisi eu nunc. Donec ipsum dictumst lacus mi habitasse suscipit sit. Maecenas porttitor volutpat iaculis pellentesque ut. Sed iaculis sed risus consectetur enim habitant.
+        </p>
+
+        <nav class="diary-navigation" aria-label="Diary posts">
+          <a class="label-m" href="#">Previous</a>
+          <a class="label-m" href="#">Next</a>
+        </nav>
+      </article>
     </main>
 
   </body>
