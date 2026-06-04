@@ -3,216 +3,189 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Meji Meji | Pre-Order Guide</title>
+    <title>Meji Meji | Shipping, Returns &amp; Pre-Orders</title>
     <link rel="stylesheet" href="src/styles/base/global.css" />
     <link rel="stylesheet" href="src/styles/layout/navbar.css" />
     <link rel="stylesheet" href="src/styles/layout/footer.css" />
     <link rel="stylesheet" href="src/styles/features/returns/returns.css" />
-</head>
+    <script src="src/scripts/components/site-navbar.js" defer></script>
+    <script src="src/scripts/components/site-footer.js" defer></script>
+  </head>
   <body>
-    <nav class="navbar">
-      <div class="nav-container">
-        <div class="nav-left desktop-only">
-          <a class="nav-item text-label-xs" href="products.html">Shop</a>
-          <a class="nav-item text-label-xs" href="dairy.html">Dairy</a>
-          <a class="nav-item text-label-xs" href="returns-exchanges.html" aria-current="page">Pre-Order</a>
-        </div>
-        <div class="nav-left mobile-only">
-          <button class="nav-item nav-menu-trigger text-body-small-medium" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
-        </div>
-
-        <div class="nav-center">
-          <a href="index.html" aria-label="Meji Meji home">
-            <img src="public/assets/images/brand/mejimeji_logo.png" alt="Logo" class="nav-logo" />
-          </a>
-        </div>
-
-        <div class="nav-right desktop-only">
-          <span class="nav-item text-label-xs">search</span>
-          <span class="nav-item text-label-xs">Customer Service</span>
-          <span class="nav-item text-label-xs">USA | $</span>
-          <span class="nav-item text-label-xs">Cart | 0</span>
-        </div>
-        <div class="nav-right mobile-only">
-          <span class="nav-item text-label-xs">Cart | 0</span>
-        </div>
-      </div>
-    </nav>
+    <site-navbar></site-navbar>
 
     <main class="returns-page">
-      <section class="returns-hero">
+      <section class="returns-hero" aria-labelledby="policy-title">
         <div class="returns-hero-copy">
-          <h1 class="text-heading-h2">Pre-Order Info</h1>
-          <p class="returns-intro text-body-large-regular">
-            Thank you for choosing our new collection. Orders are processed within 1 to 2 weeks of purchase. If the item is a pre-order, expect a delivery time of at least 3 weeks.
+          <p class="returns-kicker label-xs">Customer Service</p>
+          <h1 id="policy-title" class="h2">Orders, Shipping &amp; Refunds</h1>
+          <p class="returns-intro body-large-regular">
+            Thank you for choosing Meji Meji. Here is the quick gist on when your order ships, how pre-orders work, and what to do if you need help with a return or refund.
           </p>
         </div>
 
-        <div class="returns-hero-panel">
+        <div class="returns-hero-panel" aria-label="Quick order information">
           <div class="returns-hero-stat">
-            <span class="text-body-small-medium">Standard orders</span>
-            <strong class="text-heading-h3">1 to 2 weeks</strong>
+            <span class="body-small-medium">Standard orders</span>
+            <strong class="h4">1 to 2 weeks</strong>
           </div>
           <div class="returns-hero-stat">
-            <span class="text-body-small-medium">Pre-order items</span>
-            <strong class="text-heading-h3">3 weeks minimum</strong>
+            <span class="body-small-medium">Pre-order items</span>
+            <strong class="h4">3 weeks minimum</strong>
           </div>
           <div class="returns-hero-stat">
-            <span class="text-body-small-medium">Mixed carts</span>
-            <strong class="text-heading-h3">Shipped separately</strong>
+            <span class="body-small-medium">Mixed carts</span>
+            <strong class="h4">Shipped separately</strong>
           </div>
         </div>
       </section>
 
-      <section class="returns-grid" aria-label="Pre-order details">
-        <article class="returns-card returns-card--wide">
-          <p class="text-body-small-medium returns-card-label">Overview</p>
-          <h2 class="text-heading-h2">What to expect</h2>
-          <p class="text-body-base-regular">
-            We are still moving fast, but we are focused on improving efficiency as we grow. For pre-order items, the estimated wait time is around 3 weeks.
-          </p>
-          <p class="text-body-base-regular">
-            If you order a pre-order item along with something from our stocked collection, our team will cover the shipping difference so each item is sent separately.
-          </p>
-          <p class="returns-note text-body-small-regular">
-            No worry, we are committed to making sure the wait is worth it.
-          </p>
-        </article>
+      <section class="policy-tabs-section" aria-label="Customer service policies">
+        <div class="policy-tabs" role="tablist" aria-label="Policy topics">
+          <button class="policy-tab label-s is-active" type="button" role="tab" id="tab-returns" aria-selected="true" aria-controls="panel-returns" data-policy-tab="returns">
+            Returns &amp; Refunds
+          </button>
+          <button class="policy-tab label-s" type="button" role="tab" id="tab-shipping" aria-selected="false" aria-controls="panel-shipping" data-policy-tab="shipping" tabindex="-1">
+            Shipping Details
+          </button>
+          <button class="policy-tab label-s" type="button" role="tab" id="tab-preorder" aria-selected="false" aria-controls="panel-preorder" data-policy-tab="preorder" tabindex="-1">
+            Pre-Order Policy
+          </button>
+        </div>
 
-        <article class="returns-card">
-          <p class="text-body-small-medium returns-card-label">Meaning</p>
-          <h2 class="text-heading-h4">What pre-order means</h2>
-          <p class="text-body-base-regular">
-            Pre-ordering lets you reserve an item before it is officially released or restocked. It is like calling dibs when it arrives.
-          </p>
-          <p class="text-body-base-regular">
-            The estimated wait time for pre-orders is around 3 weeks.
-          </p>
-        </article>
-
-        <article class="returns-card">
-          <p class="text-body-small-medium returns-card-label">How to pre-order</p>
-          <h2 class="text-heading-h4">Steps to reserve an item</h2>
-          <ul class="returns-list text-body-base-regular">
-            <li>Look for the Pre-Order button on the product page of the item you want.</li>
-            <li>Add it to your cart.</li>
-            <li>Complete checkout to secure your spot in line.</li>
-          </ul>
-        </article>
-
-        <article class="returns-card">
-          <p class="text-body-small-medium returns-card-label">Shipping</p>
-          <h2 class="text-heading-h4">Separate fulfillment</h2>
-          <p class="text-body-base-regular">
-            If your order includes a pre-order item and something from the stocked collection, the shipping difference is covered so each item is sent separately.
-          </p>
-        </article>
-
-        <article class="returns-card returns-card--wide">
-          <p class="text-body-small-medium returns-card-label">Reminder</p>
-          <h2 class="text-heading-h2">Worth the wait</h2>
-          <div class="returns-columns">
-            <div>
-              <h3 class="text-label-l">For new collection orders</h3>
-              <ul class="returns-list text-body-base-regular">
-                <li>Orders are processed within 1 to 2 weeks of purchase.</li>
-                <li>We are still improving our efficiency.</li>
-                <li>The goal is to make the wait feel worth it.</li>
-              </ul>
-            </div>
-            <div>
-              <h3 class="text-label-l">For pre-orders</h3>
-              <ul class="returns-list text-body-base-regular">
-                <li>Minimum delivery time is about 3 weeks.</li>
-                <li>Pre-order items are reserved before release or restock.</li>
-                <li>Use the Pre-Order button to start the process.</li>
-              </ul>
-            </div>
+        <div class="policy-panel is-active" id="panel-returns" role="tabpanel" aria-labelledby="tab-returns" data-policy-panel="returns">
+          <div class="policy-panel-header">
+            <p class="returns-card-label body-small-medium">Returns &amp; Refunds</p>
+            <h2 class="h3">If something is not right</h2>
+            <p class="body-base-regular">
+              Reach out as soon as possible with your order number and clear photos if your item arrived damaged, incorrect, or with a production issue.
+            </p>
           </div>
-        </article>
+
+          <div class="policy-detail-grid">
+            <article class="policy-detail">
+              <h3 class="label-l">Return condition</h3>
+              <p class="body-base-regular">
+                Items should be unworn, unwashed, unused, and returned with their original packaging or tags where applicable.
+              </p>
+            </article>
+            <article class="policy-detail">
+              <h3 class="label-l">Refund review</h3>
+              <p class="body-base-regular">
+                Refunds are reviewed after the item is received and inspected. Approved refunds are returned to the original payment method.
+              </p>
+            </article>
+            <article class="policy-detail">
+              <h3 class="label-l">Before shipping back</h3>
+              <p class="body-base-regular">
+                Please contact us before sending anything back so our team can confirm the next step and the correct return details.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="policy-panel" id="panel-shipping" role="tabpanel" aria-labelledby="tab-shipping" data-policy-panel="shipping" hidden>
+          <div class="policy-panel-header">
+            <p class="returns-card-label body-small-medium">Shipping Details</p>
+            <h2 class="h3">How your order moves</h2>
+            <p class="body-base-regular">
+              Standard orders are processed within 1 to 2 weeks of purchase. Once your package is ready, shipping updates are sent using the contact details provided at checkout.
+            </p>
+          </div>
+
+          <div class="policy-timeline" aria-label="Shipping timeline">
+            <article class="policy-step">
+              <span class="policy-step-number label-xs">01</span>
+              <div>
+                <h3 class="label-l">Order received</h3>
+                <p class="body-base-regular">Your payment confirms the order and places it in our processing queue.</p>
+              </div>
+            </article>
+            <article class="policy-step">
+              <span class="policy-step-number label-xs">02</span>
+              <div>
+                <h3 class="label-l">Processing</h3>
+                <p class="body-base-regular">Most standard orders are prepared within 1 to 2 weeks. Pre-orders take longer because the item is being released or restocked.</p>
+              </div>
+            </article>
+            <article class="policy-step">
+              <span class="policy-step-number label-xs">03</span>
+              <div>
+                <h3 class="label-l">Fulfillment</h3>
+                <p class="body-base-regular">If your cart includes stocked and pre-order items, we cover the shipping difference so each item can be sent separately.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="policy-panel" id="panel-preorder" role="tabpanel" aria-labelledby="tab-preorder" data-policy-panel="preorder" hidden>
+          <div class="policy-panel-header">
+            <p class="returns-card-label body-small-medium">Pre-Order Policy</p>
+            <h2 class="h3">Reserve it before it lands</h2>
+            <p class="body-base-regular">
+              Pre-ordering lets you reserve an item before it is officially released or restocked. It is like calling dibs before it arrives.
+            </p>
+          </div>
+
+          <div class="preorder-layout">
+            <article class="policy-detail policy-detail--emphasis">
+              <h3 class="label-l">What to expect</h3>
+              <p class="body-base-regular">
+                The estimated wait time for pre-orders is around 3 weeks minimum. We are still moving fast and improving efficiency as we grow.
+              </p>
+              <p class="returns-note body-small-regular">No worry, we are committed to making sure the wait is worth it.</p>
+            </article>
+
+            <article class="policy-detail">
+              <h3 class="label-l">How to pre-order</h3>
+              <ol class="returns-list body-base-regular">
+                <li>Look for the Pre-Order button on the product page.</li>
+                <li>Add the item to your cart.</li>
+                <li>Complete checkout to secure your spot in line.</li>
+              </ol>
+            </article>
+          </div>
+        </div>
       </section>
     </main>
 
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay" hidden></div>
-    <aside class="mobile-menu" id="mobileMenu" aria-hidden="true" aria-label="Mobile navigation">
-      <div class="mobile-menu-header">
-        <span class="text-body-small-medium">Menu</span>
-        <button class="mobile-menu-close" type="button" aria-label="Close menu">Close</button>
-      </div>
-      <nav class="mobile-menu-links">
-        <a href="index.html">Home</a>
-        <a href="products.html">Shop</a>
-        <a href="dairy.html">Dairy</a>
-        <a href="returns-exchanges.html" aria-current="page">Pre-order guide</a>
-      </nav>
-    </aside>
-
-    <footer class="site-footer">
-      <div class="footer-container">
-        <div class="footer-top-container">
-          <div class="footer-column">
-            <h3 class="text-body-small-medium">Shop</h3>
-            <ul>
-              <li><a class="text-body-base-regular" href="products.html">New arrivals</a></li>
-              <li><a class="text-body-base-regular" href="products.html">Restocks</a></li>
-              <li><a class="text-body-base-regular" href="products.html">All products</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-column">
-            <h3 class="text-body-small-medium">Meji Meji</h3>
-            <ul>
-              <li><a class="text-body-base-regular" href="dairy.html">Diary</a></li>
-              <li><a class="text-body-base-regular" href="products.html">Gallery</a></li>
-              <li><a class="text-body-base-regular" href="returns-exchanges.html">Pre-order guide</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-column newsletter-column">
-            <h3 class="text-body-small-medium">Newsletter</h3>
-            <p class="text-body-small-regular">Get first access to drops, diary entries, and restock notes.</p>
-            <form class="newsletter-form">
-              <input class="text-body-base-regular" type="email" placeholder="Email address" aria-label="Email address" />
-              <button class="text-label-xs" type="submit">Join</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <site-footer variant="standard"></site-footer>
 
     <script>
-      const menuTrigger = document.querySelector('.nav-menu-trigger');
-      const menu = document.getElementById('mobileMenu');
-      const menuOverlay = document.getElementById('mobileMenuOverlay');
-      const closeButton = document.querySelector('.mobile-menu-close');
+      const tabs = Array.from(document.querySelectorAll("[data-policy-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-policy-panel]"));
 
-      function openMenu() {
-        menu.classList.add('is-open');
-        menuOverlay.hidden = false;
-        menuOverlay.classList.add('is-visible');
-        menu.setAttribute('aria-hidden', 'false');
-        menuTrigger.setAttribute('aria-expanded', 'true');
-        document.body.classList.add('menu-open');
+      function activatePolicyTab(activeTab) {
+        tabs.forEach((tab) => {
+          const isActive = tab === activeTab;
+          tab.classList.toggle("is-active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+          tab.tabIndex = isActive ? 0 : -1;
+        });
+
+        panels.forEach((panel) => {
+          const isActive = panel.dataset.policyPanel === activeTab.dataset.policyTab;
+          panel.classList.toggle("is-active", isActive);
+          panel.hidden = !isActive;
+        });
       }
 
-      function closeMenu() {
-        menu.classList.remove('is-open');
-        menuOverlay.classList.remove('is-visible');
-        menu.setAttribute('aria-hidden', 'true');
-        menuTrigger.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('menu-open');
-        window.setTimeout(() => {
-          if (!menu.classList.contains('is-open')) {
-            menuOverlay.hidden = true;
-          }
-        }, 220);
-      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activatePolicyTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
 
-      menuTrigger.addEventListener('click', openMenu);
-      closeButton.addEventListener('click', closeMenu);
-      menuOverlay.addEventListener('click', closeMenu);
-      window.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeMenu();
+          event.preventDefault();
+          let nextIndex = index;
+
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === "Home") nextIndex = 0;
+          if (event.key === "End") nextIndex = tabs.length - 1;
+
+          tabs[nextIndex].focus();
+          activatePolicyTab(tabs[nextIndex]);
+        });
       });
     </script>
   </body>

@@ -9,35 +9,11 @@
     <link rel="stylesheet" href="src/styles/layout/footer.css" />
     <link rel="stylesheet" href="src/styles/features/diary/diary.css" />
     <link rel="stylesheet" href="src/styles/features/diary/diary-detail.css" />
+    <script src="src/scripts/components/site-navbar.js" defer></script>
+    <script src="src/scripts/components/site-footer.js" defer></script>
   </head>
   <body>
-    <nav class="navbar diary-navbar" aria-label="Primary navigation">
-      <div class="nav-container">
-        <div class="nav-left desktop-only">
-          <a class="nav-item text-label-xs" href="products.html">Shop</a>
-          <a class="nav-item text-label-xs" href="products.html">Explore</a>
-          <a class="nav-item text-label-xs" href="returns-exchanges.html">About</a>
-        </div>
-        <div class="nav-left mobile-only">
-          <a class="nav-item text-label-xs" href="products.html">Menu</a>
-        </div>
-
-        <div class="nav-center">
-          <a href="index.html" aria-label="Meji Meji home">
-            <img src="public/assets/images/brand/mejimeji_logo.png" alt="Meji Meji" class="nav-logo" />
-          </a>
-        </div>
-
-        <div class="nav-right desktop-only">
-          <span class="nav-item text-label-xs">Search</span>
-          <span class="nav-item text-label-xs">Cart</span>
-          <span class="nav-item text-label-xs">0</span>
-        </div>
-        <div class="nav-right mobile-only">
-          <span class="nav-item text-label-xs">Cart | 0</span>
-        </div>
-      </div>
-    </nav>
+    <site-navbar></site-navbar>
 
     <main class="diary-detail-page">
       <header class="diary-title-block">
@@ -61,5 +37,6 @@
       </article>
     </main>
 
+    <site-footer variant="diary"></site-footer>
   </body>
 </html>

@@ -171,9 +171,7 @@ body {
   padding: 0 0 40px 0;
   width: 100%;
   overflow-x: clip;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: block;
   font-family: var(--font-family-body);
   font-optical-sizing: auto;
   min-height: 100vh;
@@ -183,10 +181,6 @@ a {
   color: inherit;
 }
 
-header {
-  text-align: center;
-  padding-top: 40px;
-}
 
 
 

@@ -1,3 +1,11 @@
+/* --- Navigation Bar Custom Element Reservation --- */
+site-navbar {
+  display: block;
+  width: 100%;
+  min-height: 67px;
+  background: var(--bg-color);
+}
+
 /* --- Navigation Bar --- */
 .navbar {
     width: 100%;
@@ -31,12 +39,18 @@
     display: flex;
     justify-content: center;
   }
+
+  .nav-center a {
+    display: flex;
+    align-items: center;
+  }
   
   .nav-right {
     justify-content: flex-end;
   }
   
   .nav-logo {
+    display: block;
     height: 48px;
     width: auto;
   }
@@ -60,6 +74,9 @@
 
 
 @media (max-width: 768px) {
+    site-navbar {
+        min-height: 49px;
+    }
 
     .navbar {
         z-index: 999;

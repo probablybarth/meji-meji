@@ -1,8 +1,5 @@
 body {
-  display: block;
-  min-height: 100vh;
   padding-bottom: 0;
-  background: #fdf9f0;
 }
 
 .home-page {

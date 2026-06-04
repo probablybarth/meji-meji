@@ -8,36 +8,10 @@
     <link rel="stylesheet" href="src/styles/layout/navbar.css">
     <link rel="stylesheet" href="src/styles/base/global.css">
     <script src="src/scripts/features/product-detail/product-gallery.js" defer></script>
+    <script src="src/scripts/components/site-navbar.js" defer></script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-          <div class="nav-left desktop-only">
-            <a class="nav-item text-label-xs" href="products.html">Shop</a>
-            <a class="nav-item text-label-xs" href="dairy.html">Dairy</a>
-            <a class="nav-item text-label-xs" href="products.html">Gallery</a>
-          </div>
-          <div class="nav-left mobile-only">
-            <a class="nav-item text-label-xs" href="products.html">Menu</a>
-          </div>
-          
-          <div class="nav-center">
-            <a href="index.html" aria-label="Meji Meji home">
-              <img src="public/assets/images/brand/mejimeji_logo.png" alt="Logo" class="nav-logo">
-            </a>
-          </div>
-          
-          <div class="nav-right desktop-only">
-            <span class="nav-item text-label-xs">search</span>
-            <span class="nav-item text-label-xs">Customer Service</span>
-            <span class="nav-item text-label-xs">USA | $</span>
-            <span class="nav-item text-label-xs">Cart | 0</span>
-          </div>
-          <div class="nav-right mobile-only">
-            <span class="nav-item text-label-xs">Cart | 0</span>
-          </div>
-        </div>
-    </nav>
+    <site-navbar></site-navbar>
     <div class="pdp-container">
         <!-- FIRST ROW: Product Info (Header) -->
         <header class="pdp-row pdp-header">
