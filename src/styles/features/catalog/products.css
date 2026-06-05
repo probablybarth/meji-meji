@@ -15,6 +15,7 @@
 /* --- Product Grid --- */
 .product-container {
   width: 100%;
+  background: linear-gradient(180deg, #fdf9f0 0%, #fff 100%);
 }
 
 
