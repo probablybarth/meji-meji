@@ -19,6 +19,7 @@ body, html {
     display: flex;
     flex-direction: column; /* Default for mobile */
     width: 100%;
+    background: linear-gradient(180deg, #fdf9f0 0%, #fff 100%);
 }
 
 /* Common Row/Column Styles */
