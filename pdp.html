@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Detail Page</title>
-
     <link rel="stylesheet" href="src/styles/features/product-detail/pdp.css">
     <link rel="stylesheet" href="src/styles/layout/navbar.css">
     <link rel="stylesheet" href="src/styles/base/global.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
     <script src="src/scripts/features/product-detail/product-gallery.js" defer></script>
     <script src="src/scripts/components/site-navbar.js" defer></script>
 </head>
@@ -106,5 +106,11 @@
                  </div>
              </section>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script>
+      const lenis = new Lenis({
+        autoRaf: true,
+      });
+    </script>
 </body>
 </html>
