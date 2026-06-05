@@ -7,6 +7,7 @@
   overflow: visible;
   padding: 32px;
   gap: 32px;
+  background: linear-gradient(180deg, #fdf9f0 0%, #fff 100%);
 }
 
 .policy-section {
