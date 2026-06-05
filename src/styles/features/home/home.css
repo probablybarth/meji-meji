@@ -6,6 +6,7 @@ body {
   width: 100%;
   overflow: hidden;
   color: #14110f;
+  background: linear-gradient(180deg, #fdf9f0 0%, #fff 100%);
 }
 
 .home-hero {
