@@ -20,144 +20,6 @@
   /* Typography tokens */
   --font-family-heading: "New Spirit", "Inter Display";
   --font-family-body: "Inter Display";
-
-  --font-display-size: 72px;
-  --font-display-line-height: 80px;
-  --font-display-weight: 800;
-  --font-display-letter-spacing: -2px;
-
-  --font-heading-h1-size: 44px;
-  --font-heading-h1-line-height: 48px;
-  --font-heading-h1-weight: 700;
-  --font-heading-h1-letter-spacing: 0px;
-
-  --font-heading-h2-size: 40px;
-  --font-heading-h2-line-height: 44px;
-  --font-heading-h2-weight: 700;
-  --font-heading-h2-letter-spacing: 0px;
-
-  --font-heading-h3-size: 36px;
-  --font-heading-h3-line-height: 40px;
-  --font-heading-h3-weight: 700;
-  --font-heading-h3-letter-spacing: 0px;
-
-  --font-heading-h4-size: 32px;
-  --font-heading-h4-line-height: 36px;
-  --font-heading-h4-weight: 600;
-  --font-heading-h4-letter-spacing: 0px;
-
-  --font-heading-h5-size: 28px;
-  --font-heading-h5-line-height: 32px;
-  --font-heading-h5-weight: 600;
-  --font-heading-h5-letter-spacing: 0px;
-
-  --font-heading-h6-size: 24px;
-  --font-heading-h6-line-height: 28px;
-  --font-heading-h6-weight: 600;
-  --font-heading-h6-letter-spacing: 0px;
-
-  --font-body-large-medium-size: 16px;
-  --font-body-large-medium-line-height: 24px;
-  --font-body-large-medium-weight: 500;
-  --font-body-large-medium-letter-spacing: -0.2px;
-
-  --font-body-large-regular-size: 16px;
-  --font-body-large-regular-line-height: 24px;
-  --font-body-large-regular-weight: 400;
-  --font-body-large-regular-letter-spacing: -0.2px;
-
-  --font-body-base-medium-size: 14px;
-  --font-body-base-medium-line-height: 22px;
-  --font-body-base-medium-weight: 500;
-  --font-body-base-medium-letter-spacing: -0.2px;
-
-  --font-body-base-regular-size: 14px;
-  --font-body-base-regular-line-height: 22px;
-  --font-body-base-regular-weight: 400;
-  --font-body-base-regular-letter-spacing: -0.2px;
-
-  --font-body-small-medium-size: 12px;
-  --font-body-small-medium-line-height: 20px;
-  --font-body-small-medium-weight: 500;
-  --font-body-small-medium-letter-spacing: 0px;
-
-  --font-body-small-regular-size: 12px;
-  --font-body-small-regular-line-height: 20px;
-  --font-body-small-regular-weight: 400;
-  --font-body-small-regular-letter-spacing: 0px;
-
-  --font-label-l-size: 18px;
-  --font-label-l-line-height: 20px;
-  --font-label-l-weight: 600;
-  --font-label-l-letter-spacing: -0.4px;
-
-  --font-label-m-size: 16px;
-  --font-label-m-line-height: 20px;
-  --font-label-m-weight: 500;
-  --font-label-m-letter-spacing: -0.4px;
-
-  --font-label-s-size: 14px;
-  --font-label-s-line-height: 18px;
-  --font-label-s-weight: 500;
-  --font-label-s-letter-spacing: -0.2px;
-
-  --font-label-xs-size: 12px;
-  --font-label-xs-line-height: 16px;
-  --font-label-xs-weight: 500;
-  --font-label-xs-letter-spacing: 0px;
-}
-
-@media (max-width: 810px) {
-  :root {
-    --font-display-size: 56px;
-    --font-display-line-height: 64px;
-    --font-display-letter-spacing: -1.2px;
-
-    --font-heading-h1-size: 40px;
-    --font-heading-h1-line-height: 44px;
-
-    --font-heading-h2-size: 36px;
-    --font-heading-h2-line-height: 40px;
-
-    --font-heading-h3-size: 32px;
-    --font-heading-h3-line-height: 36px;
-
-    --font-heading-h4-size: 28px;
-    --font-heading-h4-line-height: 32px;
-
-    --font-heading-h5-size: 24px;
-    --font-heading-h5-line-height: 28px;
-
-    --font-heading-h6-size: 20px;
-    --font-heading-h6-line-height: 24px;
-  }
-}
-
-@media (max-width: 393px) {
-  :root {
-    --font-display-size: 64px;
-    --font-display-line-height: 68px;
-    --font-display-letter-spacing: -1.6px;
-
-    --font-heading-h1-size: 36px;
-    --font-heading-h1-line-height: 40px;
-    --font-heading-h1-weight: 600;
-
-    --font-heading-h2-size: 32px;
-    --font-heading-h2-line-height: 36px;
-
-    --font-heading-h3-size: 28px;
-    --font-heading-h3-line-height: 32px;
-
-    --font-heading-h4-size: 24px;
-    --font-heading-h4-line-height: 28px;
-
-    --font-heading-h5-size: 20px;
-    --font-heading-h5-line-height: 24px;
-
-    --font-heading-h6-size: 18px;
-    --font-heading-h6-line-height: 24px;
-  }
 }
 
 * {
@@ -314,136 +176,213 @@ a {
 
 .display {
   font-family: var(--font-family-body);
-  font-size: var(--font-display-size);
-  line-height: var(--font-display-line-height);
-  font-weight: var(--font-display-weight);
-  letter-spacing: var(--font-display-letter-spacing);
+  font-size: 72px;
+  line-height: 80px;
+  font-weight: 800;
+  letter-spacing: -2px;
 }
 
 .h1 {
   font-family: var(--font-family-heading);
-  font-size: var(--font-heading-h1-size);
-  line-height: var(--font-heading-h1-line-height);
-  font-weight: var(--font-heading-h1-weight);
-  letter-spacing: var(--font-heading-h1-letter-spacing);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: 0px;
 }
 
 .h2 {
   font-family: var(--font-family-heading);
-  font-size: var(--font-heading-h2-size);
-  line-height: var(--font-heading-h2-line-height);
-  font-weight: var(--font-heading-h2-weight);
-  letter-spacing: var(--font-heading-h2-letter-spacing);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0px;
 }
 
 .h3 {
   font-family: var(--font-family-heading);
-  font-size: var(--font-heading-h3-size);
-  line-height: var(--font-heading-h3-line-height);
-  font-weight: var(--font-heading-h3-weight);
-  letter-spacing: var(--font-heading-h3-letter-spacing);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: 0px;
 }
 
 .h4 {
   font-family: var(--font-family-heading);
-  font-size: var(--font-heading-h4-size);
-  line-height: var(--font-heading-h4-line-height);
-  font-weight: var(--font-heading-h4-weight);
-  letter-spacing: var(--font-heading-h4-letter-spacing);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0px;
 }
 
 .h5 {
   font-family: var(--font-family-heading);
-  font-size: var(--font-heading-h5-size);
-  line-height: var(--font-heading-h5-line-height);
-  font-weight: var(--font-heading-h5-weight);
-  letter-spacing: var(--font-heading-h5-letter-spacing);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0px;
 }
 
 .h6 {
   font-family: var(--font-family-heading);
-  font-size: var(--font-heading-h6-size);
-  line-height: var(--font-heading-h6-line-height);
-  font-weight: var(--font-heading-h6-weight);
-  letter-spacing: var(--font-heading-h6-letter-spacing);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0px;
 }
 
 .body-large-medium {
   font-family: var(--font-family-body);
-  font-size: var(--font-body-large-medium-size);
-  line-height: var(--font-body-large-medium-line-height);
-  font-weight: var(--font-body-large-medium-weight);
-  letter-spacing: var(--font-body-large-medium-letter-spacing);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
 }
 
 .body-large-regular {
   font-family: var(--font-family-body);
-  font-size: var(--font-body-large-regular-size);
-  line-height: var(--font-body-large-regular-line-height);
-  font-weight: var(--font-body-large-regular-weight);
-  letter-spacing: var(--font-body-large-regular-letter-spacing);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
 }
 
 .body-base-medium {
   font-family: var(--font-family-body);
-  font-size: var(--font-body-base-medium-size);
-  line-height: var(--font-body-base-medium-line-height);
-  font-weight: var(--font-body-base-medium-weight);
-  letter-spacing: var(--font-body-base-medium-letter-spacing);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
 }
 
 .body-base-regular {
   font-family: var(--font-family-body);
-  font-size: var(--font-body-base-regular-size);
-  line-height: var(--font-body-base-regular-line-height);
-  font-weight: var(--font-body-base-regular-weight);
-  letter-spacing: var(--font-body-base-regular-letter-spacing);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
 }
 
 .body-small-medium {
   font-family: var(--font-family-body);
-  font-size: var(--font-body-small-medium-size);
-  line-height: var(--font-body-small-medium-line-height);
-  font-weight: var(--font-body-small-medium-weight);
-  letter-spacing: var(--font-body-small-medium-letter-spacing);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0px;
 }
 
 .body-small-regular {
   font-family: var(--font-family-body);
-  font-size: var(--font-body-small-regular-size);
-  line-height: var(--font-body-small-regular-line-height);
-  font-weight: var(--font-body-small-regular-weight);
-  letter-spacing: var(--font-body-small-regular-letter-spacing);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0px;
 }
 
 .label-l {
   font-family: var(--font-family-body);
-  font-size: var(--font-label-l-size);
-  line-height: var(--font-label-l-line-height);
-  font-weight: var(--font-label-l-weight);
-  letter-spacing: var(--font-label-l-letter-spacing);
+  font-size: 18px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
 }
 
 .label-m {
   font-family: var(--font-family-body);
-  font-size: var(--font-label-m-size);
-  line-height: var(--font-label-m-line-height);
-  font-weight: var(--font-label-m-weight);
-  letter-spacing: var(--font-label-m-letter-spacing);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
 }
 
 .label-s {
   font-family: var(--font-family-body);
-  font-size: var(--font-label-s-size);
-  line-height: var(--font-label-s-line-height);
-  font-weight: var(--font-label-s-weight);
-  letter-spacing: var(--font-label-s-letter-spacing);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
 }
 
 .label-xs {
   font-family: var(--font-family-body);
-  font-size: var(--font-label-xs-size);
-  line-height: var(--font-label-xs-line-height);
-  font-weight: var(--font-label-xs-weight);
-  letter-spacing: var(--font-label-xs-letter-spacing);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+
+@media (max-width: 1024px) {
+  .display {
+    font-size: 56px;
+    line-height: 64px;
+    letter-spacing: -1.2px;
+  }
+
+  .h1 {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .h2 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .h3 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .h4 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .h5 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .h6 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .display {
+    font-size: 64px;
+    line-height: 68px;
+    letter-spacing: -1.6px;
+  }
+
+  .h1 {
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 600;
+  }
+
+  .h2 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .h3 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .h4 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .h5 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .h6 {
+    font-size: 18px;
+    line-height: 24px;
+  }
 }
