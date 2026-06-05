@@ -1,6 +1,18 @@
 class SiteNavbar extends HTMLElement {
     connectedCallback() {
         this.render();
+        this.navbar = this.querySelector(".navbar");
+        this.handleScroll = this.handleScroll.bind(this);
+        window.addEventListener("scroll", this.handleScroll, { passive: true });
+        this.handleScroll();
+    }
+
+    disconnectedCallback() {
+        window.removeEventListener("scroll", this.handleScroll);
+    }
+
+    handleScroll() {
+        this.navbar?.classList.toggle("navbar--filled", window.scrollY > 0);
     }
 
     render() {
