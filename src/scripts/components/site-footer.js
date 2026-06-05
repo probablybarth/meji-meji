@@ -15,13 +15,13 @@ class SiteFooter extends HTMLElement {
                                     <li><a class="text-body-base-regular" href="products.html">Shop</a></li>
                                     <li><a class="text-body-base-regular" href="dairy.html">Diary</a></li>
                                     <li><a class="text-body-base-regular" href="products.html">Gallery</a></li>
-                                    <li><a class="text-body-base-regular" href="returns-exchanges.html">Pre-Order Guide</a></li>
+                                    <li><a class="text-body-base-regular" href="policy.html">Pre-Order Guide</a></li>
                                 </ul>
                             </div>
                             <div class="footer-column">
                                 <h3 class="text-label-xs">Help</h3>
                                 <ul>
-                                    <li><a class="text-body-base-regular" href="returns-exchanges.html">Returns</a></li>
+                                    <li><a class="text-body-base-regular" href="policy.html">Returns</a></li>
                                     <li><a class="text-body-base-regular" href="#">FAQs</a></li>
                                     <li><a class="text-body-base-regular" href="#">Shipping &amp; Delivery</a></li>
                                 </ul>
