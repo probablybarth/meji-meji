@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Meji Meji | Blog Title</title>
     <link rel="stylesheet" href="src/styles/base/global.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
     <link rel="stylesheet" href="src/styles/layout/navbar.css" />
     <link rel="stylesheet" href="src/styles/layout/footer.css" />
     <link rel="stylesheet" href="src/styles/features/policy/policy.css" />
@@ -200,5 +201,11 @@
     </main>
 
     <site-footer variant="standard"></site-footer>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script>
+      const lenis = new Lenis({
+        autoRaf: true,
+      });
+    </script>
   </body>
 </html>
