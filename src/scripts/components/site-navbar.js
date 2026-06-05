@@ -8,12 +8,12 @@ class SiteNavbar extends HTMLElement {
             <nav class="navbar" aria-label="Primary navigation">
                 <div class="nav-container">
                     <div class="nav-left desktop-only">
-                        <a class="nav-item text-label-xs" href="products.html">Shop</a>
-                        <a class="nav-item text-label-xs" href="dairy.html">Diary</a>
-                        <a class="nav-item text-label-xs" href="returns-exchanges.html">Pre-Order</a>
+                        <a class="nav-item label-xs" href="products.html">Shop</a>
+                        <a class="nav-item label-xs" href="dairy.html">Diary</a>
+                        <a class="nav-item label-xs" href="policy.html">Pre-Order</a>
                     </div>
                     <div class="nav-left mobile-only">
-                        <a class="nav-item text-label-xs" href="products.html">Menu</a>
+                        <a class="nav-item label-xs" href="products.html">Menu</a>
                     </div>
                     
                     <div class="nav-center">
@@ -23,13 +23,12 @@ class SiteNavbar extends HTMLElement {
                     </div>
                     
                     <div class="nav-right desktop-only">
-                        <span class="nav-item text-label-xs">search</span>
-                        <a class="nav-item text-label-xs" href="returns-exchanges.html">Customer Service</a>
-                        <span class="nav-item text-label-xs">USA | $</span>
-                        <span class="nav-item text-label-xs">Cart | <span class="cart-count-badge">0</span></span>
+                        <span class="nav-item label-xs">search</span>
+                        <span class="nav-item label-xs">USA | $</span>
+                        <span class="nav-item label-xs">Cart | <span class="cart-count-badge">0</span></span>
                     </div>
                     <div class="nav-right mobile-only">
-                        <span class="nav-item text-label-xs">Cart | <span class="cart-count-badge">0</span></span>
+                        <span class="nav-item label-xs">Cart | <span class="cart-count-badge">0</span></span>
                     </div>
                 </div>
             </nav>
