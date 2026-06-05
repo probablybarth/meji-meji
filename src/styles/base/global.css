@@ -18,79 +18,13 @@
   --radius-pill: 999px;
 
   /* Typography tokens */
-  --font-heading-h1-size: 36px;
-  --font-heading-h1-line-height: 40px;
-  --font-heading-h1-weight: 600;
-  --font-heading-h1-letter-spacing: -1px;
-
-  --font-heading-h2-size: 32px;
-  --font-heading-h2-line-height: 36px;
-  --font-heading-h2-weight: 600;
-  --font-heading-h2-letter-spacing: -0.8px;
-
-  --font-heading-h3-size: 28px;
-  --font-heading-h3-line-height: 32px;
-  --font-heading-h3-weight: 600;
-  --font-heading-h3-letter-spacing: -0.6px;
-
-  --font-heading-h4-size: 24px;
-  --font-heading-h4-line-height: 28px;
-  --font-heading-h4-weight: 600;
-  --font-heading-h4-letter-spacing: -0.4px;
-
-  --font-body-large-medium-size: 16px;
-  --font-body-large-medium-line-height: 24px;
-  --font-body-large-medium-weight: 500;
-  --font-body-large-medium-letter-spacing: -0.2px;
-
-  --font-body-large-regular-size: 16px;
-  --font-body-large-regular-line-height: 24px;
-  --font-body-large-regular-weight: 400;
-  --font-body-large-regular-letter-spacing: -0.2px;
-
-  --font-body-base-medium-size: 14px;
-  --font-body-base-medium-line-height: 22px;
-  --font-body-base-medium-weight: 500;
-  --font-body-base-medium-letter-spacing: -0.2px;
-
-  --font-body-base-regular-size: 14px;
-  --font-body-base-regular-line-height: 22px;
-  --font-body-base-regular-weight: 400;
-  --font-body-base-regular-letter-spacing: -0.2px;
-
-  --font-body-small-medium-size: 12px;
-  --font-body-small-medium-line-height: 20px;
-  --font-body-small-medium-weight: 500;
-  --font-body-small-medium-letter-spacing: 0px;
-
-  --font-body-small-regular-size: 12px;
-  --font-body-small-regular-line-height: 20px;
-  --font-body-small-regular-weight: 400;
-  --font-body-small-regular-letter-spacing: 0px;
-
-  --font-label-l-size: 18px;
-  --font-label-l-line-height: 22px;
-  --font-label-l-weight: 500;
-  --font-label-l-letter-spacing: -0.4px;
-
-  --font-label-m-size: 16px;
-  --font-label-m-line-height: 20px;
-  --font-label-m-weight: 500;
-  --font-label-m-letter-spacing: -0.2px;
-
-  --font-label-s-size: 14px;
-  --font-label-s-line-height: 18px;
-  --font-label-s-weight: 500;
-  --font-label-s-letter-spacing: 0px;
-
-  --font-label-xs-size: 12px;
-  --font-label-xs-line-height: 16px;
-  --font-label-xs-weight: 500;
-  --font-label-xs-letter-spacing: 0px;
+  --font-family-heading: "New Spirit", "Inter Display";
+  --font-family-body: "Inter Display";
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
 }
 
 body {
@@ -98,11 +32,9 @@ body {
   margin: 0;
   padding: 0 0 40px 0;
   width: 100%;
-  overflow-x: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: "Inter Display", "Inter Tight", Arial, sans-serif;
+  overflow-x: clip;
+  display: block;
+  font-family: var(--font-family-body);
   font-optical-sizing: auto;
   min-height: 100vh;
 }
@@ -111,80 +43,86 @@ a {
   color: inherit;
 }
 
-header {
-  text-align: center;
-  padding-top: 40px;
-}
 
 
 
 @font-face {
-  font-family: ZTChintzy;
-  src: url('../../../public/assets/font/ZT\ Chintzy\ Font\ Family/ZTChintzy-SemiBoldItalic-BF65e69520ecd3d.otf');
+  font-family: "New Spirit";
+  src: url("../../../public/assets/font/new spirit/fonnts.com-New-Spirit-Medium.otf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "New Spirit";
+  src: url("../../../public/assets/font/new spirit/fonnts.com-New-Spirit-Semi-Bold.otf");
   font-weight: 600;
-  font-style: italic;
 }
 
 @font-face {
-  font-family: ZTChintzy;
-  src: url('../../../public/assets/font/ZT\ Chintzy\ Font\ Family/ZTChintzy-HeavyItalic-BF65e6951fdde9d.otf');
+  font-family: "New Spirit";
+  src: url("../../../public/assets/font/new spirit/fonnts.com-New-Spirit-Bold.otf");
   font-weight: 700;
-  font-style: italic;
+}
+
+@font-face {
+  font-family: "New Spirit";
+  src: url("../../../public/assets/font/new spirit/fonnts.com-New-Spirit-Bold.otf");
+  font-weight: 800;
 }
 
 
 
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-ThinItalic.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-ThinItalic.otf");
   font-weight: 100;
   font-style: italic;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-ExtraLightItalic.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-ExtraLightItalic.otf");
   font-weight: 200;
   font-style: italic;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-LightItalic.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-LightItalic.otf");
   font-weight: 300;
   font-style: italic;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Italic.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-Italic.otf");
   font-weight: 400;
   font-style: italic;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-MediumItalic.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-MediumItalic.otf");
   font-weight: 500;
   font-style: italic;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-SemiBoldItalic.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-SemiBoldItalic.otf");
   font-weight: 600;
   font-style: italic;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-BoldItalic.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-BoldItalic.otf");
   font-weight: 700;
   font-style: italic;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-ExtraBoldItalic.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-ExtraBoldItalic.otf");
   font-weight: 800;
   font-style: italic;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-BlackItalic.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-BlackItalic.otf");
   font-weight: 900;
   font-style: italic;
 }
@@ -192,144 +130,281 @@ header {
  /* normal  */
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Thin.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-Thin.otf");
   font-weight: 100;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-ExtraLight.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-ExtraLight.otf");
   font-weight: 200;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Light.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-Light.otf");
   font-weight: 300;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Regular.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-Regular.otf");
   font-weight: 400;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Medium.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-Medium.otf");
   font-weight: 500;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-SemiBold.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-SemiBold.otf");
   font-weight: 600;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Bold.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-Bold.otf");
   font-weight: 700;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-ExtraBold.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-ExtraBold.otf");
   font-weight: 800;
 }
 @font-face {
   font-family: "Inter Display";
-  src: url('../../../public/assets/font/Inter\ Display\ Font\ Family/InterDisplay-Black.otf');
+  src: url("../../../public/assets/font/Inter Display Font Family/InterDisplay-Black.otf");
   font-weight: 900;
 }
 
-.text-heading-h1 {
-  font-size: var(--font-heading-h1-size);
-  line-height: var(--font-heading-h1-line-height);
-  font-weight: var(--font-heading-h1-weight);
-  letter-spacing: var(--font-heading-h1-letter-spacing);
+.display {
+  font-family: var(--font-family-body);
+  font-size: 72px;
+  line-height: 80px;
+  font-weight: 800;
+  letter-spacing: -2px;
 }
 
-.text-heading-h2 {
-  font-size: var(--font-heading-h2-size);
-  line-height: var(--font-heading-h2-line-height);
-  font-weight: var(--font-heading-h2-weight);
-  letter-spacing: var(--font-heading-h2-letter-spacing);
+.h1 {
+  font-family: var(--font-family-heading);
+  font-size: 44px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: 0px;
 }
 
-.text-heading-h3 {
-  font-size: var(--font-heading-h3-size);
-  line-height: var(--font-heading-h3-line-height);
-  font-weight: var(--font-heading-h3-weight);
-  letter-spacing: var(--font-heading-h3-letter-spacing);
+.h2 {
+  font-family: var(--font-family-heading);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0px;
 }
 
-.text-heading-h4 {
-  font-size: var(--font-heading-h4-size);
-  line-height: var(--font-heading-h4-line-height);
-  font-weight: var(--font-heading-h4-weight);
-  letter-spacing: var(--font-heading-h4-letter-spacing);
+.h3 {
+  font-family: var(--font-family-heading);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: 0px;
 }
 
-.text-body-large-medium {
-  font-size: var(--font-body-large-medium-size);
-  line-height: var(--font-body-large-medium-line-height);
-  font-weight: var(--font-body-large-medium-weight);
-  letter-spacing: var(--font-body-large-medium-letter-spacing);
+.h4 {
+  font-family: var(--font-family-heading);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0px;
 }
 
-.text-body-large-regular {
-  font-size: var(--font-body-large-regular-size);
-  line-height: var(--font-body-large-regular-line-height);
-  font-weight: var(--font-body-large-regular-weight);
-  letter-spacing: var(--font-body-large-regular-letter-spacing);
+.h5 {
+  font-family: var(--font-family-heading);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0px;
 }
 
-.text-body-base-medium {
-  font-size: var(--font-body-base-medium-size);
-  line-height: var(--font-body-base-medium-line-height);
-  font-weight: var(--font-body-base-medium-weight);
-  letter-spacing: var(--font-body-base-medium-letter-spacing);
+.h6 {
+  font-family: var(--font-family-heading);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0px;
 }
 
-.text-body-base-regular {
-  font-size: var(--font-body-base-regular-size);
-  line-height: var(--font-body-base-regular-line-height);
-  font-weight: var(--font-body-base-regular-weight);
-  letter-spacing: var(--font-body-base-regular-letter-spacing);
+.body-large-medium {
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
 }
 
-.text-body-small-medium {
-  font-size: var(--font-body-small-medium-size);
-  line-height: var(--font-body-small-medium-line-height);
-  font-weight: var(--font-body-small-medium-weight);
-  letter-spacing: var(--font-body-small-medium-letter-spacing);
+.body-large-regular {
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
 }
 
-.text-body-small-regular {
-  font-size: var(--font-body-small-regular-size);
-  line-height: var(--font-body-small-regular-line-height);
-  font-weight: var(--font-body-small-regular-weight);
-  letter-spacing: var(--font-body-small-regular-letter-spacing);
+.body-base-medium {
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
 }
 
-.text-label-l {
-  font-size: var(--font-label-l-size);
-  line-height: var(--font-label-l-line-height);
-  font-weight: var(--font-label-l-weight);
-  letter-spacing: var(--font-label-l-letter-spacing);
+.body-base-regular {
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
 }
 
-.text-label-m {
-  font-size: var(--font-label-m-size);
-  line-height: var(--font-label-m-line-height);
-  font-weight: var(--font-label-m-weight);
-  letter-spacing: var(--font-label-m-letter-spacing);
+.body-small-medium {
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0px;
 }
 
-.text-label-s {
-  font-size: var(--font-label-s-size);
-  line-height: var(--font-label-s-line-height);
-  font-weight: var(--font-label-s-weight);
-  letter-spacing: var(--font-label-s-letter-spacing);
+.body-small-regular {
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0px;
 }
 
-.text-label-xs {
-  font-size: var(--font-label-xs-size);
-  line-height: var(--font-label-xs-line-height);
-  font-weight: var(--font-label-xs-weight);
-  letter-spacing: var(--font-label-xs-letter-spacing);
+.label-l {
+  font-family: var(--font-family-body);
+  font-size: 18px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.label-m {
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+}
+
+.label-s {
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+
+.label-xs {
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0px;
+}
+
+@media (max-width: 1024px) {
+  .display {
+    font-size: 56px;
+    line-height: 64px;
+    letter-spacing: -1.2px;
+  }
+
+  .h1 {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .h2 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .h3 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .h4 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .h5 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .h6 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .display {
+    font-size: 64px;
+    line-height: 68px;
+    letter-spacing: -1.6px;
+  }
+
+  .h1 {
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 600;
+  }
+
+  .h2 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .h3 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .h4 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .h5 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .h6 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+/* Lenis smooth scroll support */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }

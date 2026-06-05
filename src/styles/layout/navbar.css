@@ -1,13 +1,25 @@
+/* --- Navigation Bar Custom Element Reservation --- */
+site-navbar {
+  display: block;
+  width: 100%;
+  min-height: 67px;
+  position: sticky;
+  top: 0;
+  z-index: 999999;
+}
+
 /* --- Navigation Bar --- */
 .navbar {
     width: 100%;
     padding: 9px 20px;
-    background: var(--bg-color);
-    border-bottom: 0.5px solid var(--line-color);
-    position: sticky;
-    top: 0;
-    z-index: 999999;
+    background: transparent;
+    border-bottom: 0;
     box-sizing: border-box;
+    transition: background-color 180ms ease;
+  }
+
+  .navbar--filled {
+    background: var(--bg-color);
   }
   
   .nav-container {
@@ -31,12 +43,18 @@
     display: flex;
     justify-content: center;
   }
+
+  .nav-center a {
+    display: flex;
+    align-items: center;
+  }
   
   .nav-right {
     justify-content: flex-end;
   }
   
   .nav-logo {
+    display: block;
     height: 48px;
     width: auto;
   }
@@ -60,6 +78,9 @@
 
 
 @media (max-width: 768px) {
+    site-navbar {
+        min-height: 49px;
+    }
 
     .navbar {
         z-index: 999;
