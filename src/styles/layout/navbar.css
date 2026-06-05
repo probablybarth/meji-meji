@@ -17,6 +17,10 @@ site-navbar {
     box-sizing: border-box;
     transition: background-color 180ms ease;
   }
+
+  .navbar--filled {
+    background: var(--bg-color);
+  }
   
   .nav-container {
     display: flex;
