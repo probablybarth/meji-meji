@@ -3,19 +3,19 @@ site-navbar {
   display: block;
   width: 100%;
   min-height: 67px;
-  background: var(--bg-color);
+  position: sticky;
+  top: 0;
+  z-index: 999999;
 }
 
 /* --- Navigation Bar --- */
 .navbar {
     width: 100%;
     padding: 9px 20px;
-    background: var(--bg-color);
-    border-bottom: 0.5px solid var(--line-color);
-    position: sticky;
-    top: 0;
-    z-index: 999999;
+    background: transparent;
+    border-bottom: 0;
     box-sizing: border-box;
+    transition: background-color 180ms ease;
   }
   
   .nav-container {
