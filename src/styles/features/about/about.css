@@ -9,3 +9,10 @@
   gap: 32px;
   background: linear-gradient(#000 0%, #090D0A 100%);
 }
+
+@media (max-width: 768px) {
+
+  .about-page {
+  padding: 16px;
+  }
+}

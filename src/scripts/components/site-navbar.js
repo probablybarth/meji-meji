@@ -20,16 +20,16 @@ class SiteNavbar extends HTMLElement {
             <nav class="navbar" aria-label="Primary navigation">
                 <div class="nav-container">
                     <div class="nav-left desktop-only">
-                        <a class="nav-item label-xs" href="products.html">Shop</a>
-                        <a class="nav-item label-xs" href="dairy.html">Diary</a>
-                        <a class="nav-item label-xs" href="policy.html">Pre-Order</a>
+                        <a class="nav-item label-xs" href="/products">Shop</a>
+                        <a class="nav-item label-xs" href="/dairy">Diary</a>
+                        <a class="nav-item label-xs" href="/policy">Pre-Order</a>
                     </div>
                     <div class="nav-left mobile-only">
-                        <a class="nav-item label-xs" href="products.html">Menu</a>
+                        <a class="nav-item label-xs" href="/products">Menu</a>
                     </div>
                     
                     <div class="nav-center">
-                        <a href="index.html" aria-label="Meji Meji home">
+                        <a href="/" aria-label="Meji Meji home">
                             <img src="public/assets/images/brand/mejimeji_logo.png" alt="Logo" class="nav-logo">
                         </a>
                     </div>
