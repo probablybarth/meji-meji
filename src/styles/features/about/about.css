@@ -1,0 +1,11 @@
+.about-page {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: visible;
+  padding: 32px;
+  gap: 32px;
+  background: linear-gradient(#000 0%, #090D0A 100%);
+}
