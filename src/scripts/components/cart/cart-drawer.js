@@ -119,12 +119,19 @@ class CartDrawer extends HTMLElement {
 
     updateCartCount() {
         const items = this.querySelectorAll('cart-item');
-        const cartNavItems = document.querySelectorAll('.nav-item');
-        cartNavItems.forEach(nav => {
-            if (nav.textContent.includes('Cart')) {
-                nav.textContent = `Cart | ${items.length}`;
-            }
-        });
+        const countBadges = document.querySelectorAll('.cart-count-badge');
+        if (countBadges.length > 0) {
+            countBadges.forEach(badge => {
+                badge.textContent = items.length;
+            });
+        } else {
+            const cartNavItems = document.querySelectorAll('.nav-item');
+            cartNavItems.forEach(nav => {
+                if (nav.textContent.includes('Cart')) {
+                    nav.textContent = `Cart | ${items.length}`;
+                }
+            });
+        }
     }
 }
 

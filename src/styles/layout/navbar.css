@@ -2,133 +2,313 @@
 site-navbar {
   display: block;
   width: 100%;
-  min-height: 67px;
+  min-height: 52px;
   position: sticky;
   top: 0;
   z-index: 999999;
 }
 
-/* --- Navigation Bar --- */
+/* --- General reset for navbar custom element --- */
 .navbar {
-    width: 100%;
-    padding: 9px 20px;
-    background: transparent;
-    border-bottom: 0;
-    box-sizing: border-box;
-    transition: background-color 180ms ease;
-  }
+  width: 100%;
+  height: 52px;
+  padding: 8px 16px;
+  background: transparent;
+  box-sizing: border-box;
+  font-family: "Suisse Int'l", "Inter Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+  transition: background-color 200ms ease;
+}
 
-  .navbar--filled {
-    background: var(--bg-color);
+/* Scroll state background fill */
+.navbar--filled {
+  background-color: #FDF9F0; /* hardcoded base background color */
+  border-bottom: 1px solid rgba(10, 10, 10, 0.08);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+  position: relative;
+}
+
+/* --- Sections --- */
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.nav-left {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+.nav-right {
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+.nav-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.nav-center a {
+  display: flex;
+  align-items: center;
+}
+
+/* --- Logo --- */
+.nav-logo {
+  display: block;
+  width: 61px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* --- Text Links and Buttons --- */
+.nav-link, .nav-menu-btn, .nav-currency-selector, .nav-cart-btn {
+  font-family: "Suisse Int'l", "Inter Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #324038;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  text-transform: none; /* Match Figma exactly (no uppercase) */
+  transition: opacity 150ms ease;
+}
+
+.nav-link:hover, .nav-menu-btn:hover, .nav-cart-btn:hover {
+  opacity: 0.7;
+}
+
+/* --- Cart Button Specifics --- */
+.nav-cart-btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+.cart-divider {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  background-color: rgba(154, 143, 128, 0.45); /* #9A8F8073 */
+  margin: 0 10px;
+}
+
+.cart-count-badge {
+  display: inline-block;
+}
+
+/* --- Viewport Visibility Control --- */
+.desktop-only {
+  display: flex !important;
+}
+
+.mobile-only {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .desktop-only {
+    display: none !important;
+  }
+  .mobile-only {
+    display: flex !important;
   }
   
-  .nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    /* max-width: 1400px; */
-    margin: 0 auto;
-    position: relative;
-  }
-  
-  .nav-left, .nav-right {
-    display: flex;
-    align-items: center;
-    gap: 30px;
+  /* On mobile closed, ensure flex boxes occupy equal width space */
+  .nav-left.mobile-only {
     flex: 1;
+    justify-content: flex-start;
   }
-  
-  .nav-center {
-    flex: 0;
-    display: flex;
-    justify-content: center;
-  }
-
-  .nav-center a {
-    display: flex;
-    align-items: center;
-  }
-  
-  .nav-right {
+  .nav-right.mobile-only {
+    flex: 1;
     justify-content: flex-end;
   }
-  
-  .nav-logo {
-    display: block;
-    height: 48px;
-    width: auto;
-  }
-  
-  .nav-item {
-    color: #0A0A0A;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    padding: 0;
-    text-decoration: none;
-    white-space: nowrap;
-    text-transform: uppercase;
-  }
-  
-  .nav-container > .mobile-only {
-    display: none;
-  }
-  
+}
 
+/* --- Mobile Menu Overlay --- */
+.nav-mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background-color: #324038;
+  z-index: 100000;
+  padding: 8px 16px 16px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateY(-100%);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+}
 
+.nav-mobile-overlay.active {
+  transform: translateY(0);
+}
 
-@media (max-width: 768px) {
-    site-navbar {
-        min-height: 49px;
-    }
+/* Header bar in mobile overlay */
+.mobile-overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 36px;
+  width: 100%;
+  flex-shrink: 0;
+}
 
-    .navbar {
-        z-index: 999;
-      }
-  
-    .nav-container {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      width: 100%;
-    }
+.mobile-overlay-header .nav-logo {
+  filter: invert(1) brightness(100); /* Invert black logo to white */
+}
 
-    .nav-left {
-      justify-content: flex-start;
-    }
+.nav-close-btn {
+  font-family: "Suisse Int'l", "Inter Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #FFFFFF;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-transform: none;
+}
 
-    .nav-right {
-      justify-content: flex-end;
-    }
+.mobile-overlay-header .nav-cart-btn {
+  color: #FFFFFF;
+}
 
-    .nav-right.mobile-only {
-      position: fixed;
-      top: 19px;
-      right: 20px;
-      width: auto;
-      z-index: 1000;
-    }
+.mobile-overlay-header .cart-divider {
+  background-color: rgba(255, 255, 255, 0.3);
+}
 
-    .nav-container > .desktop-only {
-      display: none !important;
-    }
-    .nav-container > .mobile-only {
-      display: flex !important;
-    }
-    .navbar {
-      padding: 5px 20px;
-    }
-    .nav-left, .nav-right {
-      gap: 15px;
-    }
-    .nav-logo {
-      height: 38px;
-      width: auto;
-    }
-  }
+/* Stacked links in mobile overlay */
+.mobile-overlay-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 32px 0;
+  flex-grow: 1;
+}
 
-@media (max-width: 560px) {
-  .nav-right.mobile-only {
-    right: auto;
-    left: min(calc(100vw - 78px), 312px);
-  }
+.mobile-overlay-menu-item {
+  display: flex;
+  align-items: center;
+  height: 36px;
+}
+
+.mobile-overlay-menu-item a {
+  font-family: "Suisse Int'l", "Inter Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 36px;
+  color: #FFFFFF;
+  text-decoration: none;
+  text-transform: none;
+  transition: opacity 150ms ease;
+}
+
+.mobile-overlay-menu-item a:hover {
+  opacity: 0.7;
+}
+
+/* Active bullet indicator */
+.menu-bullet {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  margin-right: 8px;
+  align-self: center;
+}
+
+/* Overlay Footer */
+.mobile-overlay-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.mobile-overlay-currency {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #FFFFFF;
+  font-family: "Suisse Int'l", "Inter Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chevron-icon {
+  display: inline-block;
+  stroke: #FFFFFF;
+}
+
+.mobile-overlay-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 16px;
+}
+
+.social-label {
+  color: #FFFFFF;
+  font-family: "Suisse Int'l", "Inter Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.social-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.social-pill {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.1); /* #FFFFFF1A */
+  color: #FFFFFF;
+  font-family: "Suisse Int'l", "Inter Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.social-pill:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Prevent body scroll when menu is open */
+body.nav-menu-open {
+  overflow: hidden;
 }
