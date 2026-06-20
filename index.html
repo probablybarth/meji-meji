@@ -130,6 +130,35 @@
                 });
             }
 
+            function updateLinkPositions(yPos, isMoving) {
+                if (!isMoving) {
+                    menuLinks.forEach(link => {
+                        link.style.transform = '';
+                    });
+                    return;
+                }
+
+                const threshold = 75;
+                const maxNudge = 12;
+
+                menuLinks.forEach((link, index) => {
+                    const isActive = link.classList.contains('active');
+                    const linkCenterY = linkCenters[index] !== undefined 
+                        ? linkCenters[index] 
+                        : (link.offsetTop + (link.offsetHeight / 2) - 3);
+                    const distance = Math.abs(yPos - linkCenterY);
+
+                    let nudgeFactor = 0;
+                    if (distance < threshold) {
+                        const normalized = 1 - (distance / threshold);
+                        nudgeFactor = Math.pow(normalized, 2.5);
+                    }
+
+                    const targetShift = Math.max(isActive ? 14 : 0, nudgeFactor * maxNudge);
+                    link.style.transform = `translateX(${targetShift}px)`;
+                });
+            }
+
             function setPillPosition(yPos) {
                 currentPillY = yPos;
                 if (menuPill) {
@@ -159,6 +188,9 @@
                         menuPill.style.transform = `translateY(${currentPillY}px)`;
                     }
 
+                    // Update link offsets while pill is moving
+                    updateLinkPositions(currentPillY, progress < 1);
+
                     if (progress < 1) {
                         animationFrameId = requestAnimationFrame(tick);
                     } else {
@@ -166,6 +198,7 @@
                         if (menuPill) {
                             menuPill.style.transform = `translateY(${targetY}px)`;
                         }
+                        updateLinkPositions(targetY, false);
                     }
                 }
 
@@ -206,6 +239,9 @@
                             }, 500);
                         }
                     } else {
+                        menuLinks.forEach(link => {
+                            link.style.transform = '';
+                        });
                         if (menuPill) {
                             menuPill.style.opacity = '0';
                         }
