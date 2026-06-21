@@ -130,6 +130,12 @@ document.addEventListener('DOMContentLoaded', () => {
             navElement.classList.toggle('menu-open', isActive);
             menuToggle.textContent = isActive ? '(Close)' : 'Menu';
 
+            // Dynamically update the status bar (theme-color) background color
+            const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeColorMeta) {
+                themeColorMeta.setAttribute('content', isActive ? '#324038' : '#F9F7F2');
+            }
+
             if (menuOpenTimeoutId) {
                 clearTimeout(menuOpenTimeoutId);
                 menuOpenTimeoutId = null;
