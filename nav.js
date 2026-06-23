@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Constants ---
     const REVEAL_DELAY = 560; // Delay before revealing the pill on menu open
+    const PILL_TRANSITION = 'transform 0.18s cubic-bezier(0.08, 0.82, 0.17, 1)';
 
     // --- DOM Elements ---
     const menuToggle = document.getElementById('menu-toggle');
@@ -19,6 +20,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const activeLink = mobileMenuContent?.querySelector('.menu-link.active');
         if (!activeLink) return 0;
         return activeLink.offsetTop + (activeLink.offsetHeight / 2) - 3;
+    }
+
+    function setPillTransform(x, y, animate) {
+        if (!menuPill) return;
+        menuPill.style.transition = animate ? PILL_TRANSITION : 'none';
+        menuPill.style.transform = `translate(${x}px, ${y}px)`;
     }
 
     // Toggle Mobile Navigation Drawer
@@ -52,16 +59,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const targetY = getActiveLinkTargetY();
                 currentPillY = targetY;
-                if (menuPill) {
-                    menuPill.style.transition = 'none';
-                    menuPill.style.transform = `translate(-50px, ${targetY}px)`;
-                }
+                setPillTransform(-50, targetY, false);
 
                 // Reveal and slide the pill in after the sliding menu entry transitions complete
                 menuOpenTimeoutId = setTimeout(() => {
-                    if (mobileMenuContent.classList.contains('active') && menuPill) {
-                        menuPill.style.transition = 'transform 0.25s cubic-bezier(0.08, 0.82, 0.17, 1)';
-                        menuPill.style.transform = `translate(0px, ${targetY}px)`;
+                    if (mobileMenuContent.classList.contains('active')) {
+                        setPillTransform(0, targetY, true);
                         navElement.classList.add('pill-visible');
                     }
                 }, REVEAL_DELAY);
@@ -76,10 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Reset positions and hide menu pill when menu closes
                 navElement.classList.remove('pill-visible');
                 menuLinks.forEach(link => link.style.transform = '');
-                if (menuPill) {
-                    menuPill.style.transition = 'transform 0.25s cubic-bezier(0.08, 0.82, 0.17, 1)';
-                    menuPill.style.transform = `translate(-50px, ${currentPillY}px)`;
-                }
+                setPillTransform(-50, currentPillY, true);
             }
         });
     }
@@ -96,10 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const newTargetY = link.offsetTop + (link.offsetHeight / 2) - 3;
 
             // 1. Slide the pill out to the left
-            if (menuPill) {
-                menuPill.style.transition = 'transform 0.25s cubic-bezier(0.08, 0.82, 0.17, 1)';
-                menuPill.style.transform = `translate(-50px, ${currentPillY}px)`;
-            }
+            setPillTransform(-50, currentPillY, true);
 
             // Remove active class from old link to slide it back left
             const oldActiveLink = mobileMenuContent?.querySelector('.menu-link.active');
@@ -111,26 +108,22 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 currentPillY = newTargetY;
 
-                if (menuPill) {
-                    // Snap vertically instantly while off-screen
-                    menuPill.style.transition = 'none';
-                    menuPill.style.transform = `translate(-50px, ${newTargetY}px)`;
-                }
+                // Snap vertically instantly while off-screen
+                setPillTransform(-50, newTargetY, false);
 
-                // Defer style changes to the next frame to prevent browser style batching/diagonal sliding
+                // Force the browser to paint the snap before animating the slide-in.
+                // Double rAF ensures the "transition: none" snap is committed to a
+                // frame before the animated transform is applied in the next frame.
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
-                        if (menuPill) {
-                            // Slide in to the new link
-                            menuPill.style.transition = 'transform 0.25s cubic-bezier(0.08, 0.82, 0.17, 1)';
-                            menuPill.style.transform = `translate(0px, ${newTargetY}px)`;
-                        }
+                        // Slide in to the new link
+                        setPillTransform(0, newTargetY, true);
 
                         // Add active class to new link to slide it right
                         link.classList.add('active');
                     });
                 });
-            }, 250);
+            }, 180);
         });
     });
 
@@ -139,10 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (mobileMenuContent?.classList.contains('active')) {
             const targetY = getActiveLinkTargetY();
             currentPillY = targetY;
-            if (menuPill) {
-                menuPill.style.transition = 'none';
-                menuPill.style.transform = `translate(0px, ${targetY}px)`;
-            }
+            setPillTransform(0, targetY, false);
         }
     });
 });

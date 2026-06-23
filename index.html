@@ -11,65 +11,56 @@
 </head>
 
 <body style="background: #F9F7F2;">
-    <nav
-        style="display: flex; padding: 8px 16px; flex-direction: column; align-items: flex-start; align-self: stretch;">
-        <header style="display: flex; align-items: center; align-self: stretch;">
-            <div style="display: flex; align-items: center; gap: 24px; flex: 1 0 0;">
-                <button id="menu-toggle" class="mobile-only" style="cursor: pointer; color: inherit; text-align: center; font-size: 12px; font-style: normal; font-weight: 400; line-height: 16px; letter-spacing: -0.2px; background: none; border: none; padding: 0; font-family: inherit;">
+    <nav>
+        <header class="nav-header">
+            <div class="nav-left">
+                <button id="menu-toggle" class="mobile-only nav-toggle-btn">
                     <span class="menu-text">Menu</span>
                     <span class="close-text">(Close)</span>
                 </button>
-                <div class="desktop-only"
-                    style="display: flex; align-items: center; gap: 24px; color: inherit; text-align: center; font-size: 12px; font-style: normal; font-weight: 400; line-height: 16px; letter-spacing: -0.2px;">
-                    <a href="#" style="display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; color: inherit;">New Arrivals</a>
-                    <a href="#" style="display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; color: inherit;">About Us</a>
-                    <a href="#" style="display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; color: inherit;">Mama’s Diary</a>
-                    <a href="#" style="display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; color: inherit;">TV & Radio</a>
+                <div class="desktop-only nav-link-group">
+                    <a href="#" class="nav-link">New Arrivals</a>
+                    <a href="#" class="nav-link">About Us</a>
+                    <a href="#" class="nav-link">Mama's Diary</a>
+                    <a href="#" class="nav-link">TV &amp; Radio</a>
                 </div>
-
             </div>
-            <a href="#"
-                style="display: flex; width: 61.071px; height: 36px; flex-direction: column; justify-content: center; align-items: center; gap: 5.143px; text-decoration: none; color: inherit;">
-                <img src="meji-meji-logo.png" alt="Meji-Meji Logo"
-                    style="height: 40.96px; flex-shrink: 0; align-self: stretch; aspect-ratio: 61.07/40.96;">
+            <a href="#" class="nav-logo-link">
+                <img src="meji-meji-logo.png" alt="Meji-Meji Logo" class="nav-logo">
             </a>
-            <div style="display: flex; justify-content: flex-end; align-items: center; gap: 24px; flex: 1 0 0;">
-                <div
-                    style="display: flex; align-items: center; gap: 24px; color: inherit; text-align: center; font-size: 12px; font-style: normal; font-weight: 400; line-height: 16px; letter-spacing: -0.2px;">
-                    <div class="desktop-only" style="display: flex; gap: 24px;">
-                        <a href="#" style="display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; color: inherit;">Customer Care</a>
-                        <a href="#" style="display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; color: inherit;">Privacy Policy</a>
-                        <button style="display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; color: inherit; background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; cursor: pointer;">Currency (NGN)</button>
+            <div class="nav-right">
+                <div class="nav-link-group">
+                    <div class="desktop-only nav-link-group">
+                        <a href="#" class="nav-link">Customer Care</a>
+                        <a href="#" class="nav-link">Privacy Policy</a>
+                        <button class="nav-btn">Currency (NGN)</button>
                     </div>
-                    <button style="display: flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; color: inherit; background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; cursor: pointer;">
+                    <button class="nav-btn">
                         Cart
-                        <span
-                            style="display: flex; padding-left: 10px; flex-direction: column; align-items: center; border-left: 1px solid rgba(154, 143, 128, 0.45);">
-                            0
-                        </span>
+                        <span class="cart-count">0</span>
                     </button>
                 </div>
             </div>
         </header>
         <div id="mobile-menu-content" class="mobile-only mobile-menu-content">
         <div class="mobile-menu-inner">
-        <ul class="mobile-menu-list"
-            style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: #FFF; text-align: center; font-size: 32px; font-style: normal; font-weight: 400; line-height: 36px; /* 112.5% */ letter-spacing: -0.6px; list-style: none; margin: 0; padding: 0;">
-            <svg class="menu-pill" xmlns="http://www.w3.org/2000/svg" width="6" height="6" viewBox="0 0 6 6" fill="none">
-                <circle cx="3" cy="3" r="3" fill="white" />
-            </svg>
-            <a href="#" class="menu-link active" style="--i: 1; text-decoration: none; color: inherit;">Home</a>
-            <a href="#" class="menu-link" style="--i: 2; text-decoration: none; color: inherit;">New Arrivals</a>
-            <a href="#" class="menu-link" style="--i: 3; text-decoration: none; color: inherit;">About Us</a>
-            <a href="#" class="menu-link" style="--i: 4; text-decoration: none; color: inherit;">Mama’s Diary</a>
-            <a href="#" class="menu-link" style="--i: 5; text-decoration: none; color: inherit;">Tv & Radio</a>
-            <a href="#" class="menu-link" style="--i: 6; text-decoration: none; color: inherit;">Customer Care</a>
-            <a href="#" class="menu-link" style="--i: 7; text-decoration: none; color: inherit;">Privacy Policy</a>
+        <ul class="mobile-menu-list">
+            <li class="menu-pill-wrapper" aria-hidden="true">
+                <svg class="menu-pill" xmlns="http://www.w3.org/2000/svg" width="6" height="6" viewBox="0 0 6 6" fill="none">
+                    <circle cx="3" cy="3" r="3" fill="white" />
+                </svg>
+            </li>
+            <a href="#" class="menu-link active" style="--i: 1">Home</a>
+            <a href="#" class="menu-link" style="--i: 2">New Arrivals</a>
+            <a href="#" class="menu-link" style="--i: 3">About Us</a>
+            <a href="#" class="menu-link" style="--i: 4">Mama's Diary</a>
+            <a href="#" class="menu-link" style="--i: 5">Tv &amp; Radio</a>
+            <a href="#" class="menu-link" style="--i: 6">Customer Care</a>
+            <a href="#" class="menu-link" style="--i: 7">Privacy Policy</a>
         </ul>
-        <div class="menu-extra" style="--i: 8; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;">
-            <button style="display: flex; padding: 8px 4px 8px 0; align-items: center; gap: 4px; background: none; border: none; font-family: inherit; cursor: pointer; color: inherit;">
-                <span
-                    style="display: flex; justify-content: center; align-items: center; gap: 4px; color: #FFF; text-align: center; font-size: 20px; font-style: normal; font-weight: 400; line-height: 24px; letter-spacing: -0.6px;">
+        <div class="menu-extra" style="--i: 8">
+            <button class="currency-btn">
+                <span class="currency-label">
                     <span>Currency</span>
                     <span>(NGN)</span>
                 </span>
@@ -80,23 +71,13 @@
                 </svg>
             </button>
         </div>
-        <div class="menu-extra" style="--i: 9; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; align-self: stretch;">
-            <h2 style="color: #FFF; font-size: 12px; font-weight: 400; letter-spacing: -0.6px; margin: 0; padding: 0;">
-                Follow Us
-            </h2>
-            <div style="display: flex; align-items: flex-start; gap: 8px; align-self: stretch;">
-                <a href="#" style="display: flex; padding: 4px 8px; justify-content: center; align-items: center; gap: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.10); color: #FFF; text-align: center; font-size: 14px; font-weight: 400; line-height: 18px; letter-spacing: -0.6px; text-decoration: none;">
-                    Instagram
-                </a>
-                <a href="#" style="display: flex; padding: 4px 8px; justify-content: center; align-items: center; gap: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.10); color: #FFF; text-align: center; font-size: 14px; font-weight: 400; line-height: 18px; letter-spacing: -0.6px; text-decoration: none;">
-                    Facebook
-                </a>
-                <a href="#" style="display: flex; padding: 4px 8px; justify-content: center; align-items: center; gap: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.10); color: #FFF; text-align: center; font-size: 14px; font-weight: 400; line-height: 18px; letter-spacing: -0.6px; text-decoration: none;">
-                    Tik Tok
-                </a>
-                <a href="#" style="display: flex; padding: 4px 8px; justify-content: center; align-items: center; gap: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.10); color: #FFF; text-align: center; font-size: 14px; font-weight: 400; line-height: 18px; letter-spacing: -0.6px; text-decoration: none;">
-                    X (Twitter)
-                </a>
+        <div class="menu-extra" style="--i: 9">
+            <h2 class="menu-section-title">Follow Us</h2>
+            <div class="social-links">
+                <a href="#" class="social-link">Instagram</a>
+                <a href="#" class="social-link">Facebook</a>
+                <a href="#" class="social-link">Tik Tok</a>
+                <a href="#" class="social-link">X (Twitter)</a>
             </div>
         </div>
         </div>
