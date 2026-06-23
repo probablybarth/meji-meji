@@ -349,8 +349,14 @@ nav {
     nav.pill-visible .mobile-menu-content.active .menu-link.active {
         opacity: 1;
         transform: translate(14px, 0);
-        transition: opacity 0.2s cubic-bezier(0.08, 0.82, 0.17, 1),
-                    transform 0.2s cubic-bezier(0.08, 0.82, 0.17, 1);
+        transition: opacity 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
+                    transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    /* When a link loses active, ease it back smoothly */
+    nav.pill-visible .mobile-menu-content.active .menu-link:not(.active) {
+        transition: opacity 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
+                    transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
     }
 
     /* ONLY when the menu is opening, delay the push until the pill arrives */
