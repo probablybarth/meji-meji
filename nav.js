@@ -41,29 +41,80 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Toggle Mobile Navigation Drawer
+    /** Close the mobile menu with pill + text slide-out animation */
+    function closeMenu() {
+        mobileMenuContent.classList.remove('active');
+        navElement.classList.remove('menu-open');
+        navElement.classList.remove('menu-opening');
+        navElement.classList.add('menu-closing');
+
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeColorMeta) {
+            themeColorMeta.setAttribute('content', '#F9F7F2');
+        }
+
+        if (menuOpenTimeoutId) {
+            clearTimeout(menuOpenTimeoutId);
+            menuOpenTimeoutId = null;
+        }
+        if (menuOpeningTimeoutId) {
+            clearTimeout(menuOpeningTimeoutId);
+            menuOpeningTimeoutId = null;
+        }
+
+        menuOpeningTimeoutId = setTimeout(() => {
+            navElement.classList.remove('menu-closing');
+            menuOpeningTimeoutId = null;
+        }, 1000);
+
+        // Animate the active link back to the left alongside the pill via inline styles
+        const activeLink = mobileMenuContent?.querySelector('.menu-link.active');
+        if (activeLink) {
+            activeLink.style.transition = 'opacity 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1)';
+            activeLink.style.transform = 'translate(0, 0)';
+            activeLink.style.opacity = '0.7';
+        }
+
+        // Slide the pill out to the left
+        setPillTransform(-50, currentPillY, true);
+
+        // Clean up after the slide-out animation finishes
+        setTimeout(() => {
+            navElement.classList.remove('pill-visible');
+            if (activeLink) {
+                activeLink.style.transition = '';
+                activeLink.style.transform = '';
+                activeLink.style.opacity = '';
+            }
+        }, 250);
+    }
+
     if (menuToggle && mobileMenuContent && navElement) {
         menuToggle.addEventListener('click', () => {
-            const isActive = mobileMenuContent.classList.toggle('active');
-            navElement.classList.toggle('menu-open', isActive);
+            const isOpen = mobileMenuContent.classList.contains('active');
 
-            // Dynamically update the status bar (theme-color) background color
-            const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-            if (themeColorMeta) {
-                themeColorMeta.setAttribute('content', isActive ? '#324038' : '#F9F7F2');
-            }
+            if (isOpen) {
+                closeMenu();
+            } else {
+                if (menuOpenTimeoutId) {
+                    clearTimeout(menuOpenTimeoutId);
+                    menuOpenTimeoutId = null;
+                }
+                if (menuOpeningTimeoutId) {
+                    clearTimeout(menuOpeningTimeoutId);
+                    menuOpeningTimeoutId = null;
+                }
 
-            if (menuOpenTimeoutId) {
-                clearTimeout(menuOpenTimeoutId);
-                menuOpenTimeoutId = null;
-            }
-            if (menuOpeningTimeoutId) {
-                clearTimeout(menuOpeningTimeoutId);
-                menuOpeningTimeoutId = null;
-            }
-
-            if (isActive) {
+                mobileMenuContent.classList.add('active');
+                navElement.classList.add('menu-open');
                 navElement.classList.remove('menu-closing');
                 navElement.classList.add('menu-opening');
+
+                const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+                if (themeColorMeta) {
+                    themeColorMeta.setAttribute('content', '#324038');
+                }
+
                 menuOpeningTimeoutId = setTimeout(() => {
                     navElement.classList.remove('menu-opening');
                     menuOpeningTimeoutId = null;
@@ -81,50 +132,20 @@ document.addEventListener('DOMContentLoaded', () => {
                         navElement.classList.add('pill-visible');
                     }
                 }, revealDelay);
-            } else {
-                navElement.classList.remove('menu-opening');
-                navElement.classList.add('menu-closing');
-                menuOpeningTimeoutId = setTimeout(() => {
-                    navElement.classList.remove('menu-closing');
-                    menuOpeningTimeoutId = null;
-                }, 1000);
-
-                // Animate the active link back to the left alongside the pill via inline styles.
-                // We can't rely on CSS classes here because .mobile-menu-content loses .active
-                // on toggle, breaking the cascade for the transition rules.
-                const activeLink = mobileMenuContent?.querySelector('.menu-link.active');
-                if (activeLink) {
-                    // Apply the same transition as the pill so they move in lockstep
-                    activeLink.style.transition = 'opacity 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1)';
-                    activeLink.style.transform = 'translate(0, 0)';
-                    activeLink.style.opacity = '0.7';
-                }
-
-                // Slide the pill out to the left
-                setPillTransform(-50, currentPillY, true);
-
-                // Clean up after the slide-out animation finishes
-                setTimeout(() => {
-                    navElement.classList.remove('pill-visible');
-                    if (activeLink) {
-                        // Clear inline styles so CSS takes over on next open
-                        activeLink.style.transition = '';
-                        activeLink.style.transform = '';
-                        activeLink.style.opacity = '';
-                    }
-                }, 250);
             }
         });
     }
 
-    // Add click events to menu links to trigger slide-out, snap, slide-in animation
+    // Add click events to menu links to switch active item then close the menu
     menuLinks.forEach((link) => {
         link.addEventListener('click', (e) => {
-            // Prevent default navigation for demo
             e.preventDefault();
 
-            // If already active, do nothing
-            if (link.classList.contains('active')) return;
+            // If already active, just close the menu
+            if (link.classList.contains('active')) {
+                closeMenu();
+                return;
+            }
 
             const newTargetY = link.offsetTop + (link.offsetHeight / 2) - 3;
 
@@ -137,23 +158,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 oldActiveLink.classList.remove('active');
             }
 
-            // 2. Wait for slide-out to finish, then snap vertically and slide in
+            // 2. Wait for slide-out, snap, slide-in, then close the menu
             setTimeout(() => {
                 currentPillY = newTargetY;
-
-                // Snap vertically instantly while off-screen
                 setPillTransform(-50, newTargetY, false);
 
-                // Force the browser to paint the snap before animating the slide-in.
-                // Double rAF ensures the "transition: none" snap is committed to a
-                // frame before the animated transform is applied in the next frame.
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
-                        // Slide in to the new link
                         setPillTransform(0, newTargetY, true);
-
-                        // Add active class to new link to slide it right
                         link.classList.add('active');
+
+                        // Close the menu after the pill finishes sliding in
+                        setTimeout(() => {
+                            closeMenu();
+                        }, 300);
                     });
                 });
             }, 250);
