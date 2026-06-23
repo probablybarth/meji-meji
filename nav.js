@@ -89,21 +89,28 @@ document.addEventListener('DOMContentLoaded', () => {
                     menuOpeningTimeoutId = null;
                 }, 1000);
 
-                // Animate the active link back to the left alongside the pill
+                // Animate the active link back to the left alongside the pill via inline styles.
+                // We can't rely on CSS classes here because .mobile-menu-content loses .active
+                // on toggle, breaking the cascade for the transition rules.
                 const activeLink = mobileMenuContent?.querySelector('.menu-link.active');
                 if (activeLink) {
-                    activeLink.classList.remove('active');
+                    // Apply the same transition as the pill so they move in lockstep
+                    activeLink.style.transition = 'opacity 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1)';
+                    activeLink.style.transform = 'translate(0, 0)';
+                    activeLink.style.opacity = '0.7';
                 }
 
                 // Slide the pill out to the left
                 setPillTransform(-50, currentPillY, true);
 
-                // Clean up pill-visible after the slide-out animation finishes
+                // Clean up after the slide-out animation finishes
                 setTimeout(() => {
                     navElement.classList.remove('pill-visible');
-                    // Re-add active class so it's ready for next open
                     if (activeLink) {
-                        activeLink.classList.add('active');
+                        // Clear inline styles so CSS takes over on next open
+                        activeLink.style.transition = '';
+                        activeLink.style.transform = '';
+                        activeLink.style.opacity = '';
                     }
                 }, 250);
             }
