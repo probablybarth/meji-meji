@@ -379,10 +379,12 @@ nav {
         transition-delay: calc(0.3s + (var(--i) * 0.04s));
     }
 
-    /* Apply staggered transitions in reverse during menu closing phase */
+    /* On close, just fade everything in place — no slide, no stagger */
     nav.menu-closing .menu-link,
     nav.menu-closing .menu-extra {
-        transition-delay: calc((9 - var(--i)) * 0.03s);
+        transform: translate(0, 0);
+        transition: opacity 0.2s ease;
+        transition-delay: 0s;
     }
 
     /* "Follow Us" section stretches full width */
