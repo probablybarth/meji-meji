@@ -1,7 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Constants ---
-    const REVEAL_DELAY = 560; // Delay before revealing the pill on menu open
-    const PILL_TRANSITION = 'transform 0.18s cubic-bezier(0.08, 0.82, 0.17, 1)';
+    const PILL_TRANSITION = 'transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1)';
+    // Stagger timing constants (must match CSS values)
+    const STAGGER_BASE = 300;      // 0.3s base delay from CSS
+    const STAGGER_PER_ITEM = 40;   // 0.04s per --i from CSS
+    const ITEM_TRANSITION_MS = 250; // 0.25s transition duration from CSS
+    const PILL_BUFFER = 30;         // Small buffer after item finishes
 
     // --- DOM Elements ---
     const menuToggle = document.getElementById('menu-toggle');
@@ -26,6 +30,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!menuPill) return;
         menuPill.style.transition = animate ? PILL_TRANSITION : 'none';
         menuPill.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    /** Calculate when the active link's entrance animation finishes */
+    function getActiveLinkFinishTime() {
+        const activeLink = mobileMenuContent?.querySelector('.menu-link.active');
+        if (!activeLink) return 560; // fallback
+        const i = parseInt(getComputedStyle(activeLink).getPropertyValue('--i')) || 1;
+        return STAGGER_BASE + (i * STAGGER_PER_ITEM) + ITEM_TRANSITION_MS + PILL_BUFFER;
     }
 
     // Toggle Mobile Navigation Drawer
@@ -61,13 +73,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentPillY = targetY;
                 setPillTransform(-50, targetY, false);
 
-                // Reveal and slide the pill in after the sliding menu entry transitions complete
+                // Reveal the pill only after the active item has finished its staggered entrance
+                const revealDelay = getActiveLinkFinishTime();
                 menuOpenTimeoutId = setTimeout(() => {
                     if (mobileMenuContent.classList.contains('active')) {
                         setPillTransform(0, targetY, true);
                         navElement.classList.add('pill-visible');
                     }
-                }, REVEAL_DELAY);
+                }, revealDelay);
             } else {
                 navElement.classList.remove('menu-opening');
                 navElement.classList.add('menu-closing');
@@ -76,10 +89,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     menuOpeningTimeoutId = null;
                 }, 1000);
 
-                // Reset positions and hide menu pill when menu closes
-                navElement.classList.remove('pill-visible');
-                menuLinks.forEach(link => link.style.transform = '');
+                // Animate the active link back to the left alongside the pill
+                const activeLink = mobileMenuContent?.querySelector('.menu-link.active');
+                if (activeLink) {
+                    activeLink.classList.remove('active');
+                }
+
+                // Slide the pill out to the left
                 setPillTransform(-50, currentPillY, true);
+
+                // Clean up pill-visible after the slide-out animation finishes
+                setTimeout(() => {
+                    navElement.classList.remove('pill-visible');
+                    // Re-add active class so it's ready for next open
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }, 250);
             }
         });
     }
@@ -123,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         link.classList.add('active');
                     });
                 });
-            }, 180);
+            }, 250);
         });
     });
 

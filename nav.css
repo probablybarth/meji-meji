@@ -292,10 +292,10 @@ nav {
         pointer-events: none;
     }
     nav.menu-opening .menu-pill {
-        transition: transform 0.4s cubic-bezier(0.08, 0.82, 0.17, 1);
+        transition: transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
     }
     nav.menu-closing .menu-pill {
-        transition: transform 0.25s cubic-bezier(0.08, 0.82, 0.17, 1);
+        transition: transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
     }
     #menu-toggle {
         display: inline-grid !important;
@@ -345,23 +345,19 @@ nav {
         }
     }
     
-    /* Once the pill enters, push the active link to the right and highlight it */
+    /* Once the pill enters, push the active link to the right and highlight it.
+       Uses the same duration & easing as the pill so they move in lockstep. */
     nav.pill-visible .mobile-menu-content.active .menu-link.active {
         opacity: 1;
         transform: translate(14px, 0);
-        transition: opacity 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
-                    transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+        transition: opacity 0.25s cubic-bezier(0.25, 0.1, 0.25, 1),
+                    transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
     }
 
-    /* When a link loses active, ease it back smoothly */
+    /* When a link loses active, ease it back smoothly (same timing) */
     nav.pill-visible .mobile-menu-content.active .menu-link:not(.active) {
-        transition: opacity 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
-                    transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-
-    /* ONLY when the menu is opening, delay the push until the pill arrives */
-    nav.menu-opening.pill-visible .mobile-menu-content.active .menu-link.active {
-        transition-delay: 0.05s;
+        transition: opacity 0.25s cubic-bezier(0.25, 0.1, 0.25, 1),
+                    transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
     }
 
     .menu-extra {
