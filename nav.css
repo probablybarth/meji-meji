@@ -5,9 +5,12 @@ nav {
     font-weight: 400;
     background: transparent;
     color: #324038;
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 10;
-    transition: color 0.4s ease;
+    transition: color 0.85s ease;
 }
 
 /* Responsive utilities */
@@ -29,13 +32,17 @@ nav {
         z-index: -1;
         transform: scaleY(0);
         transform-origin: top;
-        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.4s cubic-bezier(0.3, 0, 0.8, 0.15);
+        transition-delay: 0.10s;
     }
     nav.menu-open::before {
         transform: scaleY(1);
+        transition: transform 0.5s cubic-bezier(0.08,0.82,0.17,1);
+        transition-delay: 0s;
     }
     nav.menu-open {
         color: #fff;
+        transition: color 0.4s ease;
     }
     .desktop-only {
         display: none !important;
@@ -43,8 +50,9 @@ nav {
     .mobile-menu-content {
         display: grid !important;
         grid-template-rows: 0fr;
-        transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                    margin 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: grid-template-rows 0.4s cubic-bezier(0.3, 0, 0.8, 0.15),
+                    margin 0.4s cubic-bezier(0.3, 0, 0.8, 0.15);
+        transition-delay: 0.10s;
         width: 100%;
         overflow: hidden;
         margin: 0;
@@ -52,6 +60,14 @@ nav {
         &.active {
             grid-template-rows: 1fr;
             margin: 12px 0;
+            overflow: visible;
+            transition: grid-template-rows 0.5s cubic-bezier(0.08,0.82,0.17,1),
+                        margin 0.5s cubic-bezier(0.08,0.82,0.17,1);
+            transition-delay: 0s;
+        }
+
+        nav.menu-closing & {
+            overflow: visible;
         }
 
         & * {
@@ -75,12 +91,41 @@ nav {
         top: 0;
         width: 6px;
         height: 6px;
-        transition: opacity 0.3s ease;
         pointer-events: none;
-        opacity: 0;
+    }
+    nav.menu-opening .menu-pill {
+        transition: transform 0.4s cubic-bezier(0.08, 0.82, 0.17, 1);
+    }
+    nav.menu-closing .menu-pill {
+        transition: transform 0.25s cubic-bezier(0.08, 0.82, 0.17, 1);
     }
     #menu-toggle {
+        display: inline-grid !important;
+        grid-template-areas: "stack";
+        place-items: center;
         -webkit-tap-highlight-color: transparent;
+    }
+    #menu-toggle .menu-text,
+    #menu-toggle .close-text {
+        grid-area: stack;
+        transition: opacity 0.4s ease;
+        will-change: opacity;
+    }
+    #menu-toggle .close-text {
+        opacity: 0;
+        pointer-events: none;
+    }
+    #menu-toggle .menu-text {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    nav.menu-open #menu-toggle .menu-text {
+        opacity: 0;
+        pointer-events: none;
+    }
+    nav.menu-open #menu-toggle .close-text {
+        opacity: 1;
+        pointer-events: auto;
     }
     .menu-link {
         display: flex;
@@ -88,31 +133,58 @@ nav {
         align-items: center;
         cursor: pointer;
         opacity: 0;
-        transform: translateX(0);
-        transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        transform: translateY(-16px);
+        transition: opacity 0.25s cubic-bezier(0.08, 0.82, 0.17, 1),
+                    transform 0.25s cubic-bezier(0.08, 0.82, 0.17, 1);
         will-change: transform, opacity;
         -webkit-tap-highlight-color: transparent;
 
         .mobile-menu-content.active & {
             opacity: 0.7;
-            transform: translateX(0);
-            transition-delay: calc(0.3s + (var(--i) * 0.04s)), 0s;
+            transform: translateY(0);
 
             &.active {
-                opacity: 1;
-                transform: translateX(14px);
+                opacity: 0.7;
+                transform: translateY(0);
             }
         }
     }
+    
+    /* Once the pill enters, push the active link to the right and highlight it */
+    nav.pill-visible .mobile-menu-content.active .menu-link.active {
+        opacity: 1;
+        transform: translate(14px, 0);
+        transition: opacity 0.25s cubic-bezier(0.08, 0.82, 0.17, 1),
+                    transform 0.25s cubic-bezier(0.08, 0.82, 0.17, 1);
+    }
+
+    /* ONLY when the menu is opening, delay the push until the pill arrives */
+    nav.menu-opening.pill-visible .mobile-menu-content.active .menu-link.active {
+        transition-delay: 0.05s;
+    }
+
     .menu-extra {
         opacity: 0;
-        transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        will-change: opacity;
+        transform: translateY(-16px);
+        transition: opacity 0.5s cubic-bezier(0.08, 0.82, 0.17, 1),
+                    transform 0.5s cubic-bezier(0.08, 0.82, 0.17, 1);
+        will-change: opacity, transform;
 
         .mobile-menu-content.active & {
             opacity: 1;
-            transition-delay: calc(0.3s + (var(--i) * 0.04s));
+            transform: translateY(0);
         }
+    }
+
+    /* Apply staggered transitions ONLY during menu opening phase */
+    nav.menu-opening .menu-link,
+    nav.menu-opening .menu-extra {
+        transition-delay: calc(0.3s + (var(--i) * 0.04s));
+    }
+
+    /* Apply staggered transitions in reverse during menu closing phase */
+    nav.menu-closing .menu-link,
+    nav.menu-closing .menu-extra {
+        transition-delay: calc((9 - var(--i)) * 0.03s);
     }
 }
