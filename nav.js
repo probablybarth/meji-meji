@@ -186,4 +186,17 @@ document.addEventListener('DOMContentLoaded', () => {
             setPillTransform(0, targetY, false);
         }
     });
+
+    // Close menu when Escape key is pressed
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' || e.key === 'Esc') {
+            if (mobileMenuContent && mobileMenuContent.classList.contains('active')) {
+                closeMenu();
+                // Remove focus from the toggle button or any focused elements to prevent unwanted focus outlines
+                if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                    document.activeElement.blur();
+                }
+            }
+        }
+    });
 });

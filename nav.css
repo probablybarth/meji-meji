@@ -91,6 +91,14 @@ nav {
     border: none;
     padding: 0;
     font-family: inherit;
+    outline: none;
+}
+
+.nav-toggle-btn:focus,
+.nav-toggle-btn:focus-visible,
+.nav-toggle-btn:active {
+    outline: none;
+    box-shadow: none;
 }
 
 /* ── Logo ── */
