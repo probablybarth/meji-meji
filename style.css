@@ -4,7 +4,261 @@
     padding: 0;
     box-sizing: border-box;
 }
+:root {
+  /* --- Layout Base (Mobile default) --- */
+  --content-padding-horizontal: 12px;
+  --content-padding-top: 52px;
+  --content-padding-bottom: 32px;
+}
 
+/* --- Layout Responsive Overrides --- */
+@media (min-width: 810px) {
+  :root {
+    --content-padding-horizontal: 20px;
+  }
+}
 
+@media (min-width: 1440px) {
+  :root {
+    --content-padding-horizontal: 32px;
+  }
+}
 
-
+:root {
+    /* --- Colors --- */
+    
+    /* Content Colors */
+    --content-primary: #324038;
+    --content-secondary: rgba(50, 64, 56, 0.8);
+    --content-tertiary: rgba(50, 64, 56, 0.75);
+    --content-primary-inverse: #FFFFFF;
+    --content-disabled: rgba(50, 64, 56, 0.4);
+    --content-brand: #DCD70C;
+    --content-notice: #FF9D00;
+    --content-negative: #CC2F26;
+    --content-positive: #00C159;
+  
+    /* Background Colors */
+    --background-primary: #FFFFFF;
+    --background-secondary: #F9F7F2;
+    --background-tertiary: #F5F5F5;
+    --background-inverse: #324038;
+    --background-alternate: #6B202C;
+  
+    /* Border Colors */
+    --border-primary: #EFF0EF;
+    --border-secondary: #DEE0DF;
+    --border-tertiary: #68726D;
+    --border-inverse: #324038;
+    --border-brand: #DCD70C;
+  
+    /* --- Font Families --- */
+    --font-family-heading: "New Spirit", serif;
+    --font-family-body: "Manrope", sans-serif;
+    --font-family-label: var(--font-family-body);
+}
+  
+  
+  /* --- Elements & Typography Classes (Mobile Default) --- */
+  
+  /* Display Heading */
+  .display {
+    font-family: var(--font-family-heading);
+    font-weight: 800;
+    font-size: 64px;
+    line-height: 68px;
+    letter-spacing: -1.6px;
+  }
+  
+  /* Headings */
+  h1 {
+    font-family: var(--font-family-heading);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 36px;
+    letter-spacing: -0.6px;
+  }
+  
+  h2 {
+    font-family: var(--font-family-heading);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: -0.4px;
+  }
+  
+  h3 {
+    font-family: var(--font-family-heading);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 28px;
+    letter-spacing: -0.2px;
+  }
+  
+  h4 {
+    font-family: var(--font-family-heading);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+  }
+  
+  h5 {
+    font-family: var(--font-family-heading);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 22px;
+    letter-spacing: -0.2px;
+  }
+  
+  h6 {
+    font-family: var(--font-family-heading);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 0px;
+  }
+  
+  /* Body Text */
+  .body-large {
+    font-family: var(--font-family-body);
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+  }
+  
+  .body-base {
+    font-family: var(--font-family-body);
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: -0.2px;
+  }
+  
+  .body-small {
+    font-family: var(--font-family-body);
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0px;
+  }
+  
+  /* Label Utility Classes */
+  .label-l {
+    font-family: var(--font-family-label);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 22px;
+    letter-spacing: -0.6px;
+  }
+  
+  .label-m {
+    font-family: var(--font-family-label);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.4px;
+  }
+  
+  .label-s {
+    font-family: var(--font-family-label);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: -0.2px;
+  }
+  
+  .label-xs {
+    font-family: var(--font-family-label);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+  }
+  
+  
+  /* --- Responsive Overrides --- */
+  
+  /* Tablet Overrides */
+  @media (min-width: 768px) {
+    .display {
+      font-size: 56px;
+      line-height: 64px;
+      letter-spacing: -1.2px;
+    }
+  
+    h1 {
+      font-size: 36px;
+      line-height: 40px;
+      letter-spacing: -0.6px;
+    }
+  
+    h2 {
+      font-size: 32px;
+      line-height: 36px;
+      letter-spacing: -0.6px;
+    }
+  
+    h3 {
+      font-size: 28px;
+      line-height: 32px;
+      letter-spacing: -0.4px;
+    }
+  
+    h4 {
+      font-size: 24px;
+      line-height: 28px;
+      letter-spacing: -0.2px;
+    }
+  
+    h5 {
+      font-size: 20px;
+      line-height: 24px;
+      letter-spacing: -0.2px;
+    }
+    
+    /* h6 values remain identical to mobile, so no override is declared */
+  }
+  
+  /* Desktop Overrides (1024px and up) */
+  @media (min-width: 1024px) {
+    .display {
+      font-size: 72px;
+      line-height: 80px;
+      letter-spacing: -2px;
+    }
+  
+    h1 {
+      font-size: 40px;
+      line-height: 44px;
+      letter-spacing: -0.8px;
+    }
+  
+    h2 {
+      font-size: 36px;
+      line-height: 40px;
+      letter-spacing: -0.6px;
+    }
+  
+    h3 {
+      font-size: 32px;
+      line-height: 36px;
+      letter-spacing: -0.6px;
+    }
+  
+    h4 {
+      font-size: 28px;
+      line-height: 32px;
+      letter-spacing: -0.4px;
+    }
+  
+    h5 {
+      font-size: 24px;
+      line-height: 28px;
+      letter-spacing: -0.2px;
+    }
+  
+    h6 {
+      font-size: 18px;
+      line-height: 22px;
+      letter-spacing: -0.2px;
+    }
+  }
