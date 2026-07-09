@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="nav.css">
 </head>
 
-<body style="background: #F9F7F2;">
+<body style="background: var(--background-primary);">
     <nav>
         <header class="nav-header">
             <div class="nav-left">
@@ -82,9 +82,27 @@
     </nav>
     <main style="padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #324038;">
         <!-- Hero -->
-        <section style="height: 60vh; background: #e8e3da; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; margin-bottom: 2px;">
-            <span style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.5; margin-bottom: 8px;">I</span>
-            <h1 style="font-size: clamp(36px, 8vw, 72px); font-weight: 400; letter-spacing: -1.5px; line-height: 1; margin: 0 0 16px;">Navigation Menu<br>Test</h1>
+        <section style="height: 60vh; background: #e8e3da; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; ">
+            <h1> The quick brown fox jumps over the lazy dog </h1>
+            <h2> The quick brown fox jumps over the lazy dog </h2>
+            <h3> The quick brown fox jumps over the lazy dog </h3>
+            <h4> The quick brown fox jumps over the lazy dog </h4>
+            <h5> The quick brown fox jumps over the lazy dog </h5>
+            <h6> The quick brown fox jumps over the lazy dog </h6>
+        </section>
+
+        <!-- Cards -->
+        <section style="background: #e8e3da; width: 420px; height: 640px;">
+            <div id="card" style="background: var(--background-secondary); width: 100%; height: Auto; display: flex; flex-direction: column; border-radius: 8px;">
+                <div id="card-image" style="width: 100%; aspect-ratio: 3/4; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    <img src="mama-g-blue-dress.png" alt="Mama G Blue Dress" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                </div>
+                <div id="card-details" style="display: flex; flex-direction: row; justify-content: space-between; padding: 8px;">
+                    <h2 class="label-m" style="color: var(--content-primary);"> Mama G Blue Dress </h2>
+                    <p class="label-m" style="color: var(--content-primary);"> ₦104,000.00 </p>
+                </div>
+            </div>
+
         </section>
     </main>
 
