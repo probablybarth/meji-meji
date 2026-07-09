@@ -1,10 +1,10 @@
 /* Custom Font styling for the Navigation */
 nav {
-    font-family: "Suisse Int'l", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--font-family-body);
     font-style: normal;
     font-weight: 400;
     background: transparent;
-    color: #324038;
+    color: var(--content-primary);
     position: fixed;
     top: 0;
     left: 0;
@@ -47,11 +47,6 @@ nav {
     gap: 24px;
     color: inherit;
     text-align: center;
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 16px;
-    letter-spacing: -0.2px;
 }
 
 .nav-link {
@@ -82,11 +77,6 @@ nav {
     cursor: pointer;
     color: inherit;
     text-align: center;
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 16px;
-    letter-spacing: -0.2px;
     background: none;
     border: none;
     padding: 0;
@@ -136,7 +126,7 @@ nav {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    color: #FFF;
+    color: var(--content-primary-inverse);
     text-align: center;
     font-size: 32px;
     font-style: normal;
@@ -180,7 +170,7 @@ nav {
     justify-content: center;
     align-items: center;
     gap: 4px;
-    color: #FFF;
+    color: var(--content-primary-inverse);
     text-align: center;
     font-size: 20px;
     font-style: normal;
@@ -190,12 +180,7 @@ nav {
 }
 
 .menu-section-title {
-    color: #FFF;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: -0.6px;
-    margin: 0;
-    padding: 0;
+    color: var(--content-primary-inverse);
 }
 
 .social-links {
@@ -213,7 +198,7 @@ nav {
     gap: 8px;
     border-radius: 4px;
     background: rgba(255, 255, 255, 0.10);
-    color: #FFF;
+    color: var(--content-primary-inverse);
     text-align: center;
     font-size: 14px;
     font-weight: 400;
@@ -237,7 +222,7 @@ nav {
         left: 0;
         right: 0;
         bottom: 0;
-        background: #324038;
+        background: var(--background-inverse);
         z-index: -1;
         transform: scaleY(0);
         transform-origin: top;
@@ -250,7 +235,7 @@ nav {
         transition-delay: 0s;
     }
     nav.menu-open {
-        color: #fff;
+        color: var(--content-primary-inverse);
         transition: color 0.4s ease;
     }
     .desktop-only {
