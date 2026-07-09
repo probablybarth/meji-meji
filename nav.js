@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const navElement = document.querySelector('nav');
     const menuLinks = document.querySelectorAll('.menu-link');
     const menuPill = document.querySelector('.menu-pill');
+    const navOverlay = document.querySelector('.nav-overlay');
 
     // --- State Variables ---
     let menuOpenTimeoutId = null;
@@ -105,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     menuOpeningTimeoutId = null;
                 }
 
+
                 mobileMenuContent.classList.add('active');
                 navElement.classList.add('menu-open');
                 navElement.classList.remove('menu-closing');
@@ -132,6 +134,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         navElement.classList.add('pill-visible');
                     }
                 }, revealDelay);
+            }
+        });
+    }
+
+    if (navOverlay) {
+        navOverlay.addEventListener('click', () => {
+            if (mobileMenuContent && mobileMenuContent.classList.contains('active')) {
+                closeMenu();
             }
         });
     }
