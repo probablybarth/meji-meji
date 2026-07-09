@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- State Variables ---
     let menuOpenTimeoutId = null;
     let menuOpeningTimeoutId = null;
+    let themeColorTimeoutId = null;
     let currentPillY = 0;
 
     // --- Helpers ---
@@ -49,10 +50,17 @@ document.addEventListener('DOMContentLoaded', () => {
         navElement.classList.remove('menu-opening');
         navElement.classList.add('menu-closing');
 
-        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeColorMeta) {
-            themeColorMeta.setAttribute('content', '#fff');
+        if (themeColorTimeoutId) {
+            clearTimeout(themeColorTimeoutId);
+            themeColorTimeoutId = null;
         }
+        themeColorTimeoutId = setTimeout(() => {
+            const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeColorMeta) {
+                themeColorMeta.setAttribute('content', '#fff');
+            }
+            themeColorTimeoutId = null;
+        }, 500); // 500ms matches the closing transition duration + delay (0.4s + 0.1s)
 
         if (menuOpenTimeoutId) {
             clearTimeout(menuOpenTimeoutId);
@@ -105,7 +113,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     clearTimeout(menuOpeningTimeoutId);
                     menuOpeningTimeoutId = null;
                 }
-
+                if (themeColorTimeoutId) {
+                    clearTimeout(themeColorTimeoutId);
+                    themeColorTimeoutId = null;
+                }
 
                 mobileMenuContent.classList.add('active');
                 navElement.classList.add('menu-open');
