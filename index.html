@@ -8,6 +8,7 @@
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="card.css">
 </head>
 
 <body style="background: var(--background-primary);">
@@ -80,9 +81,9 @@
         </div>
         </div>
     </nav>
-    <main style="padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #324038;">
+    <main style="padding: var(--content-padding-top) var(--content-padding-horizontal) var(--content-padding-bottom);">
         <!-- Hero -->
-        <section style="height: 60vh; background: #e8e3da; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; ">
+        <section style="display: flex; flex-direction: column;">
             <h1> The quick brown fox jumps over the lazy dog </h1>
             <h2> The quick brown fox jumps over the lazy dog </h2>
             <h3> The quick brown fox jumps over the lazy dog </h3>
@@ -92,21 +93,18 @@
         </section>
 
         <!-- Cards -->
-        <section style="background: #e8e3da; width: 420px; height: 640px;">
-            <div id="card" style="background: var(--background-secondary); width: 100%; height: Auto; display: flex; flex-direction: column; border-radius: 8px;">
-                <div id="card-image" style="width: 100%; aspect-ratio: 3/4; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                    <img src="assets/images/mama-g-blue-dress.png" alt="Mama G Blue Dress" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
-                </div>
-                <div id="card-details" style="display: flex; flex-direction: row; justify-content: space-between; padding: 8px;">
-                    <h2 class="label-m" style="color: var(--content-primary);"> Mama G Blue Dress </h2>
-                    <p class="label-m" style="color: var(--content-primary);"> ₦104,000.00 </p>
-                </div>
+        <section style="width: 100%; padding: 32px 0;">
+            <div class="card-grid">
+                <product-card image="assets/images/mama-g-blue-dress.png" title="Mama G Blue Dress" price="₦104,000.00"></product-card>
+                <product-card image="assets/images/mama-g-blue-dress.png" title="Mama G Red Dress" price="₦110,000.00"></product-card>
+                <product-card image="assets/images/mama-g-blue-dress.png" title="Mama G Green Dress" price="₦95,000.00"></product-card>
+                <product-card image="assets/images/mama-g-blue-dress.png" title="Mama G Yellow Dress" price="₦105,000.00"></product-card>
             </div>
-
         </section>
     </main>
 
     <script src="nav.js" defer></script>
+    <script src="card.js" defer></script>
 </body>
 
 </html>

@@ -52,6 +52,7 @@ button, input, select, textarea {
     font: inherit;
     color: inherit;
 }
+
 :root {
   /* --- Layout Base (Mobile default) --- */
   --content-padding-horizontal: 12px;
@@ -60,13 +61,7 @@ button, input, select, textarea {
 }
 
 /* --- Layout Responsive Overrides --- */
-@media (min-width: 810px) {
-  :root {
-    --content-padding-horizontal: 20px;
-  }
-}
-
-@media (min-width: 1440px) {
+@media (min-width: 768px) {
   :root {
     --content-padding-horizontal: 32px;
   }
