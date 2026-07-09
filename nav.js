@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const themeColorMeta = document.querySelector('meta[name="theme-color"]');
         if (themeColorMeta) {
-            themeColorMeta.setAttribute('content', '#F9F7F2');
+            themeColorMeta.setAttribute('content', '#fff');
         }
 
         if (menuOpenTimeoutId) {
