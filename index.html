@@ -1,186 +1,264 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fff">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff" />
     <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="nav.css">
-    <link rel="stylesheet" href="card.css">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="nav.css" />
+    <link rel="stylesheet" href="card.css" />
 
     <!-- TODO: Remove this local style block later and move these styles to their own CSS file -->
-    <style>       
-        .filter-item-active {
-            color: var(--content-primary);
-        }
-        .filter-item-inactive {
-            color: var(--content-tertiary);
-            cursor: pointer;
-            transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .filter-item-inactive:hover {
-            color: var(--content-primary);
-        }
+    <style>
+      .filter-item-active {
+        color: var(--content-primary);
+      }
+      .filter-item-inactive {
+        color: var(--content-tertiary);
+        cursor: pointer;
+        transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .filter-item-inactive:hover {
+        color: var(--content-primary);
+      }
     </style>
-</head>
+  </head>
 
-<body style="background: var(--background-primary);">
+  <body style="background: var(--background-primary)">
     <nav>
-        <header class="nav-header">
-            <div class="nav-left">
-                <button id="menu-toggle" class="mobile-only nav-toggle-btn">
-                    <span class="menu-text label-xs">Menu</span>
-                    <span class="close-text label-xs">(Close)</span>
-                </button>
-                <div class="desktop-only nav-link-group">
-                    <a href="#" class="nav-link label-xs">Shop</a>
-                    <a href="#" class="nav-link label-xs">About Us</a>
-                    <a href="#" class="nav-link label-xs">Mama's Diary</a>
-                    <a href="#" class="nav-link label-xs">TV &amp; Radio</a>
-                </div>
+      <header class="nav-header">
+        <div class="nav-left">
+          <button id="menu-toggle" class="mobile-only nav-toggle-btn">
+            <span class="menu-text label-xs">Menu</span>
+            <span class="close-text label-xs">(Close)</span>
+          </button>
+          <div class="desktop-only nav-link-group">
+            <a href="#" class="nav-link label-xs">Shop</a>
+            <a href="#" class="nav-link label-xs">About Us</a>
+            <a href="#" class="nav-link label-xs">Mama's Diary</a>
+            <a href="#" class="nav-link label-xs">TV &amp; Radio</a>
+          </div>
+        </div>
+        <a href="#" class="nav-logo-link">
+          <img
+            src="assets/images/meji-meji-logo.png"
+            alt="Meji-Meji Logo"
+            class="nav-logo"
+          />
+        </a>
+        <div class="nav-right">
+          <div class="nav-link-group">
+            <div class="desktop-only nav-link-group">
+              <button class="nav-btn label-xs">Currency (NGN)</button>
+              <a href="#" class="nav-link label-xs">Search</a>
             </div>
-            <a href="#" class="nav-logo-link">
-                <img src="assets/images/meji-meji-logo.png" alt="Meji-Meji Logo" class="nav-logo">
-            </a>
-            <div class="nav-right">
-                <div class="nav-link-group">
-                    <div class="desktop-only nav-link-group">
-                        <button class="nav-btn label-xs">Currency (NGN)</button>
-                        <a href="#" class="nav-link label-xs">Search</a>
-                    </div>
-                    <button class="nav-btn label-xs">
-                        Cart
-                        <span class="cart-count">0</span>
-                    </button>
-                </div>
-            </div>
-        </header>
-        <div id="mobile-menu-content" class="mobile-only mobile-menu-content">
+            <button class="nav-btn label-xs">
+              Cart
+              <span class="cart-count">0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <div id="mobile-menu-content" class="mobile-only mobile-menu-content">
         <div class="mobile-menu-inner">
-        <ul class="mobile-menu-list">
+          <ul class="mobile-menu-list">
             <li class="menu-pill-wrapper" aria-hidden="true">
-                <svg class="menu-pill" xmlns="http://www.w3.org/2000/svg" width="6" height="6" viewBox="0 0 6 6" fill="none">
-                    <circle cx="3" cy="3" r="3" fill="white" />
-                </svg>
+              <svg
+                class="menu-pill"
+                xmlns="http://www.w3.org/2000/svg"
+                width="6"
+                height="6"
+                viewBox="0 0 6 6"
+                fill="none"
+              >
+                <circle cx="3" cy="3" r="3" fill="white" />
+              </svg>
             </li>
             <a href="#" class="menu-link active" style="--i: 1">Home</a>
             <a href="#" class="menu-link" style="--i: 2">New Arrivals</a>
             <a href="#" class="menu-link" style="--i: 3">About Us</a>
             <a href="#" class="menu-link" style="--i: 4">Mama's Diary</a>
             <a href="#" class="menu-link" style="--i: 5">Tv &amp; Radio</a>
-        </ul>
-        <div class="menu-extra" style="--i: 6">
+          </ul>
+          <div class="menu-extra" style="--i: 6">
             <button class="currency-btn">
-                <span class="currency-label">
-                    <span>Currency</span>
-                    <span>(NGN)</span>
-                </span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path
-                        d="M3 7C4.95008 9.73012 7.68011 12.1273 9.08496 13.2772C9.62128 13.7162 10.3787 13.7162 10.915 13.2772C12.3199 12.1273 15.0499 9.73012 17 7"
-                        stroke="white" stroke-width="1.57" />
-                </svg>
+              <span class="currency-label">
+                <span>Currency</span>
+                <span>(NGN)</span>
+              </span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <path
+                  d="M3 7C4.95008 9.73012 7.68011 12.1273 9.08496 13.2772C9.62128 13.7162 10.3787 13.7162 10.915 13.2772C12.3199 12.1273 15.0499 9.73012 17 7"
+                  stroke="white"
+                  stroke-width="1.57"
+                />
+              </svg>
             </button>
-        </div>
-        <div class="menu-extra" style="--i: 7">
+          </div>
+          <div class="menu-extra" style="--i: 7">
             <h2 class="menu-section-title label-xs">Follow Us</h2>
             <div class="social-links">
-                <a href="#" class="social-link">Instagram</a>
-                <a href="#" class="social-link">Facebook</a>
-                <a href="#" class="social-link">Tik Tok</a>
-                <a href="#" class="social-link">X (Twitter)</a>
+              <a href="#" class="social-link">Instagram</a>
+              <a href="#" class="social-link">Facebook</a>
+              <a href="#" class="social-link">Tik Tok</a>
+              <a href="#" class="social-link">X (Twitter)</a>
             </div>
+          </div>
         </div>
-        </div>
-        </div>
+      </div>
     </nav>
     <div class="nav-overlay"></div>
-    <main style="padding: var(--content-padding-top) var(--content-padding-horizontal) var(--content-padding-bottom);">
-        <!-- Title and Filters -->
-        <section style="display: flex; flex-direction: column; padding-top: 32px; color: var(--content-primary); gap: 48px;">
-           <div style="width: 100%; display: flex; flex-wrap: wrap; gap: 6px; row-gap: 8px; white-space: nowrap;">
-            <div style="display: flex; flex-direction: row;">
-                <h1 class="filter-item-active">
-                    Shop All,
-                </h1>
-                <div style="display: none; flex-direction: row; gap: 4px">
-                   <h1>
-                     Shop All
-                   </h1>
-                   <h1>
-                    Chevron down
-                  </h1>
-               </div>  
-            </div>  
-
-              <h1 class="filter-item-inactive">
-                 New Arrivals,
-              </h1>
-              <h1 class="filter-item-inactive">
-                Tops,
-             </h1>
-             <h1 class="filter-item-inactive">
-                Bottoms,
-             </h1>
-             <h1 class="filter-item-inactive">
-                Hats,
-             </h1>
-             <h1 class="filter-item-inactive">
-                Bikini's.
-             </h1>
-
-           </div>
-           <div style="display: flex; gap: 24px;">
-            <div style="display: flex; align-items: center; gap: 4px;">
-                <p class="label-xs">
-                    Sort
-                </p>
-                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
-                    <div style="background: var(--background-secondary); display: flex; padding: 1px 6px 3px 6px; border-radius: 4px; ">
-                        <div class="label-xs" style="padding-top: 1px;">
-                            Newest
-                        </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M4 8L7.52148 11.5215L11.043 8" stroke="#324038" stroke-width="0.9" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                </div>
+    <main
+      style="
+        padding: var(--content-padding-top) var(--content-padding-horizontal)
+          var(--content-padding-bottom);
+      "
+    >
+      <!-- Title and Filters -->
+      <section
+        style="
+          display: flex;
+          flex-direction: column;
+          padding-top: 32px;
+          color: var(--content-primary);
+          gap: 48px;
+        "
+      >
+        <div
+          style="
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            row-gap: 8px;
+            white-space: nowrap;
+          "
+        >
+          <div style="display: flex; flex-direction: row">
+            <h1 class="filter-item-active">Shop All,</h1>
+            <div style="display: none; flex-direction: row; gap: 4px">
+              <h1>Shop All</h1>
+              <h1>Chevron down</h1>
             </div>
-            <div style="display: flex; align-items: center; gap: 4px;">
-                <p class="label-xs">
-                    Type
-                </p>
-                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
-                    <div style="background: var(--background-secondary); display: flex; padding: 1px 6px 3px 6px; border-radius: 4px; ">
-                        <div class="label-xs" style="padding-top: 1px;">
-                            None
-                        </div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path d="M4 8L7.52148 11.5215L11.043 8" stroke="#324038" stroke-width="0.9" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                </div>
+          </div>
+
+          <h1 class="filter-item-inactive">New Arrivals,</h1>
+          <h1 class="filter-item-inactive">Tops,</h1>
+          <h1 class="filter-item-inactive">Bottoms,</h1>
+          <h1 class="filter-item-inactive">Hats,</h1>
+          <h1 class="filter-item-inactive">Bikini's.</h1>
+        </div>
+        <div style="display: flex; gap: 24px">
+          <div style="display: flex; align-items: center; gap: 4px">
+            <p class="label-xs">Sort</p>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+              "
+            >
+              <div
+                style="
+                  background: var(--background-secondary);
+                  display: flex;
+                  padding: 1px 6px 3px 6px;
+                  border-radius: 4px;
+                "
+              >
+                <div class="label-xs" style="padding-top: 1px">Newest</div>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M4 8L7.52148 11.5215L11.043 8"
+                    stroke="#324038"
+                    stroke-width="0.9"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
             </div>
-
-           </div>
-
-        </section>
-
-        <!-- Cards -->
-        <section style="width: 100%; padding: 32px 0;">
-            <div class="card-grid">
-                <product-card image="assets/images/mama-g-blue-dress.png" title="Mama G Blue Dress" price="₦104,000.00"></product-card>
-                <product-card image="assets/images/mama-g-blue-dress.png" title="Mama G Red Dress" price="₦110,000.00"></product-card>
-                <product-card image="assets/images/mama-g-blue-dress.png" title="Mama G Green Dress" price="₦95,000.00"></product-card>
-                <product-card image="assets/images/mama-g-blue-dress.png" title="Mama G Yellow Dress" price="₦105,000.00"></product-card>
+          </div>
+          <div style="display: flex; align-items: center; gap: 4px">
+            <p class="label-xs">Type</p>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+              "
+            >
+              <div
+                style="
+                  background: var(--background-secondary);
+                  display: flex;
+                  padding: 1px 6px 3px 6px;
+                  border-radius: 4px;
+                "
+              >
+                <div class="label-xs" style="padding-top: 1px">None</div>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M4 8L7.52148 11.5215L11.043 8"
+                    stroke="#324038"
+                    stroke-width="0.9"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cards -->
+      <section style="width: 100%; padding: 32px 0">
+        <div class="card-grid">
+          <product-card
+            image="assets/images/mama-g-blue-dress.png"
+            title="Mama G Blue Dress"
+            price="₦104,000.00"
+          ></product-card>
+          <product-card
+            image="assets/images/mama-g-blue-dress.png"
+            title="Mama G Red Dress"
+            price="₦110,000.00"
+          ></product-card>
+          <product-card
+            image="assets/images/mama-g-blue-dress.png"
+            title="Mama G Green Dress"
+            price="₦95,000.00"
+          ></product-card>
+          <product-card
+            image="assets/images/mama-g-blue-dress.png"
+            title="Mama G Yellow Dress"
+            price="₦105,000.00"
+          ></product-card>
+        </div>
+      </section>
     </main>
 
     <script src="nav.js" defer></script>
     <script src="card.js" defer></script>
-</body>
-
+  </body>
 </html>
