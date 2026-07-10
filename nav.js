@@ -201,10 +201,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Recalculate positioning and layout details on window resize
     window.addEventListener('resize', () => {
-        if (mobileMenuContent?.classList.contains('active')) {
-            const targetY = getActiveLinkTargetY();
-            currentPillY = targetY;
-            setPillTransform(0, targetY, false);
+        if (window.innerWidth >= 768) {
+            if (mobileMenuContent?.classList.contains('active')) {
+                closeMenu();
+            }
+        } else {
+            if (mobileMenuContent?.classList.contains('active')) {
+                const targetY = getActiveLinkTargetY();
+                currentPillY = targetY;
+                setPillTransform(0, targetY, false);
+            }
         }
     });
 
