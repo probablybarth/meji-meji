@@ -9,6 +9,21 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="nav.css">
     <link rel="stylesheet" href="card.css">
+
+    <!-- TODO: Remove this local style block later and move these styles to their own CSS file -->
+    <style>       
+        .filter-item-active {
+            color: var(--content-primary);
+        }
+        .filter-item-inactive {
+            color: var(--content-tertiary);
+            cursor: pointer;
+            transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .filter-item-inactive:hover {
+            color: var(--content-primary);
+        }
+    </style>
 </head>
 
 <body style="background: var(--background-primary);">
@@ -84,10 +99,10 @@
     <div class="nav-overlay"></div>
     <main style="padding: var(--content-padding-top) var(--content-padding-horizontal) var(--content-padding-bottom);">
         <!-- Title and Filters -->
-        <section style="display: flex; flex-direction: column; padding-top: 32px;">
-           <div style="width: 100%; display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; row-gap: 8px; white-space: nowrap;">
+        <section style="display: flex; flex-direction: column; padding-top: 32px; color: var(--content-primary); gap: 48px;">
+           <div style="width: 100%; display: flex; flex-wrap: wrap; gap: 6px; row-gap: 8px; white-space: nowrap;">
             <div style="display: flex; flex-direction: row;">
-                <h1>
+                <h1 class="filter-item-active">
                     Shop All,
                 </h1>
                 <div style="display: none; flex-direction: row; gap: 4px">
@@ -100,24 +115,56 @@
                </div>  
             </div>  
 
-              <h1>
+              <h1 class="filter-item-inactive">
                  New Arrivals,
               </h1>
-              <h1>
+              <h1 class="filter-item-inactive">
                 Tops,
              </h1>
-             <h1>
+             <h1 class="filter-item-inactive">
                 Bottoms,
              </h1>
-             <h1>
+             <h1 class="filter-item-inactive">
                 Hats,
              </h1>
-             <h1>
-                Bikini's,
+             <h1 class="filter-item-inactive">
+                Bikini's.
              </h1>
 
            </div>
+           <div style="display: flex; gap: 24px;">
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <p class="label-xs">
+                    Sort
+                </p>
+                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <div style="background: var(--background-secondary); display: flex; padding: 1px 6px 3px 6px; border-radius: 4px; ">
+                        <div class="label-xs" style="padding-top: 1px;">
+                            Newest
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M4 8L7.52148 11.5215L11.043 8" stroke="#324038" stroke-width="0.9" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 4px;">
+                <p class="label-xs">
+                    Type
+                </p>
+                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <div style="background: var(--background-secondary); display: flex; padding: 1px 6px 3px 6px; border-radius: 4px; ">
+                        <div class="label-xs" style="padding-top: 1px;">
+                            None
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M4 8L7.52148 11.5215L11.043 8" stroke="#324038" stroke-width="0.9" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
 
+           </div>
 
         </section>
 
