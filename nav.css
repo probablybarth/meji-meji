@@ -53,6 +53,7 @@ nav {
     gap: 8px;
     text-decoration: none;
     color: inherit;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .nav-btn {
@@ -64,6 +65,7 @@ nav {
     background: none;
     border: none;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .nav-toggle-btn {
@@ -92,6 +94,7 @@ nav {
     gap: 5.143px;
     text-decoration: none;
     color: inherit;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .nav-logo {
