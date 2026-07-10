@@ -1,10 +1,10 @@
 class ProductCard extends HTMLElement {
-    connectedCallback() {
-        const image = this.getAttribute('image') || '';
-        const title = this.getAttribute('title') || '';
-        const price = this.getAttribute('price') || '';
+  connectedCallback() {
+    const image = this.getAttribute("image") || "";
+    const title = this.getAttribute("title") || "";
+    const price = this.getAttribute("price") || "";
 
-        this.innerHTML = `
+    this.innerHTML = `
             <div class="card">
                 <div class="card-image">
                     <img src="${image}" alt="${title}">
@@ -15,7 +15,7 @@ class ProductCard extends HTMLElement {
                 </div>
             </div>
         `;
-    }
+  }
 }
 
-customElements.define('product-card', ProductCard);
+customElements.define("product-card", ProductCard);
