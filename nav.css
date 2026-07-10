@@ -298,7 +298,8 @@ nav {
   #menu-toggle {
     display: inline-grid !important;
     grid-template-areas: "stack";
-    place-items: center;
+    place-items: center start;
+    text-align: left;
     -webkit-tap-highlight-color: transparent;
   }
   #menu-toggle .menu-text,
