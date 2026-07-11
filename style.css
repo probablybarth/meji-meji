@@ -308,3 +308,16 @@ h6 {
     letter-spacing: -0.2px;
   }
 }
+
+/* --- Responsive Utilities --- */
+@media (max-width: 767px) {
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+}

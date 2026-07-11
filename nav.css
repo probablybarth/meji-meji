@@ -191,12 +191,6 @@ nav {
   text-decoration: none;
 }
 
-/* ── Responsive utilities ── */
-@media (min-width: 768px) {
-  .mobile-only {
-    display: none !important;
-  }
-}
 
 /* ── Mobile menu overlay ── */
 .nav-overlay {
@@ -241,9 +235,6 @@ nav {
   nav.menu-open {
     color: var(--content-primary-inverse);
     transition: color 0.4s ease;
-  }
-  .desktop-only {
-    display: none !important;
   }
   .mobile-menu-content {
     display: grid !important;
