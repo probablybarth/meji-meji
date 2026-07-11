@@ -8,21 +8,8 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="nav.css" />
     <link rel="stylesheet" href="card.css" />
-
-    <!-- TODO: Remove this local style block later and move these styles to their own CSS file -->
-    <style>
-      .filter-item-active {
-        color: var(--content-primary);
-      }
-      .filter-item-inactive {
-        color: var(--content-tertiary);
-        cursor: pointer;
-        transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      .filter-item-inactive:hover {
-        color: var(--content-primary);
-      }
-    </style>
+    <link rel="stylesheet" href="dropdown.css" />
+    <link rel="stylesheet" href="filters.css" />
   </head>
 
   <body style="background: var(--background-primary)">
@@ -122,114 +109,39 @@
       "
     >
       <!-- Title and Filters -->
-      <section
-        style="
-          display: flex;
-          flex-direction: column;
-          padding-top: 32px;
-          color: var(--content-primary);
-          gap: 48px;
-        "
-      >
-        <div
-          style="
-            width: 100%;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            row-gap: 8px;
-            white-space: nowrap;
-          "
-        >
-          <div style="display: flex; flex-direction: row">
-            <h1 class="filter-item-active">Shop All,</h1>
-            <div style="display: none; flex-direction: row; gap: 4px">
-              <h1>Shop All</h1>
-              <h1>Chevron down</h1>
-            </div>
-          </div>
+      <shop-filters active-category="Shop All">
+        <!-- Category filter items (desktop) -->
+        <h1 data-category="Shop All">Shop All,</h1>
+        <h1 data-category="New Arrivals">New Arrivals,</h1>
+        <h1 data-category="Tops">Tops,</h1>
+        <h1 data-category="Bottoms">Bottoms,</h1>
+        <h1 data-category="Hats">Hats,</h1>
+        <h1 data-category="Bikini's">Bikini's.</h1>
 
-          <h1 class="filter-item-inactive">New Arrivals,</h1>
-          <h1 class="filter-item-inactive">Tops,</h1>
-          <h1 class="filter-item-inactive">Bottoms,</h1>
-          <h1 class="filter-item-inactive">Hats,</h1>
-          <h1 class="filter-item-inactive">Bikini's.</h1>
+        <!-- Mobile category title (shown on small screens) -->
+        <div class="mobile-filters-wrapper mobile-only">
+          <h1 class="mobile-category-title">Shop All</h1>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M6.32951 9.3295C6.76884 8.89016 7.48116 8.89017 7.9205 9.32951L12 13.409L16.0795 9.32951C16.5188 8.89017 17.2312 8.89017 17.6705 9.32951C18.1098 9.76885 18.1098 10.4812 17.6705 10.9205L12.7955 15.7955C12.3562 16.2348 11.6438 16.2348 11.2045 15.7955L6.3295 10.9205C5.89016 10.4812 5.89017 9.76884 6.32951 9.3295Z" fill="currentColor"/>
+          </svg>
         </div>
-        <div style="display: flex; gap: 24px">
-          <div style="display: flex; align-items: center; gap: 4px">
-            <p class="label-xs">Sort</p>
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-              "
-            >
-              <div
-                style="
-                  background: var(--background-secondary);
-                  display: flex;
-                  padding: 1px 6px 3px 6px;
-                  border-radius: 4px;
-                "
-              >
-                <div class="label-xs" style="padding-top: 1px">Newest</div>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                >
-                  <path
-                    d="M4 8L7.52148 11.5215L11.043 8"
-                    stroke="#324038"
-                    stroke-width="0.9"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 4px">
-            <p class="label-xs">Type</p>
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-              "
-            >
-              <div
-                style="
-                  background: var(--background-secondary);
-                  display: flex;
-                  padding: 1px 6px 3px 6px;
-                  border-radius: 4px;
-                "
-              >
-                <div class="label-xs" style="padding-top: 1px">None</div>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                >
-                  <path
-                    d="M4 8L7.52148 11.5215L11.043 8"
-                    stroke="#324038"
-                    stroke-width="0.9"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+
+        <!-- Sort dropdown -->
+        <dropdown-select label="Sort" selected="Newest">
+          <option value="Newest">Newest</option>
+          <option value="Oldest">Oldest</option>
+          <option value="Price: Low to High">Price: Low to High</option>
+          <option value="Price: High to Low">Price: High to Low</option>
+        </dropdown-select>
+        <!-- Type dropdown -->
+        <dropdown-select label="Type" selected="None">
+          <option value="None">None</option>
+          <option value="Tops">Tops</option>
+          <option value="Bottoms">Bottoms</option>
+          <option value="Hats">Hats</option>
+          <option value="Bikini's">Bikini's</option>
+        </dropdown-select>
+      </shop-filters>
 
       <!-- Cards -->
       <section style="width: 100%; padding: 32px 0">
@@ -260,5 +172,7 @@
 
     <script src="nav.js" defer></script>
     <script src="card.js" defer></script>
+    <script src="dropdown.js" defer></script>
+    <script src="filters.js" defer></script>
   </body>
 </html>
