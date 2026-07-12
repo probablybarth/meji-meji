@@ -386,7 +386,7 @@ nav {
     align-self: stretch;
   }
 
-  nav.menu-open ~ .nav-overlay {
+  site-nav:has(nav.menu-open) .nav-overlay {
     opacity: 1;
     pointer-events: auto;
     backdrop-filter: blur(4px);
