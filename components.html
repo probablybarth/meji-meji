@@ -6,6 +6,7 @@
     <title>Components</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="nav.css" />
+    <link rel="stylesheet" href="toast.css" />
     <style>
       .size-option {
         display: flex;
@@ -72,6 +73,7 @@
 
   <body style="background: var(--background-primary);">
     <site-nav></site-nav>
+    <cart-toast id="cart-toast"></cart-toast>
 
     <main style="padding: var(--content-padding-top) var(--content-padding-horizontal) var(--content-padding-bottom); min-height: 2000px;">
         <h2 style="text-align: center; margin-top: 240px; color: var(--content-secondary);">Scroll</h2>
@@ -97,7 +99,7 @@
                     <div class="label-xs" style="display: inline-flex; align-items: center; gap: 4px; color: var(--content-primary); white-space: nowrap;">
                         Female
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path d="M4.47992 6.24023L8.0014 9.76172L11.5229 6.24023" stroke="#324038" stroke-width="0.9" stroke-linecap="round"/>
+                          <path d="M4.47992 6.24023L8.0014 9.76172L11.5229 6.24023" stroke="var(--content-primary)" stroke-width="0.9" stroke-linecap="round"/>
                         </svg>
                     </div>
                 </div>
@@ -123,14 +125,15 @@
             gap: 12px;
             align-self: stretch;
             border-left: 0.4px solid var(--border-primary);">
-                <div class="label-s" style="display: flex; padding: 8px 12px; justify-content: center; align-items: center; gap: 4px; border-radius: 8px; background: var(--background-alternate); color: var(--content-primary-inverse); white-space: nowrap;">
+                <button class="label-s" id="add-to-cart-btn" type="button" style="display: flex; padding: 8px 12px; justify-content: center; align-items: center; gap: 4px; border-radius: 8px; background: var(--background-alternate); color: var(--content-primary-inverse); white-space: nowrap; border: none; cursor: pointer; transition: opacity 0.15s ease;">
                       Add to Cart  
-                </div>
+                </button>
             </div>
         </div>
     </main>
 
     <script src="nav.js" defer></script>
+    <script src="toast.js" defer></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         // Active size option handler
@@ -150,6 +153,15 @@
             stickyBar.classList.remove("is-sticky");
           }
         });
+
+        // Add to Cart toast trigger
+        const addToCartBtn = document.getElementById("add-to-cart-btn");
+        const cartToast = document.getElementById("cart-toast");
+        if (addToCartBtn && cartToast && stickyBar) {
+          addToCartBtn.addEventListener("click", () => {
+            cartToast.show("Added to cart", stickyBar);
+          });
+        }
       });
     </script>
   </body>
