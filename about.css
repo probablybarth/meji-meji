@@ -1,0 +1,298 @@
+/* About Page Custom Styles */
+
+.about-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: calc(var(--content-padding-top) + 24px) var(--content-padding-horizontal) var(--content-padding-bottom);
+  color: var(--content-primary);
+}
+
+/* --- Hero Banner Section --- */
+.about-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 0 40px;
+  text-align: center;
+  min-height: 280px;
+}
+
+.about-stamp-wrapper {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-stamp {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .about-stamp {
+    width: 179px;
+  }
+}
+
+.about-banner-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-banner-title {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.about-title-text {
+  font-family: var(--font-family-heading);
+  font-weight: 400;
+  font-size: 80px;
+  line-height: 88px;
+  letter-spacing: -2px;
+  color: var(--content-primary);
+  text-transform: lowercase;
+}
+
+@media (min-width: 768px) {
+  .about-title-text {
+    font-size: 140px;
+    line-height: 144px;
+    letter-spacing: -4px;
+  }
+}
+
+/* --- Main Story 2-Column Section (Fill width, Hug height) --- */
+.about-story-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-top: 0;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+  .about-story-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+}
+
+.story-card {
+  background: transparent;
+  border-radius: 16px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+  .story-card {
+    height: auto;
+    min-height: unset;
+  }
+}
+
+.story-card-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+
+.story-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  height: auto;
+}
+
+.story-content .story-card {
+  height: auto;
+  min-height: unset;
+  aspect-ratio: 16 / 9;
+}
+
+.story-content .story-card-img {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-heading {
+  font-family: var(--font-family-heading);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 400;
+  color: var(--content-primary);
+}
+
+@media (min-width: 768px) {
+  .story-heading {
+    font-size: 32px;
+    line-height: 36px;
+  }
+}
+
+.story-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Text Component with 8px top padding */
+.text-block-item {
+  padding-top: 8px;
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--content-primary);
+  letter-spacing: -0.2px;
+}
+
+.story-paragraph {
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--content-primary);
+  letter-spacing: -0.2px;
+}
+
+/* --- Campaigns Section (Full-Bleed Infinite Marquee with Meta Card Info) --- */
+.about-campaigns-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  overflow: hidden;
+  margin-left: calc(-1 * var(--content-padding-horizontal));
+  margin-right: calc(-1 * var(--content-padding-horizontal));
+}
+
+.campaigns-title {
+  font-family: var(--font-family-heading);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 400;
+  color: #191918;
+  margin-bottom: 32px;
+  padding-left: var(--content-padding-horizontal);
+}
+
+.campaigns-marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 8px 0;
+}
+
+.campaigns-marquee-track {
+  display: flex;
+  gap: 32px;
+  width: max-content;
+  animation: marquee 55s linear infinite;
+  padding-left: 32px;
+}
+
+.campaigns-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.campaign-card {
+  background: transparent;
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .campaign-card {
+    width: 427px;
+  }
+}
+
+.campaign-card-image-wrapper {
+  width: 100%;
+  aspect-ratio: 427 / 320;
+  background: var(--background-secondary);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.campaign-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campaign-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.campaign-card-meta h6 {
+  font-family: var(--font-family-heading);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--content-primary);
+  margin: 0;
+}
+
+.campaign-card-date {
+  color: var(--content-tertiary);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 16px));
+  }
+}
+
+/* --- Narrative Bottom Section (32px vertical spacing) --- */
+.about-narrative-section {
+  margin-top: 80px;
+  padding: 0;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+.narrative-block {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
