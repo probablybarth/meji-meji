@@ -18,8 +18,8 @@ class SiteNav extends HTMLElement {
               <span class="close-text label-xs">(Close)</span>
             </button>
             <div class="desktop-only nav-link-group">
-              <a href="#" class="nav-link label-xs">Shop</a>
-              <a href="#" class="nav-link label-xs">About Us</a>
+              <a href="index.html" class="nav-link label-xs">Shop</a>
+              <a href="about.html" class="nav-link label-xs">About Us</a>
               <a href="#" class="nav-link label-xs">Mama's Diary</a>
               <a href="#" class="nav-link label-xs">TV &amp; Radio</a>
             </div>
@@ -59,9 +59,9 @@ class SiteNav extends HTMLElement {
                   <circle cx="3" cy="3" r="3" fill="white" />
                 </svg>
               </li>
-              <a href="#" class="menu-link active" style="--i: 1">Home</a>
+              <a href="index.html" class="menu-link" style="--i: 1">Home</a>
               <a href="#" class="menu-link" style="--i: 2">New Arrivals</a>
-              <a href="#" class="menu-link" style="--i: 3">About Us</a>
+              <a href="about.html" class="menu-link" style="--i: 3">About Us</a>
               <a href="#" class="menu-link" style="--i: 4">Mama's Diary</a>
               <a href="#" class="menu-link" style="--i: 5">Tv &amp; Radio</a>
             </ul>
