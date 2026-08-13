@@ -47,6 +47,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  transform-origin: center center;
+  will-change: transform;
 }
 
 .about-banner-title {
@@ -55,6 +57,8 @@
   height: auto;
   display: block;
   margin: 0 auto;
+  transform-origin: center center;
+  will-change: transform;
 }
 
 .about-title-text {
