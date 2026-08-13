@@ -69,7 +69,7 @@ class DropdownSelect extends HTMLElement {
     icon.setAttribute("height", "16");
     icon.setAttribute("viewBox", "0 0 16 16");
     icon.setAttribute("fill", "none");
-    icon.innerHTML = `<path d="M4 8L7.52148 11.5215L11.043 8" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />`;
+    icon.innerHTML = `<path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />`;
 
     trigger.append(valueSpan, icon);
 
