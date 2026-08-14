@@ -1,5 +1,7 @@
+@import url("currency-modal.css");
+
 /* Custom Font styling for the Navigation */
-nav {
+site-nav nav {
   font-family: var(--font-family-body);
   background: transparent;
   color: var(--content-primary);
@@ -153,15 +155,15 @@ nav {
 }
 
 .currency-label {
-  display: flex;
-  justify-content: center;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
   color: var(--content-primary-inverse);
   text-align: center;
   font-size: 20px;
   line-height: 24px;
   letter-spacing: -0.6px;
+  white-space: nowrap;
 }
 
 .menu-section-title {
@@ -190,7 +192,6 @@ nav {
   letter-spacing: -0.6px;
   text-decoration: none;
 }
-
 
 /* ── Mobile menu overlay ── */
 .nav-overlay {
@@ -336,8 +337,7 @@ nav {
     }
   }
 
-  /* Once the pill enters, push the active link to the right and highlight it.
-       Uses the same duration & easing as the pill so they move in lockstep. */
+  /* Once the pill enters, push the active link to the right and highlight it. */
   nav.pill-visible .mobile-menu-content.active .menu-link.active {
     opacity: 1;
     transform: translate(14px, 0);
@@ -346,7 +346,7 @@ nav {
       transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
   }
 
-  /* When a link loses active, ease it back smoothly (same timing) */
+  /* When a link loses active, ease it back smoothly */
   nav.pill-visible .mobile-menu-content.active .menu-link:not(.active) {
     transition:
       opacity 0.25s cubic-bezier(0.25, 0.1, 0.25, 1),

@@ -6,27 +6,35 @@ class SiteNav extends HTMLElement {
   static ITEM_TRANSITION_MS = 250;
   static PILL_BUFFER = 30;
 
-  constructor() {
-    super();
+  _getRootPrefix() {
+    const link = document.querySelector('link[href*="style.css"]');
+    const href = link ? link.getAttribute("href") : "";
+    if (href.startsWith("../")) return "../";
+    return "";
+  }
+
+  connectedCallback() {
+    const root = this._getRootPrefix();
+    const activePage = this.getAttribute("active-page") || "";
 
     this.innerHTML = /* html */ `
       <nav>
         <header class="nav-header">
           <div class="nav-left">
-            <button id="menu-toggle" class="mobile-only nav-toggle-btn">
+            <button id="menu-toggle" class="mobile-only nav-toggle-btn" aria-label="Toggle navigation menu" aria-controls="mobile-menu-content" aria-expanded="false">
               <span class="menu-text label-xs">Menu</span>
               <span class="close-text label-xs">(Close)</span>
             </button>
             <div class="desktop-only nav-link-group">
-              <a href="index.html" class="nav-link label-xs">Shop</a>
-              <a href="about.html" class="nav-link label-xs">About Us</a>
+              <a href="${root}index.html" class="nav-link label-xs ${activePage === "Shop" ? "active" : ""}">Shop</a>
+              <a href="${root}about/about.html" class="nav-link label-xs ${activePage === "About Us" ? "active" : ""}">About Us</a>
               <a href="#" class="nav-link label-xs">Mama's Diary</a>
               <a href="#" class="nav-link label-xs">TV &amp; Radio</a>
             </div>
           </div>
-          <a href="#" class="nav-logo-link">
+          <a href="${root}index.html" class="nav-logo-link" aria-label="Meji-Meji Home">
             <img
-              src="assets/images/meji-meji-logo.avif"
+              src="${root}assets/images/meji-meji-logo.avif"
               alt="Meji-Meji Logo"
               class="nav-logo"
             />
@@ -34,10 +42,20 @@ class SiteNav extends HTMLElement {
           <div class="nav-right">
             <div class="nav-link-group">
               <div class="desktop-only nav-link-group">
-                <button class="nav-btn label-xs">Currency (NGN)</button>
+                <div class="currency-menu-container">
+                  <button
+                    id="desktop-currency-btn"
+                    class="nav-btn label-xs currency-trigger"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    aria-controls="currency-modal"
+                    aria-label="Select currency, currently NGN - Nigeria"
+                  ><span class="currency-trigger-text">Currency (<span class="current-currency-code">NGN</span>)</span></button>
+                </div>
                 <a href="#" class="nav-link label-xs">Search</a>
               </div>
-              <button class="nav-btn label-xs">
+              <button class="nav-btn label-xs" aria-label="Shopping Cart, 0 items">
                 Cart
                 <span class="cart-count">0</span>
               </button>
@@ -59,24 +77,22 @@ class SiteNav extends HTMLElement {
                   <circle cx="3" cy="3" r="3" fill="white" />
                 </svg>
               </li>
-              <a href="index.html" class="menu-link" style="--i: 1">Home</a>
+              <a href="${root}index.html" class="menu-link ${activePage === "Shop" || activePage === "Home" ? "active" : ""}" style="--i: 1">Home</a>
               <a href="#" class="menu-link" style="--i: 2">New Arrivals</a>
-              <a href="about.html" class="menu-link" style="--i: 3">About Us</a>
+              <a href="${root}about/about.html" class="menu-link ${activePage === "About Us" ? "active" : ""}" style="--i: 3">About Us</a>
               <a href="#" class="menu-link" style="--i: 4">Mama's Diary</a>
               <a href="#" class="menu-link" style="--i: 5">Tv &amp; Radio</a>
             </ul>
             <div class="menu-extra" style="--i: 6">
-              <button class="currency-btn">
-                <span class="currency-label">
-                  <span>Currency</span>
-                  <span>(NGN)</span>
-                </span>
+              <button class="currency-btn" id="mobile-currency-btn" type="button" aria-label="Select currency, currently NGN">
+                <span class="currency-label">Currency (<span class="current-currency-code">NGN</span>)</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="20"
                   height="20"
                   viewBox="0 0 20 20"
                   fill="none"
+                  aria-hidden="true"
                 >
                   <path
                     d="M3 7C4.95008 9.73012 7.68011 12.1273 9.08496 13.2772C9.62128 13.7162 10.3787 13.7162 10.915 13.2772C12.3199 12.1273 15.0499 9.73012 17 7"
@@ -99,10 +115,9 @@ class SiteNav extends HTMLElement {
         </div>
       </nav>
       <div class="nav-overlay"></div>
+      <currency-modal id="currency-modal"></currency-modal>
     `;
-  }
 
-  connectedCallback() {
     this._menuToggle = this.querySelector("#menu-toggle");
     this._mobileMenuContent = this.querySelector("#mobile-menu-content");
     this._navElement = this.querySelector("nav");
@@ -110,12 +125,18 @@ class SiteNav extends HTMLElement {
     this._menuPill = this.querySelector(".menu-pill");
     this._navOverlay = this.querySelector(".nav-overlay");
 
+    // Currency modal elements
+    this._desktopCurrencyBtn = this.querySelector("#desktop-currency-btn");
+    this._mobileCurrencyBtn = this.querySelector("#mobile-currency-btn");
+    this._currencyModal = this.querySelector("currency-modal");
+
     this._menuOpenTimeoutId = null;
     this._menuOpeningTimeoutId = null;
     this._themeColorTimeoutId = null;
     this._currentPillY = 0;
 
     this._bindEvents();
+    this._bindCurrencyEvents();
   }
 
   disconnectedCallback() {
@@ -151,6 +172,64 @@ class SiteNav extends HTMLElement {
     );
   }
 
+  // --- Currency Modal Integration ---
+
+  _bindCurrencyEvents() {
+    const container = this.querySelector(".currency-menu-container");
+    if (container) {
+      container.addEventListener("mouseenter", () => {
+        if (window.innerWidth >= 768) {
+          this._currencyModal?.open(this._desktopCurrencyBtn, false);
+        }
+      });
+      container.addEventListener("mouseleave", () => {
+        if (window.innerWidth >= 768) {
+          this._currencyModal?.close(false, false, false);
+        }
+      });
+    }
+
+    if (this._desktopCurrencyBtn) {
+      this._desktopCurrencyBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this._currencyModal?.open(this._desktopCurrencyBtn, true);
+      });
+
+      this._desktopCurrencyBtn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          this._currencyModal?.open(this._desktopCurrencyBtn, true);
+        }
+      });
+    }
+
+    if (this._mobileCurrencyBtn) {
+      this._mobileCurrencyBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this._currencyModal?.open(this._mobileCurrencyBtn, true);
+      });
+    }
+
+    this.addEventListener("currency-change", (e) => {
+      const { country, currency } = e.detail;
+      this.querySelectorAll(".current-currency-code").forEach((span) => {
+        span.textContent = currency;
+      });
+      if (this._desktopCurrencyBtn) {
+        this._desktopCurrencyBtn.setAttribute(
+          "aria-label",
+          `Select currency, currently ${currency} - ${country}`
+        );
+      }
+      if (this._mobileCurrencyBtn) {
+        this._mobileCurrencyBtn.setAttribute(
+          "aria-label",
+          `Select currency, currently ${currency}`
+        );
+      }
+    });
+  }
+
   // --- Menu open / close ---
 
   _closeMenu() {
@@ -159,6 +238,7 @@ class SiteNav extends HTMLElement {
     menu.classList.remove("active");
     nav.classList.remove("menu-open", "menu-opening");
     nav.classList.add("menu-closing");
+    this._menuToggle?.setAttribute("aria-expanded", "false");
 
     if (this._themeColorTimeoutId) {
       clearTimeout(this._themeColorTimeoutId);
@@ -225,6 +305,7 @@ class SiteNav extends HTMLElement {
     nav.classList.add("menu-open");
     nav.classList.remove("menu-closing");
     nav.classList.add("menu-opening");
+    this._menuToggle?.setAttribute("aria-expanded", "true");
 
     document
       .querySelector('meta[name="theme-color"]')
@@ -262,12 +343,11 @@ class SiteNav extends HTMLElement {
   };
 
   _onKeydown = (e) => {
-    if (
-      (e.key === "Escape" || e.key === "Esc") &&
-      this._mobileMenuContent?.classList.contains("active")
-    ) {
-      this._closeMenu();
-      document.activeElement?.blur();
+    if (e.key === "Escape" || e.key === "Esc") {
+      if (this._mobileMenuContent?.classList.contains("active")) {
+        this._closeMenu();
+        document.activeElement?.blur();
+      }
     }
   };
 
