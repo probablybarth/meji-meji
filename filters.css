@@ -36,27 +36,23 @@ shop-filters {
 .filter-item-active,
 .filter-item-inactive {
   position: relative;
+  cursor: pointer;
 }
 
 .filter-item-active {
   color: var(--content-primary);
 }
 
-.filter-item-active.filter-item-selected {
-  background: linear-gradient(
-    101deg,
-    #DCD70C 0%,
-    #6B202C 25%,
-    #DCD70C 50%,
-    #6B202C 75%,
-    #DCD70C 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.filter-item-inactive {
+  color: var(--content-tertiary);
+  transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Underline pseudo-element (shared base) */
+.filter-item-inactive:hover {
+  color: var(--content-primary);
+}
+
+/* Subtle clean solid underline on active category item */
 .filter-item-active::after,
 .filter-item-inactive::after {
   content: "";
@@ -65,30 +61,13 @@ shop-filters {
   bottom: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(
-    101deg,
-    #DCD70C 0%,
-    #6B202C 25%,
-    #DCD70C 50%,
-    #6B202C 75%,
-    #DCD70C 100%
-  );
+  background: var(--content-primary);
   transform-origin: left;
   transform: scaleX(0);
-  transition: transform 0.5s cubic-bezier(0.08, 0.82, 0.17, 1);
+  transition: transform 0.3s cubic-bezier(0.08, 0.82, 0.17, 1);
 }
 
-/* Active + selected: underline fully visible */
+.filter-item-active::after,
 .filter-item-active.filter-item-selected::after {
   transform: scaleX(1);
-}
-
-.filter-item-inactive {
-  color: var(--content-tertiary);
-  cursor: pointer;
-  transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.filter-item-inactive:hover {
-  color: var(--content-primary);
 }
