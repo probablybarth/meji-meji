@@ -1,0 +1,121 @@
+/* Components Showcase Page Styles */
+
+.components-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px var(--content-padding-horizontal) 80px;
+  color: var(--content-primary);
+}
+
+.components-header {
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 0.4px solid var(--border-primary);
+}
+
+.components-header h1 {
+  font-family: var(--font-family-heading);
+  font-size: 36px;
+  line-height: 44px;
+  color: var(--content-primary);
+  margin-bottom: 8px;
+}
+
+.components-header p {
+  color: var(--content-secondary);
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.component-section {
+  margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.component-section-title {
+  font-family: var(--font-family-heading);
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--content-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.component-section-badge {
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  color: var(--content-tertiary);
+  font-weight: 500;
+}
+
+.component-canvas {
+  padding: 32px 24px;
+  background: var(--background-primary);
+  border: 0.4px solid var(--border-primary);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: visible;
+}
+
+/* Product Sticky Bar embedded styling */
+.size-option {
+  display: flex;
+  width: 40px;
+  height: 32px;
+  min-width: 40px;
+  padding: 0 5px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  border: 0.4px solid var(--border-primary);
+  color: var(--content-primary);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.size-option.active {
+  background: var(--background-inverse);
+  color: var(--content-primary-inverse);
+  border-color: var(--background-inverse);
+}
+
+.product-bar-preview {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 16px;
+  border: 0.4px solid var(--border-primary);
+  background: var(--background-primary);
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.toast-trigger-btn {
+  display: inline-flex;
+  padding: 10px 16px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--background-alternate);
+  color: var(--content-primary-inverse);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-family-body);
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.15s ease;
+  width: fit-content;
+}
+
+.toast-trigger-btn:hover {
+  opacity: 0.9;
+}

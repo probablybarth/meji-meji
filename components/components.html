@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Components — Meji-Meji</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../card.css" />
+    <link rel="stylesheet" href="../dropdown.css" />
+    <link rel="stylesheet" href="../filters.css" />
+    <link rel="stylesheet" href="../toast.css" />
+    <link rel="stylesheet" href="components.css" />
+  </head>
+
+  <body style="background: var(--background-primary);">
+    <cart-toast id="cart-toast"></cart-toast>
+
+    <main class="components-container">
+      <header class="components-header">
+        <h1>Components Library</h1>
+        <p>A collection of standalone UI components created for Meji-Meji.</p>
+      </header>
+
+      <!-- Shop Filters Component -->
+      <section class="component-section">
+        <h2 class="component-section-title">
+          Shop Filters
+          <span class="component-section-badge">&lt;shop-filters&gt;</span>
+        </h2>
+        <div class="component-canvas">
+          <shop-filters active-category="Shop All">
+            <h1 data-category="Shop All">Shop All,</h1>
+            <h1 data-category="New Arrivals">New Arrivals,</h1>
+            <h1 data-category="Tops">Tops,</h1>
+            <h1 data-category="Bottoms">Bottoms,</h1>
+            <h1 data-category="Hats">Hats,</h1>
+            <h1 data-category="Bikini's">Bikini's.</h1>
+
+            <div class="mobile-filters-wrapper mobile-only">
+              <h1 class="mobile-category-title">Shop All</h1>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.32951 9.3295C6.76884 8.89016 7.48116 8.89017 7.9205 9.32951L12 13.409L16.0795 9.32951C16.5188 8.89017 17.2312 8.89017 17.6705 9.32951C18.1098 9.76885 18.1098 10.4812 17.6705 10.9205L12.7955 15.7955C12.3562 16.2348 11.6438 16.2348 11.2045 15.7955L6.3295 10.9205C5.89016 10.4812 5.89017 9.76884 6.32951 9.3295Z" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <dropdown-select label="Sort" selected="Newest">
+              <option value="Newest">Newest</option>
+              <option value="Oldest">Oldest</option>
+              <option value="Price: Low to High">Price: Low to High</option>
+              <option value="Price: High to Low">Price: High to Low</option>
+            </dropdown-select>
+            <dropdown-select label="Type" selected="None">
+              <option value="None">None</option>
+              <option value="Tops">Tops</option>
+              <option value="Bottoms">Bottoms</option>
+              <option value="Hats">Hats</option>
+              <option value="Bikini's">Bikini's</option>
+            </dropdown-select>
+          </shop-filters>
+        </div>
+      </section>
+
+      <!-- Product Cards Component -->
+      <section class="component-section">
+        <h2 class="component-section-title">
+          Product Card Grid
+          <span class="component-section-badge">&lt;product-card&gt;</span>
+        </h2>
+        <div class="component-canvas">
+          <div class="card-grid">
+            <product-card
+              image="../assets/images/mama-g-blue-dress.png"
+              title="Mama G Blue Dress"
+              price="₦104,000.00"
+            ></product-card>
+            <product-card
+              image="../assets/images/mama-g-blue-dress.png"
+              title="Mama G Red Dress"
+              price="₦110,000.00"
+            ></product-card>
+            <product-card
+              image="../assets/images/mama-g-blue-dress.png"
+              title="Mama G Green Dress"
+              price="₦95,000.00"
+            ></product-card>
+            <product-card
+              image="../assets/images/mama-g-blue-dress.png"
+              title="Mama G Yellow Dress"
+              price="₦105,000.00"
+            ></product-card>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dropdown Select Component -->
+      <section class="component-section">
+        <h2 class="component-section-title">
+          Dropdown Select
+          <span class="component-section-badge">&lt;dropdown-select&gt;</span>
+        </h2>
+        <div class="component-canvas" style="flex-direction: row; gap: 24px; flex-wrap: wrap;">
+          <dropdown-select label="Sort" selected="Newest">
+            <option value="Newest">Newest</option>
+            <option value="Oldest">Oldest</option>
+            <option value="Price: Low to High">Price: Low to High</option>
+            <option value="Price: High to Low">Price: High to Low</option>
+          </dropdown-select>
+
+          <dropdown-select label="Category" selected="All">
+            <option value="All">All</option>
+            <option value="Dresses">Dresses</option>
+            <option value="Accessories">Accessories</option>
+          </dropdown-select>
+        </div>
+      </section>
+
+      <!-- Product Sticky Bar Component -->
+      <section class="component-section">
+        <h2 class="component-section-title">
+          Product Sticky Bar
+          <span class="component-section-badge">.product-bar</span>
+        </h2>
+        <div class="component-canvas">
+          <div id="product-sticky-bar-demo" class="product-bar-preview">
+            <div style="display: flex; align-items: center;">
+              <div style="width: 48px; height: 64px; aspect-ratio: 3/4; background: var(--background-secondary); border-radius: 8px 0 0 8px; overflow: hidden;">
+                <img src="../assets/images/mama-g-blue-dress.png" alt="Color Riot" style="width: 100%; height: 100%; object-fit: cover;" />
+              </div>
+              <div style="display: flex; padding: 12px; flex-direction: column; align-items: flex-start; border-left: 0.4px solid var(--border-primary);">
+                <h6 style="white-space: nowrap; color: var(--content-primary);">
+                  Color Riot
+                </h6>
+                <div class="label-s" style="color: var(--content-primary); white-space: nowrap;">
+                  ₦104,000.00  
+                </div>    
+              </div>
+            </div>
+            
+            <div style="display: flex; padding: 12px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; align-self: stretch; border-left: 0.4px solid var(--border-primary);">
+              <div style="display: flex; padding: 8px 12px; justify-content: center; align-items: center; gap: 4px; border-radius: 8px; border: 0.4px solid var(--border-primary); background: var(--background-primary);">
+                <div class="label-xs" style="display: inline-flex; align-items: center; gap: 4px; color: var(--content-primary); white-space: nowrap;">
+                  Female
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4.47992 6.24023L8.0014 9.76172L11.5229 6.24023" stroke="var(--content-primary)" stroke-width="0.9" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            
+            <div style="display: flex; padding: 12px; justify-content: center; align-items: center; gap: 8px; align-self: stretch; border-left: 0.4px solid var(--border-primary);">
+              <div class="label-xs size-option">XXS</div>
+              <div class="label-xs size-option">XS</div>
+              <div class="label-xs size-option active">S</div>
+              <div class="label-xs size-option">M</div>
+              <div class="label-xs size-option">L</div>
+              <div class="label-xs size-option">XL</div>
+            </div>
+            
+            <div style="display: flex; padding: 10px; align-items: center; gap: 12px; align-self: stretch; border-left: 0.4px solid var(--border-primary);">
+              <button class="label-s" id="bar-add-to-cart-btn" type="button" style="display: flex; padding: 8px 12px; justify-content: center; align-items: center; gap: 4px; border-radius: 8px; background: var(--background-alternate); color: var(--content-primary-inverse); white-space: nowrap; border: none; cursor: pointer; transition: opacity 0.15s ease;">
+                Add to Cart  
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cart Toast Component -->
+      <section class="component-section">
+        <h2 class="component-section-title">
+          Cart Toast Notification
+          <span class="component-section-badge">&lt;cart-toast&gt;</span>
+        </h2>
+        <div class="component-canvas">
+          <button type="button" id="trigger-toast-demo-btn" class="toast-trigger-btn">
+            Trigger Toast Notification
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="../card.js" defer></script>
+    <script src="../dropdown.js" defer></script>
+    <script src="../filters.js" defer></script>
+    <script src="../toast.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Size options active toggle
+        document.querySelectorAll(".size-option").forEach((option) => {
+          option.addEventListener("click", () => {
+            document.querySelectorAll(".size-option").forEach((opt) => opt.classList.remove("active"));
+            option.classList.add("active");
+          });
+        });
+
+        const toast = document.getElementById("cart-toast");
+        const barBtn = document.getElementById("bar-add-to-cart-btn");
+        const bar = document.getElementById("product-sticky-bar-demo");
+        if (barBtn && toast && bar) {
+          barBtn.addEventListener("click", () => {
+            toast.show("Added to cart", bar);
+          });
+        }
+
+        const triggerBtn = document.getElementById("trigger-toast-demo-btn");
+        if (triggerBtn && toast) {
+          triggerBtn.addEventListener("click", () => {
+            toast.show("Item added to cart", triggerBtn);
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
