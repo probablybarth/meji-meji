@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff" />
+    <title>Currency Modal Prototypes — Meji-Meji</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../currency-modal.css" />
+    <link rel="stylesheet" href="../nav.css" />
+    <link rel="stylesheet" href="../card.css" />
+    <link rel="stylesheet" href="../dropdown.css" />
+    <link rel="stylesheet" href="../filters.css" />
+    <style>
+      /* Prototype Picker (Verbatim from PICKER.md) */
+      .proto-picker {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2147483647;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(10, 10, 10, 0.82);
+        -webkit-backdrop-filter: blur(12px) saturate(1.4);
+        backdrop-filter: blur(12px) saturate(1.4);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+          0 8px 24px rgba(0, 0, 0, 0.24),
+          0 2px 6px rgba(0, 0, 0, 0.12);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 13px;
+        line-height: 1;
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .proto-picker-highlight {
+        position: absolute;
+        top: 4px;
+        left: 0;
+        height: 28px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        will-change: transform;
+      }
+
+      .proto-picker[data-ready] .proto-picker-highlight {
+        transition:
+          transform 250ms cubic-bezier(0.23, 1, 0.32, 1),
+          width 250ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .proto-picker[data-ready] .proto-picker-highlight { transition: none; }
+      }
+
+      .proto-picker-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: 28px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.55);
+        font: inherit;
+        cursor: pointer;
+        transition: color 150ms ease-out;
+      }
+
+      .proto-picker-item:hover {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .proto-picker-item:active {
+        transform: scale(0.97);
+      }
+
+      .proto-picker-item:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.4);
+        outline-offset: 2px;
+      }
+
+      .proto-picker-item[data-active] {
+        color: #fff;
+      }
+
+      .proto-picker-divider {
+        width: 1px;
+        height: 16px;
+        margin: 0 4px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .proto-picker-replay {
+        padding: 0 10px;
+        font-size: 14px;
+      }
+
+      /* Variant 2 & 3 Enhancements for the injected Modal */
+      .proto-search-input-wrap {
+        padding: 8px 10px 6px 10px;
+        border-bottom: 1px solid #EFF0EF;
+        background: #FAFAFA;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .proto-search-input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px 10px;
+        border: 1px solid #E5E7EB;
+        border-radius: 6px;
+        font-family: 'Manrope', system-ui, sans-serif;
+        font-size: 12px;
+        color: #324038;
+        outline: none;
+        background: #FFFFFF;
+      }
+
+      .proto-search-input:focus {
+        border-color: #324038;
+      }
+
+      .proto-quick-chips {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+      }
+
+      .proto-chip {
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid #E5E7EB;
+        background: #FFFFFF;
+        font-size: 10px;
+        font-weight: 600;
+        color: #324038;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .proto-chip:hover, .proto-chip.active {
+        background: #324038;
+        color: #FFFFFF;
+        border-color: #324038;
+      }
+
+      /* Horizontal layout for Variant 2 country row */
+      .proto-searchable-item .currency-modal-item {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 8px !important;
+      }
+
+      .proto-searchable-item .currency-country-box {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        padding-bottom: 0 !important;
+      }
+
+      .proto-searchable-item .currency-country-name {
+        flex: 1 1 auto;
+        text-align: left;
+      }
+
+      .proto-searchable-item .currency-badge {
+        font-family: 'Manrope', system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        color: #8C9690;
+        letter-spacing: 0.04em;
+        flex-shrink: 0;
+        margin-left: 8px;
+      }
+
+      .proto-region-header {
+        padding: 8px 12px 4px 12px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8C9690;
+        background: #FDFCF9;
+        border-top: 1px solid #F3F1EC;
+        border-bottom: 1px solid #F3F1EC;
+        margin-top: 4px;
+      }
+
+      .proto-region-header:first-child {
+        border-top: none;
+        margin-top: 0;
+      }
+    </style>
+  </head>
+
+  <body style="background: var(--background-primary)">
+    <!-- Regular Navigation Component -->
+    <site-nav active-page="Shop"></site-nav>
+
+    <!-- Regular Shop Content -->
+    <main style="padding: var(--content-padding-top) var(--content-padding-horizontal) var(--content-padding-bottom);">
+      <!-- Title and Filters -->
+      <shop-filters active-category="Shop All">
+        <h1 data-category="Shop All">Shop All,</h1>
+        <h1 data-category="New Arrivals">New Arrivals,</h1>
+        <h1 data-category="Tops">Tops,</h1>
+        <h1 data-category="Bottoms">Bottoms,</h1>
+        <h1 data-category="Hats">Hats,</h1>
+        <h1 data-category="Bikini's">Bikini's.</h1>
+
+        <div class="mobile-filters-wrapper mobile-only">
+          <h1 class="mobile-category-title">Shop All</h1>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M6.32951 9.3295C6.76884 8.89016 7.48116 8.89017 7.9205 9.32951L12 13.409L16.0795 9.32951C16.5188 8.89017 17.2312 8.89017 17.6705 9.32951C18.1098 9.76885 18.1098 10.4812 17.6705 10.9205L12.7955 15.7955C12.3562 16.2348 11.6438 16.2348 11.2045 15.7955L6.3295 10.9205C5.89016 10.4812 5.89017 9.76884 6.32951 9.3295Z" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <dropdown-select label="Sort" selected="Newest">
+          <option value="Newest">Newest</option>
+          <option value="Oldest">Oldest</option>
+          <option value="Price: Low to High">Price: Low to High</option>
+          <option value="Price: High to Low">Price: High to Low</option>
+        </dropdown-select>
+        <dropdown-select label="Type" selected="None">
+          <option value="None">None</option>
+          <option value="Tops">Tops</option>
+          <option value="Bottoms">Bottoms</option>
+          <option value="Hats">Hats</option>
+          <option value="Bikini's">Bikini's</option>
+        </dropdown-select>
+      </shop-filters>
+
+      <!-- Regular Cards Grid -->
+      <section style="width: 100%; padding: 32px 0">
+        <div class="card-grid">
+          <product-card
+            image="../assets/images/mama-g-blue-dress.png"
+            title="Mama G Blue Dress"
+            price="₦104,000.00"
+          ></product-card>
+          <product-card
+            image="../assets/images/mama-g-blue-dress.png"
+            title="Mama G Red Dress"
+            price="₦110,000.00"
+          ></product-card>
+          <product-card
+            image="../assets/images/mama-g-blue-dress.png"
+            title="Mama G Green Dress"
+            price="₦95,000.00"
+          ></product-card>
+          <product-card
+            image="../assets/images/mama-g-blue-dress.png"
+            title="Mama G Yellow Dress"
+            price="₦105,000.00"
+          ></product-card>
+        </div>
+      </section>
+    </main>
+
+    <!-- Verbatim Floating Dark Glass Pill Picker -->
+    <nav class="proto-picker" aria-label="Prototype variants">
+      <span class="proto-picker-highlight" aria-hidden="true"></span>
+      <button class="proto-picker-item" data-active aria-current="true">With Search</button>
+      <button class="proto-picker-item">Clean (No Search)</button>
+      <button class="proto-picker-item">Region Segmented</button>
+      <span class="proto-picker-divider" aria-hidden="true"></span>
+      <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
+    </nav>
+
+    <script src="../currency-modal.js"></script>
+    <script src="../nav.js"></script>
+    <script src="../card.js"></script>
+    <script src="../dropdown.js"></script>
+    <script src="../filters.js"></script>
+
+    <script>
+      function applyVariant(index) {
+        const nav = document.querySelector('site-nav');
+        if (!nav) return;
+        const modal = nav.querySelector('#currency-modal');
+        const list = nav.querySelector('#currency-modal-list');
+        const header = nav.querySelector('.currency-modal-header');
+        const searchWrap = nav.querySelector('.currency-search-wrap');
+        if (!modal || !list) return;
+
+        const existingRegionHeaders = modal.querySelectorAll('.proto-region-header');
+        existingRegionHeaders.forEach(h => h.remove());
+
+        const countries = CurrencyModal.COUNTRIES;
+
+        if (index === 0) {
+          // Variant 1: Updated Paper Design with Search
+          if (searchWrap) searchWrap.style.display = 'block';
+          list.innerHTML = countries.map((c, i) => `
+            <div class="currency-modal-item-wrapper" role="presentation" data-search="${c.country.toLowerCase()} ${c.currency.toLowerCase()}">
+              <button type="button" class="currency-modal-item ${i === 0 ? 'is-selected' : ''}" role="option" aria-selected="${i === 0}" tabindex="${i === 0 ? '0' : '-1'}" data-country="${c.country}" data-currency="${c.currency}">
+                <div class="currency-flag-box" aria-hidden="true">${c.svg}</div>
+                <div class="currency-country-box">
+                  <span class="currency-country-name">${c.country}</span>
+                  <span class="currency-code-badge">${c.currency}</span>
+                </div>
+              </button>
+            </div>
+          `).join('');
+        } else if (index === 1) {
+          // Variant 2: Clean (No Search)
+          if (searchWrap) searchWrap.style.display = 'none';
+          list.innerHTML = countries.map((c, i) => `
+            <div class="currency-modal-item-wrapper" role="presentation" data-search="${c.country.toLowerCase()} ${c.currency.toLowerCase()}">
+              <button type="button" class="currency-modal-item ${i === 0 ? 'is-selected' : ''}" role="option" aria-selected="${i === 0}" tabindex="${i === 0 ? '0' : '-1'}" data-country="${c.country}" data-currency="${c.currency}">
+                <div class="currency-flag-box" aria-hidden="true">${c.svg}</div>
+                <div class="currency-country-box">
+                  <span class="currency-country-name">${c.country}</span>
+                  <span class="currency-code-badge">${c.currency}</span>
+                </div>
+              </button>
+            </div>
+        } else if (index === 2) {
+          // Variant 3: Region Segmented
+          const regions = {
+            'Africa': countries.filter(c => c.country === 'Nigeria'),
+            'Europe': countries.filter(c => ['Åland Islands', 'Albania', 'Andorra', 'Austria', 'Belarus', 'Belgium', 'Bosnia & Herzegovina', 'Bulgaria'].includes(c.country)),
+            'Oceania': countries.filter(c => c.country === 'Australia')
+          };
+
+          let html = '';
+          for (const [region, listArr] of Object.entries(regions)) {
+            html += `<div class="proto-region-header">${region} (${listArr.length})</div>`;
+            html += listArr.map((c) => `
+              <div class="currency-modal-item-wrapper" role="presentation">
+                <button type="button" class="currency-modal-item ${c.country === 'Nigeria' ? 'is-selected' : ''}" role="option" aria-selected="${c.country === 'Nigeria'}" tabindex="${c.country === 'Nigeria' ? '0' : '-1'}" data-country="${c.country}" data-currency="${c.currency}">
+                  <div class="currency-flag-box" aria-hidden="true">${c.svg}</div>
+                  <div class="currency-country-box"><span class="currency-country-name">${c.country}</span></div>
+                </button>
+              </div>
+            `).join('');
+          }
+          list.innerHTML = html;
+        }
+
+        // Re-attach item selection click listeners
+        list.querySelectorAll('.currency-modal-item').forEach(item => {
+          item.addEventListener('click', () => {
+            const country = item.getAttribute('data-country');
+            const currency = item.getAttribute('data-currency');
+            nav._selectCountry(country, currency);
+          });
+        });
+      }
+
+      // Verbatim Picker Wiring
+      const picker = document.querySelector('.proto-picker');
+      const highlight = picker.querySelector('.proto-picker-highlight');
+      const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+      const replay = picker.querySelector('.proto-picker-replay');
+      let current = 0;
+
+      function moveHighlight() {
+        const el = items[current];
+        highlight.style.width = el.offsetWidth + 'px';
+        highlight.style.transform = `translateX(${el.offsetLeft}px)`;
+      }
+
+      function mount(i) {
+        applyVariant(i);
+        const modal = document.querySelector('currency-modal');
+        const trigger = document.querySelector('#desktop-currency-btn');
+        if (modal) {
+          modal.open(trigger, true);
+        }
+      }
+
+      function setActive(i) {
+        if (i < 0 || i >= items.length) return;
+        current = i;
+        items.forEach((el, j) => {
+          el.toggleAttribute('data-active', j === i);
+          if (j === i) el.setAttribute('aria-current', 'true');
+          else el.removeAttribute('aria-current');
+        });
+        moveHighlight();
+        const url = new URL(location);
+        url.searchParams.set('v', i + 1);
+        history.replaceState(null, '', url);
+        mount(i);
+      }
+
+      items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+      replay?.addEventListener('click', () => mount(current));
+      window.addEventListener('resize', moveHighlight);
+
+      document.addEventListener('keydown', (e) => {
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const num = parseInt(e.key, 10);
+        if (num >= 1 && num <= items.length) setActive(num - 1);
+        else if (e.key === 'ArrowRight') setActive((current + 1) % items.length);
+        else if (e.key === 'ArrowLeft') setActive((current - 1 + items.length) % items.length);
+        else if (e.key === 'r' || e.key === 'R') mount(current);
+      });
+
+      // Initialize on DOM ready
+      window.addEventListener('DOMContentLoaded', () => {
+        const initial = (parseInt(new URLSearchParams(location.search).get('v'), 10) || 1) - 1;
+        setTimeout(() => {
+          setActive(initial);
+          requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+        }, 100);
+      });
+    </script>
+  </body>
+</html>
