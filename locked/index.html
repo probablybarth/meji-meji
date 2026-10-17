@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="noindex" />
+    <title>Behind closed doors — Meji-Meji</title>
+    <link rel="stylesheet" href="locked.css" />
+    <script src="locked.js" defer></script>
+  </head>
+  <body>
+    <header class="brand">
+      <img class="brand-logo" src="../assets/images/meji-meji-logo.avif" alt="Meji-Meji" width="110" height="74" />
+    </header>
+    <main>
+      <h1 class="visually-hidden">The store is locked</h1>
+      <!-- Set data-endpoint to your server's password verification endpoint. -->
+      <form class="lock" data-endpoint="" data-code-length="6" aria-label="Unlock the store">
+        <label class="visually-hidden" for="access-code">Enter your access code</label>
+        <div class="code-entry">
+          <div class="slots" aria-hidden="true">
+            <span class="focus-ring"></span>
+          </div>
+          <input id="access-code" name="password" type="text"
+            autocomplete="off" autocapitalize="off" spellcheck="false"
+            aria-describedby="code-hint feedback" enterkeyhint="go" required />
+        </div>
+        <button class="visually-hidden submit" type="submit">Unlock store</button>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      </form>
+      <noscript><p class="no-script">Enable JavaScript to enter your access code.</p></noscript>
+    </main>
+    <footer>
+      <p>Good things are worth the wait.</p>
+      <p id="code-hint">Got a code? Come on in.</p>
+    </footer>
+  </body>
+</html>
