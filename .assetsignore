@@ -1,0 +1,9 @@
+# Not part of the website: keep these out of the deployed assets
+.git/
+.gitignore
+.assetsignore
+wrangler.jsonc
+.claude/
+.agent/
+.agents/
+references/

@@ -1,0 +1,10 @@
+{
+  // Static site: every file in the repo root is served as-is (see .assetsignore for exclusions)
+  "name": "meji-meji",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "."
+  },
+  // Required for branch preview builds (`npx wrangler preview`); empty is fine
+  "previews": {}
+}
