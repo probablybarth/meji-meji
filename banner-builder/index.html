@@ -2038,26 +2038,26 @@
           const maxMove = this.thickness * 0.6; // per-step speed cap: nothing can tunnel through a layer
           const normals = this.geo.attributes.normal.array;
 
-          // wind: gusty, mostly blowing toward the camera side so the banner billows
-          let wx = 0, wy = 0, wz = 0;
+          // Wind blows from left to right. Gusts swing the banner out to the right and it
+          // drifts back in the lulls; a travelling ripple makes the fabric flutter as it goes.
+          let windS = 0;
           if (this.wind && this.windStrength > 0) {
             const t = this.time;
-            const gust = 0.55 + 0.45 * Math.sin(t * 0.9) * Math.sin(t * 0.37 + 1.3);
-            const s = this.windStrength * 9 * gust;
-            wx = Math.sin(t * 0.5) * 0.6 * s;
-            wy = 0.08 * s;
-            wz = s;
+            const gust = Math.max(0, Math.min(1, 0.5 + 0.3 * Math.sin(t * 0.8) + 0.2 * Math.sin(t * 2.1 + 1)));
+            windS = this.windStrength * 7 * (0.2 + 0.8 * gust);
           }
 
           for (let k = 0; k < n; k++) {
             if (!invMass[k]) continue;
             const p = k * 3;
             let ax = 0, ay = 0, az = 0;
-            if (wz) {
-              const nx = normals[p], ny = normals[p + 1], nz = normals[p + 2];
-              const ripple = 0.7 + 0.3 * Math.sin(this.time * 3.1 + pos[p + 1] * 2.3 + pos[p] * 1.7);
-              const f = (nx * wx + ny * wy + nz * wz) * ripple;
-              ax = nx * f; ay = ny * f; az = nz * f;
+            if (windS) {
+              // ripple travels across the banner in the wind's direction (left → right)
+              const wave = Math.sin(this.time * 5.5 - pos[p] * 4 + pos[p + 1] * 2.5);
+              ax = windS * (0.85 + 0.15 * wave);
+              az = windS * 0.22 * wave;
+              // fabric turned into the wind catches a little more of it
+              ax += windS * 0.3 * normals[p] * normals[p];
             }
             let vx = (pos[p] - prev[p]) * damping, vy = (pos[p + 1] - prev[p + 1]) * damping, vz = (pos[p + 2] - prev[p + 2]) * damping;
             vx += ax * dt * dt; vy += ay * dt * dt + g; vz += az * dt * dt;
@@ -2082,14 +2082,20 @@
               pos[p + 2] += (t.z + g.oz - pos[p + 2]) * w;
             }
           }
-          // Fabric memory: a very gentle pull back toward the banner's hanging width,
-          // so a fold left behind after you let go slowly slides out and it settles flat
+          // Fabric memory: a very gentle pull back toward the banner's full width, so a fold
+          // left behind after you let go slowly slides out. It works relative to each row's
+          // centre, so the banner as a whole is still free to swing in the wind.
           if (this.grabbed < 0) {
             const memory = 1 - Math.pow(1 - 0.004, f60);
-            for (let k = 0; k < n; k++) {
-              if (!invMass[k]) continue;
-              const p = k * 3;
-              pos[p] += (this.restX[k] - pos[p]) * memory;
+            for (let j = 1; j <= ROWS; j++) {
+              const row = j * (COLS + 1);
+              let cx = 0;
+              for (let i = 0; i <= COLS; i++) cx += pos[(row + i) * 3];
+              cx /= COLS + 1;
+              for (let i = 0; i <= COLS; i++) {
+                const k = row + i, p = k * 3;
+                pos[p] += (cx + this.restX[k] - pos[p]) * memory;
+              }
             }
           }
           const ITER = 4; // per substep (two substeps per 60 fps frame)
