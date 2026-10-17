@@ -1619,7 +1619,7 @@
       // The finished banner (flattened SVG) becomes the texture of a Verlet cloth
       // that hangs from a rod. Pull it around with the mouse; wind and lighting
       // presets are in the top bar. three.js is only loaded when the preview opens.
-      const COLS = 24, ROWS = 60;            // cloth resolution (particles = (COLS+1)·(ROWS+1))
+      const COLS = 20, ROWS = 50;            // cloth resolution (particles = (COLS+1)·(ROWS+1)); the art is a texture, so this only sets fold detail
       const CW = 1.75, CH = 4.41, TOP = 2.25; // world size matches the 175×441 artboard
       const WALL_Z = -0.62;
       const TEX_SCALE = 6;                    // texture px per artboard unit
@@ -1632,6 +1632,12 @@
       };
 
       let THREE, OrbitControls, preview = null;
+
+      // Own cell, then the 13 neighbour cells that come "after" it (the other 13 are covered from their side)
+      const HALF = [0, 0, 0];
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+        if (dx > 0 || (dx === 0 && (dy > 0 || (dy === 0 && dz > 0)))) HALF.push(dx, dy, dz);
+      }
 
       async function openBannerPreview(svgText) {
         if (preview) return;
@@ -1907,8 +1913,7 @@
               }
               if (i < COLS - 1) link(a, this.idx(i + 2, j), 0.45); // bending: resists sharp creases
               if (j < ROWS - 1) link(a, this.idx(i, j + 2), 0.45);
-              if (i < COLS - 3) link(a, this.idx(i + 4, j), 0.18); // long-range bending: flat folds spring back open
-              if (j < ROWS - 3) link(a, this.idx(i, j + 4), 0.18);
+              if (i < COLS - 3) link(a, this.idx(i + 4, j), 0.18); // long-range bending: flat folds spring back open (gravity handles vertical ones)
             }
           }
           // integer index arrays keep the solver's hot loop on V8's fast path
@@ -1918,13 +1923,14 @@
           this.stiff = new Float32Array(nc);
           for (let c = 0; c < nc; c++) { this.consA[c] = cons[c * 3]; this.consB[c] = cons[c * 3 + 1]; this.stiff[c] = cons[c * 3 + 2]; }
           // self-collision support
-          this.thickness = (CW / COLS) * 0.8;
+          this.thickness = (CW / COLS) * 1.0; // ≥ particle spacing, so another layer can't slip between particles
           this.hashCount = new Int32Array(4097);
           this.hashStart = new Int32Array(4097);
           this.hashItems = new Int32Array(n);
           this.gridI = new Int16Array(n);
           this.gridJ = new Int16Array(n);
           for (let k = 0; k < n; k++) { this.gridI[k] = k % (COLS + 1); this.gridJ[k] = Math.floor(k / (COLS + 1)); }
+          this.renderPrev = new Float32Array(n * 3);
           this.restX = new Float32Array(n);
           for (let k = 0; k < n; k++) this.restX[k] = (this.gridI[k] / COLS - 0.5) * CW;
           this.rest = new Float32Array(nc);
@@ -1986,7 +1992,8 @@
             this.invMass[k] = j === 0 ? 0 : 1; // top edge is sewn onto the rod
           }
           // a little nudge so it settles with life in it
-          if (this.cloth) for (let k = 0; k < this.prev.length; k += 3) this.prev[k + 2] -= 0.004 * Math.random();
+          if (this.cloth) for (let k = 0; k < this.prev.length; k += 3) this.prev[k + 2] -= 0.002 * Math.random();
+          this.renderPrev?.set(this.pos);
           this.grabbed = -1;
         }
 
@@ -1994,7 +2001,9 @@
           const { pos, prev, invMass, consA, consB, stiff: stiffs, rest } = this;
           const n = invMass.length;
           const g = -9.8 * dt * dt;
-          const damping = 0.988;
+          const f60 = dt * 60; // keeps feel identical whatever the step size
+          const damping = Math.pow(0.988, f60);
+          const maxMove = this.thickness * 0.6; // per-step speed cap: nothing can tunnel through a layer
           const normals = this.geo.attributes.normal.array;
 
           // wind: gusty, mostly blowing toward the camera side so the banner billows
@@ -2018,35 +2027,40 @@
               const f = (nx * wx + ny * wy + nz * wz) * ripple;
               ax = nx * f; ay = ny * f; az = nz * f;
             }
-            for (let c = 0; c < 3; c++) {
-              const v = (pos[p + c] - prev[p + c]) * damping;
-              prev[p + c] = pos[p + c];
-              pos[p + c] += v + (c === 0 ? ax : c === 1 ? ay : az) * dt * dt + (c === 1 ? g : 0);
-            }
+            let vx = (pos[p] - prev[p]) * damping, vy = (pos[p + 1] - prev[p + 1]) * damping, vz = (pos[p + 2] - prev[p + 2]) * damping;
+            vx += ax * dt * dt; vy += ay * dt * dt + g; vz += az * dt * dt;
+            const sp = Math.sqrt(vx * vx + vy * vy + vz * vz);
+            if (sp > maxMove) { const k = maxMove / sp; vx *= k; vy *= k; vz *= k; }
+            prev[p] = pos[p]; prev[p + 1] = pos[p + 1]; prev[p + 2] = pos[p + 2];
+            pos[p] += vx; pos[p + 1] += vy; pos[p + 2] += vz;
           }
 
           // Grab = a pull, not a pin: the patch is tugged toward the cursor once per step,
           // then the solver lets the fabric's tension pull back. The further you drag,
           // the more the cloth resists, and it never gets stretched into a spike.
           if (this.grabbed >= 0) {
+            // The cursor target glides toward the latest pointer position instead of
+            // jumping, so drags stay smooth however unevenly touch events arrive
+            this.target.lerp(this.rawTarget, 1 - Math.exp(-dt * 30));
             const t = this.target;
             for (const g of this.grabSet) {
-              const p = g.k * 3;
-              pos[p] += (t.x + g.ox - pos[p]) * g.w;
-              pos[p + 1] += (t.y + g.oy - pos[p + 1]) * g.w;
-              pos[p + 2] += (t.z + g.oz - pos[p + 2]) * g.w;
+              const p = g.k * 3, w = 1 - Math.pow(1 - g.w, f60);
+              pos[p] += (t.x + g.ox - pos[p]) * w;
+              pos[p + 1] += (t.y + g.oy - pos[p + 1]) * w;
+              pos[p + 2] += (t.z + g.oz - pos[p + 2]) * w;
             }
           }
           // Fabric memory: a very gentle pull back toward the banner's hanging width,
           // so a fold left behind after you let go slowly slides out and it settles flat
           if (this.grabbed < 0) {
+            const memory = 1 - Math.pow(1 - 0.004, f60);
             for (let k = 0; k < n; k++) {
               if (!invMass[k]) continue;
               const p = k * 3;
-              pos[p] += (this.restX[k] - pos[p]) * 0.004;
+              pos[p] += (this.restX[k] - pos[p]) * memory;
             }
           }
-          const ITER = 10;
+          const ITER = 4; // per substep (two substeps per 60 fps frame)
           for (let it = 0; it < ITER; it++) {
             for (let c = 0; c < rest.length; c++) {
               const a = consA[c], b = consB[c], stiff = stiffs[c];
@@ -2060,7 +2074,7 @@
               pos[pb] -= dx * diff * wb; pos[pb + 1] -= dy * diff * wb; pos[pb + 2] -= dz * diff * wb;
             }
             // Self-collision a few times per step so folds can't pass through and hook
-            if (it === ITER - 1) this.selfCollide();
+            if (it === 1 || it === ITER - 1) this.selfCollide(); // mid-solve and last, so crowded folds fully separate
           }
 
           // keep the fabric in front of the wall
@@ -2116,11 +2130,12 @@
           for (let k = 0; k < n; k++) {
             const p = k * 3;
             const cx = cell(pos[p]), cy = cell(pos[p + 1]), cz = cell(pos[p + 2]);
-            for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
-              const c = hash(cx + dx, cy + dy, cz + dz);
+            // Half neighbourhood: own cell + the 13 "forward" cells, so each pair is checked once
+            for (let o = 0; o < 42; o += 3) {
+              const c = hash(cx + HALF[o], cy + HALF[o + 1], cz + HALF[o + 2]);
               for (let s = hashStart[c], e = s + hashCount[c]; s < e; s++) {
                 const m = hashItems[s];
-                if (m <= k) continue;
+                if (o === 0 && m <= k) continue;
                 if (Math.abs(gridI[m] - gridI[k]) <= 2 && Math.abs(gridJ[m] - gridJ[k]) <= 2) continue;
                 const q = m * 3;
                 const ex = pos[q] - pos[p], ey = pos[q + 1] - pos[p + 1], ez = pos[q + 2] - pos[p + 2];
@@ -2156,6 +2171,7 @@
 
           this.onDown = (e) => {
             if (e.button !== 0) return;
+            this.geo.computeBoundingSphere();
             toNdc(e);
             const hit = ray.intersectObject(this.cloth, false).find((h) => opaqueAt(h.uv));
             if (!hit) return; // empty space: let OrbitControls orbit
@@ -2170,7 +2186,7 @@
             this.grabbed = best;
             // Hold a soft, round patch around the grab point rather than one particle
             // (a single pinned point pulls the fabric into a sharp tent)
-            const R = 5, gi = best % (COLS + 1), gj = Math.floor(best / (COLS + 1));
+            const R = 4, gi = best % (COLS + 1), gj = Math.floor(best / (COLS + 1));
             const bp = best * 3;
             this.grabSet = [];
             for (let j = Math.max(1, gj - R); j <= Math.min(ROWS, gj + R); j++) {
@@ -2186,6 +2202,7 @@
               }
             }
             this.target.set(this.pos[bp], this.pos[bp + 1], this.pos[bp + 2]);
+            this.rawTarget = this.target.clone();
             plane.setFromNormalAndCoplanarPoint(this.camera.getWorldDirection(new THREE.Vector3()).negate(), hit.point);
             this.controls.enabled = false;
             dom.setPointerCapture(e.pointerId);
@@ -2194,6 +2211,8 @@
           };
           this.onMove = (e) => {
             if (this.grabbed < 0) {
+              if (e.pointerType !== "mouse") return; // hover cursor only matters for a mouse
+              this.geo.computeBoundingSphere();
               toNdc(e);
               const over = ray.intersectObject(this.cloth, false).some((h) => opaqueAt(h.uv));
               dom.classList.toggle("is-grab", over);
@@ -2203,7 +2222,7 @@
             const p = new THREE.Vector3();
             if (ray.ray.intersectPlane(plane, p)) {
               p.z = Math.max(p.z, WALL_Z + 0.05);
-              this.target.copy(this.limitReach(p));
+              this.rawTarget.copy(this.limitReach(p));
             }
           };
           this.onUp = () => {
@@ -2214,6 +2233,9 @@
           };
           dom.addEventListener("pointerdown", this.onDown, { capture: true });
           dom.addEventListener("pointermove", this.onMove);
+          // iOS: keep page scroll / pinch-zoom gestures from fighting the drag
+          this.blockTouch = (e) => e.preventDefault();
+          this.stage.addEventListener("touchmove", this.blockTouch, { passive: false });
           // Release however the pointer goes away (up, cancel, capture lost, or outside the canvas)
           dom.addEventListener("lostpointercapture", this.onUp);
           addEventListener("pointerup", this.onUp, true);
@@ -2225,20 +2247,23 @@
           const dt = Math.min(0.05, (now - this.last) / 1000);
           this.last = now;
           this.acc = (this.acc || 0) + dt;
-          const h = 1 / 60; // one physics step per frame at 60 fps
+          // Small fixed steps (120 Hz) keep fast-moving fabric from tunnelling through itself;
+          // drawing interpolated between steps keeps motion fluid at any frame rate
+          const h = 1 / 120;
           let steps = 0;
-          while (this.acc >= h && steps < 6) {
+          while (this.acc >= h && steps < 8) {
+            this.renderPrev.set(this.pos);
             this.time += h;
             this.step(h);
             this.acc -= h;
             steps++;
           }
-          if (steps === 6) this.acc = 0; // very slow frame: skip ahead rather than spiral
-          const attr = this.geo.attributes.position;
-          attr.array.set(this.pos);
+          if (steps === 8) this.acc = 0; // very slow frame: skip ahead rather than spiral
+          const alpha = Math.min(1, this.acc / h);
+          const attr = this.geo.attributes.position, out = attr.array, a = this.renderPrev, b = this.pos;
+          for (let i = 0; i < out.length; i++) out[i] = a[i] + (b[i] - a[i]) * alpha;
           attr.needsUpdate = true;
           this.geo.computeVertexNormals();
-          this.geo.computeBoundingSphere();
           this.controls.update();
           this.renderer.render(this.scene, this.camera);
           this.raf = requestAnimationFrame(this.loop);
@@ -2250,6 +2275,7 @@
           removeEventListener("pointerup", this.onUp, true);
           removeEventListener("pointercancel", this.onUp, true);
           removeEventListener("blur", this.onUp);
+          this.stage.removeEventListener("touchmove", this.blockTouch);
           this.ro?.disconnect();
           this.controls?.dispose();
           this.scene?.traverse((o) => {
