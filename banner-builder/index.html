@@ -1652,7 +1652,10 @@
       // that hangs from a rod. Pull it around with the mouse; wind and lighting
       // presets are in the top bar. three.js is only loaded when the preview opens.
       const COLS = 20, ROWS = 50;            // cloth resolution (particles = (COLS+1)·(ROWS+1)); the art is a texture, so this only sets fold detail
-      const CW = 1.75, CH = 4.41, TOP = 2.25; // world size matches the 175×441 artboard
+      // The cloth covers just the ribbon (x 12–163, y 6–425 of the 175×441 artboard), so the
+      // top edge of the artwork is the top edge of the fabric and sits right on the rod
+      const RIB = { x0: 12, x1: 163, y0: 6, y1: 425 };
+      const CW = (RIB.x1 - RIB.x0) / 100, CH = (RIB.y1 - RIB.y0) / 100, TOP = 2.2;
       const WALL_Z = -0.62;
       const TEX_SCALE = 6;                    // texture px per artboard unit
 
@@ -1836,13 +1839,13 @@
           const rodLen = CW + 0.5;
           const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, rodLen, 24), brass);
           rod.rotation.z = Math.PI / 2;
-          rod.position.set(0, TOP + 0.03, 0);
+          rod.position.set(0, TOP + 0.02, 0);
           for (const s of [-1, 1]) {
             const fin = new THREE.Mesh(new THREE.SphereGeometry(0.08, 24, 16), brass);
-            fin.position.set((s * rodLen) / 2, TOP + 0.03, 0);
+            fin.position.set((s * rodLen) / 2, TOP + 0.02, 0);
             const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, -WALL_Z, 12), brass);
             arm.rotation.x = Math.PI / 2;
-            arm.position.set(s * (CW / 2 + 0.12), TOP + 0.03, WALL_Z / 2);
+            arm.position.set(s * (CW / 2 + 0.12), TOP + 0.02, WALL_Z / 2);
             [fin, arm].forEach((m) => { m.castShadow = true; this.scene.add(m); });
           }
           rod.castShadow = true;
@@ -1978,8 +1981,8 @@
           const uv = new Float32Array(n * 2);
           for (let j = 0; j <= ROWS; j++) for (let i = 0; i <= COLS; i++) {
             const k = this.idx(i, j);
-            uv[k * 2] = i / COLS;
-            uv[k * 2 + 1] = 1 - j / ROWS;
+            uv[k * 2] = (RIB.x0 + (i / COLS) * (RIB.x1 - RIB.x0)) / 175;
+            uv[k * 2 + 1] = 1 - (RIB.y0 + (j / ROWS) * (RIB.y1 - RIB.y0)) / 441;
           }
           geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
           const index = [];
