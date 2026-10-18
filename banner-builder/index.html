@@ -1830,7 +1830,8 @@
           // Wall the banner hangs against
           this.wallMat = new THREE.MeshStandardMaterial({ roughness: 0.95 });
           const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 24), this.wallMat);
-          wall.position.set(0, 0, WALL_Z - 0.02);
+          const WALL_FACE = WALL_Z - 0.02; // the wall's visible surface
+          wall.position.set(0, 0, WALL_FACE);
           wall.receiveShadow = true;
           this.scene.add(wall);
 
@@ -1843,10 +1844,16 @@
           for (const s of [-1, 1]) {
             const fin = new THREE.Mesh(new THREE.SphereGeometry(0.08, 24, 16), brass);
             fin.position.set((s * rodLen) / 2, TOP + 0.02, 0);
-            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, -WALL_Z, 12), brass);
+            // bracket arm runs from the rod all the way back to the wall surface
+            const ax = s * (CW / 2 + 0.12);
+            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, -WALL_FACE, 12), brass);
             arm.rotation.x = Math.PI / 2;
-            arm.position.set(s * (CW / 2 + 0.12), TOP + 0.02, WALL_Z / 2);
-            [fin, arm].forEach((m) => { m.castShadow = true; this.scene.add(m); });
+            arm.position.set(ax, TOP + 0.02, WALL_FACE / 2);
+            // round mounting plate, flush against the wall
+            const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 24), brass);
+            plate.rotation.x = Math.PI / 2;
+            plate.position.set(ax, TOP + 0.02, WALL_FACE + 0.01);
+            [fin, arm, plate].forEach((m) => { m.castShadow = true; this.scene.add(m); });
           }
           rod.castShadow = true;
           this.scene.add(rod);
