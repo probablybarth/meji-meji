@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#000000" />
     <meta name="robots" content="noindex" />
     <title>Behind closed doors — Meji-Meji</title>
+    <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="locked.css" />
     <script src="locked.js" defer></script>
   </head>
@@ -15,8 +16,13 @@
     </header>
     <main>
       <h1 class="visually-hidden">The store is locked</h1>
+      <section class="countdown" aria-labelledby="countdown-label">
+        <h6 id="countdown-label" class="countdown-label">Doors open in</h6>
+        <div class="timer" role="timer" aria-live="off"></div>
+        <button class="password-button" type="button">I have a password</button>
+      </section>
       <!-- Set data-endpoint to your server's password verification endpoint. -->
-      <form class="lock" data-endpoint="" data-code-length="6" aria-label="Unlock the store">
+      <form class="lock" data-endpoint="" data-code-length="6" aria-label="Unlock the store" hidden>
         <label class="visually-hidden" for="access-code">Enter your access code</label>
         <div class="code-entry">
           <div class="slots" aria-hidden="true">
@@ -28,9 +34,16 @@
         </div>
         <button class="visually-hidden submit" type="submit">Unlock store</button>
         <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        <button class="back-button" type="button">Back to countdown</button>
       </form>
       <noscript><p class="no-script">Enable JavaScript to enter your access code.</p></noscript>
     </main>
+    <!-- Design variations switcher: remove before launch. -->
+    <div class="variant-toggle" role="radiogroup" aria-label="Countdown style">
+      <button type="button" role="radio" data-variant="classic">Classic</button>
+      <button type="button" role="radio" data-variant="flip">Flip cards</button>
+      <button type="button" role="radio" data-variant="splitflap">Split-flap</button>
+    </div>
     <footer>
       <p>Good things are worth the wait.</p>
       <p id="code-hint">Got a code? Come on in.</p>

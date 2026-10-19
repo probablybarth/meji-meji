@@ -21,6 +21,189 @@ body { margin: 0; min-height: 100svh; display: grid; grid-template-rows: auto 1f
 .brand { padding: 25px 24px; text-align: center; font: 500 20px/1.25 "New Spirit", Georgia, serif; }
 .brand-logo { display: block; width: 109.9278px; height: 73.728px; margin-inline: auto; object-fit: contain; }
 main { display: grid; place-items: center; min-height: 240px; padding: 65px 20px; }
+main > * { grid-area: 1 / 1; }
+[hidden] { display: none !important; }
+.countdown { display: flex; flex-direction: column; align-items: center; text-align: center; transform: translateY(-9px); }
+.countdown-label { margin: 0 0 18px; color: #b7bcb9; }
+.timer { display: flex; align-items: flex-start; gap: clamp(8px, 2vw, 24px); }
+.unit { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 2ch; }
+.digits, .colon { font: 500 clamp(52px, 9vw, 120px)/1 "New Spirit", Georgia, serif; font-variant-numeric: tabular-nums; }
+.digits { display: inline-block; min-width: 2.1ch; }
+.colon { color: #4a4a50; }
+.unit-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a8f8c; }
+.password-button {
+  margin-top: 44px;
+  padding: 13px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: #eae9ed;
+  color: #28282c;
+  font: 600 14px/1 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  transition: transform 160ms ease-out, background-color 160ms;
+}
+.password-button:hover { background: #fff; }
+.password-button:active { transform: scale(.97); }
+.password-button:focus-visible, .back-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.back-button {
+  position: absolute;
+  top: calc(100% + 76px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: #8a8f8c;
+  font: 13px/1.4 Arial, Helvetica, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.back-button:hover { color: #f5f5f5; }
+
+/* Flip variants: shared card mechanics. */
+.timer[data-variant="flip"], .timer[data-variant="splitflap"] { align-items: flex-start; }
+.timer[data-variant="flip"] .digits, .timer[data-variant="splitflap"] .digits { display: flex; gap: var(--tile-gap, 0); min-width: 0; }
+.flip {
+  position: relative;
+  display: block;
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: calc(var(--card-h) * 4);
+  border-radius: var(--card-r);
+  box-shadow: 0 10px 24px rgb(0 0 0 / .55);
+}
+.half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--card-bg);
+  color: var(--card-fg);
+  backface-visibility: hidden;
+}
+.half > span { display: block; height: var(--card-h); line-height: var(--card-h); text-align: center; }
+.top, .flap-top { top: 0; border-radius: var(--card-r) var(--card-r) 0 0; transform-origin: 50% 100%; }
+.bottom, .flap-bottom { bottom: 0; border-radius: 0 0 var(--card-r) var(--card-r); transform-origin: 50% 0; }
+.bottom > span, .flap-bottom > span { transform: translateY(-50%); }
+.top { background: var(--card-bg-top, var(--card-bg)); }
+.flap-top { z-index: 2; background: var(--card-bg-top, var(--card-bg)); animation: flap-top 260ms cubic-bezier(.55, 0, .9, .45) forwards; }
+.flap-bottom { z-index: 2; transform: rotateX(90deg); animation: flap-bottom 300ms cubic-bezier(.2, .9, .3, 1.15) 260ms forwards; }
+.flip::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: var(--hinge);
+}
+@keyframes flap-top { to { transform: rotateX(-90deg); filter: brightness(.6); } }
+@keyframes flap-bottom { from { filter: brightness(1.4); } to { transform: rotateX(0); } }
+
+/* Flip cards: one dark card per pair, like a bedside flip clock. */
+.timer[data-variant="flip"] {
+  --card-w: clamp(84px, 13vw, 168px);
+  --card-h: clamp(96px, 14.5vw, 186px);
+  --card-r: 14px;
+  --card-bg: #1b1b1e;
+  --card-bg-top: #212125;
+  --card-fg: #f2f0ea;
+  --hinge: #000;
+  gap: clamp(8px, 1.6vw, 20px);
+}
+.timer[data-variant="flip"] .flip {
+  font: 500 calc(var(--card-h) * .62)/1 "New Spirit", Georgia, serif;
+  letter-spacing: -.02em;
+  /* Layered drop shadow: tight contact shadow plus a soft long throw. */
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / .05),
+    0 1px 1px rgb(0 0 0 / .6),
+    0 4px 6px rgb(0 0 0 / .45),
+    0 16px 28px -6px rgb(0 0 0 / .7),
+    0 30px 50px -18px rgb(0 0 0 / .8);
+}
+/* Light falls from above: top half catches a sheen, bottom half falls off into shade. */
+.timer[data-variant="flip"] .top,
+.timer[data-variant="flip"] .flap-top {
+  background: linear-gradient(to bottom, #2a2a2f, #1f1f23 85%, #19191c);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .07);
+}
+.timer[data-variant="flip"] .bottom,
+.timer[data-variant="flip"] .flap-bottom {
+  background: linear-gradient(to bottom, #151518, #1b1b1e 25%, #161619);
+  /* The top half overhangs the hinge and shades the bottom's upper edge. */
+  box-shadow: inset 0 calc(var(--card-h) * .05) calc(var(--card-h) * .06) calc(var(--card-h) * -.04) rgb(0 0 0 / .75);
+}
+.timer[data-variant="flip"] .flip::after { height: 3px; top: calc(50% - 1.5px); background: linear-gradient(#000, #0a0a0b); box-shadow: 0 1px 0 rgb(255 255 255 / .04); }
+.timer[data-variant="flip"] .half::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+/* While flipping: the revealed top starts in the flap's shadow, the bottom darkens as the flap lands on it. */
+.timer[data-variant="flip"] .flipping .top::after { background: linear-gradient(to top, rgb(0 0 0 / .7), rgb(0 0 0 / .25)); animation: shade-reveal 260ms ease-out forwards; }
+.timer[data-variant="flip"] .flipping .bottom::after { background: linear-gradient(to bottom, rgb(0 0 0 / .75), rgb(0 0 0 / .35)); animation: shade-cover 260ms ease-in forwards; }
+.timer[data-variant="flip"] .flipping .flap-bottom::after { background: rgb(0 0 0 / .45); animation: shade-reveal 300ms ease-out 260ms both; }
+@keyframes shade-reveal { from { opacity: 1; } to { opacity: 0; } }
+@keyframes shade-cover { to { opacity: 1; } }
+.timer[data-variant="flip"] .unit { gap: 14px; }
+
+/* Split-flap: a light tile per digit, like a stadium scoreboard. */
+.timer[data-variant="splitflap"] {
+  --card-w: clamp(40px, 6.4vw, 84px);
+  --card-h: clamp(60px, 9.6vw, 126px);
+  --card-r: 8px;
+  --card-bg: #e2e1e5;
+  --card-bg-top: #eae9ed;
+  --card-fg: #1d1d21;
+  --hinge: rgb(0 0 0 / .55);
+  --tile-gap: clamp(3px, .5vw, 6px);
+  gap: clamp(6px, 1.4vw, 18px);
+}
+.timer[data-variant="splitflap"] .flip { font: 700 calc(var(--card-h) * .7)/1 "Arial Narrow", Arial, Helvetica, sans-serif; }
+.timer[data-variant="splitflap"] .unit { gap: 14px; }
+.timer[data-variant="flip"] .colon, .timer[data-variant="splitflap"] .colon { line-height: var(--card-h); font-size: calc(var(--card-h) * .45); }
+.timer[data-variant="splitflap"] .colon { font-family: Arial, Helvetica, sans-serif; font-weight: 700; color: #6b6b72; }
+
+/* Design variations switcher: remove before launch. */
+.variant-toggle {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(30 30 34 / .85);
+  border: 1px solid #2c2c31;
+  backdrop-filter: blur(10px);
+  transform: translateX(-50%);
+}
+.variant-toggle button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #9a9ea0;
+  font: 600 12px/1 Arial, Helvetica, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.variant-toggle button:hover { color: #f5f5f5; }
+.variant-toggle button[aria-checked="true"] { background: #eae9ed; color: #28282c; }
+.variant-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body:has(.variant-toggle) footer { padding-bottom: 76px; }
+
+.view-enter { animation: view-in 320ms cubic-bezier(.22, 1, .36, 1); }
+@keyframes view-in { from { opacity: 0; translate: 0 8px; } }
 .lock {
   position: relative;
   transform: translateY(-9px);

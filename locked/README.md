@@ -2,6 +2,8 @@
 
 Open `/locked/` on the site's development server. The page has a black background, centered navigation logo, slots with 16px corners, sliding cyan focus ring, pink rejection ring, and a collapse-and-expand reset. Characters are visible, as in the reference. Keyboard entry, paste, deletion, mobile input, and reduced motion are supported.
 
+The page opens on a countdown with an "I have a password" button that reveals the code entry. Set `launchAt` in `locked.js` to a fixed date for a real launch; left `null`, each visitor gets `countdownHours` (9) from their first visit, remembered in localStorage.
+
 The preview password is `mama22`. Change `previewPassword` in `locked.js` to change the password; the pill count, input limit, accessible label, and reset animation adapt to its character count. Correct entry opens the shop; incorrect entry resets the pills. This browser-visible preview password is not real access protection.
 
 ## Connect real access protection

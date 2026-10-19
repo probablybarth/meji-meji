@@ -119,6 +119,178 @@
   });
   ['click', 'keyup', 'select', 'focus'].forEach((event) => input.addEventListener(event, render));
   render();
-  // Focus on desktop without summoning a mobile keyboard on page load.
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus({ preventScroll: true });
+
+  // Countdown. Set launchAt to a fixed time (e.g. '2026-10-20T18:00:00+01:00') for a real launch;
+  // left null, each visitor gets countdownHours from their first visit, kept across reloads.
+  const launchAt = null;
+  const countdownHours = 9;
+  const storageKey = 'meji-launch-at';
+  function launchTime() {
+    if (launchAt) return new Date(launchAt).getTime();
+    try {
+      const saved = Number(localStorage.getItem(storageKey));
+      if (saved) return saved;
+      const target = Date.now() + countdownHours * 3600000;
+      localStorage.setItem(storageKey, String(target));
+      return target;
+    } catch {
+      return Date.now() + countdownHours * 3600000;
+    }
+  }
+  const target = launchTime();
+  const countdown = document.querySelector('.countdown');
+  const timer = document.querySelector('.timer');
+  const pad = (n) => String(n).padStart(2, '0');
+  const units = ['hours', 'minutes', 'seconds'];
+
+  // One flip card: static top/bottom halves, plus two flaps that animate on change.
+  function createFlip(parent) {
+    const make = (className, value) => {
+      const half = document.createElement('span');
+      half.className = `half ${className}`;
+      const face = document.createElement('span');
+      face.textContent = value;
+      half.append(face);
+      return half;
+    };
+    const card = document.createElement('span');
+    card.className = 'flip';
+    const top = make('top', '');
+    const bottom = make('bottom', '');
+    card.append(top, bottom);
+    parent.append(card);
+    let current = null;
+    let flaps = [];
+    const settle = () => {
+      flaps.forEach((flap) => flap.remove());
+      flaps = [];
+      card.classList.remove('flipping');
+      bottom.firstChild.textContent = current;
+    };
+    return (value) => {
+      if (value === current) return;
+      const previous = current;
+      settle();
+      current = value;
+      top.firstChild.textContent = value;
+      if (previous === null || reducedMotion.matches || document.hidden) {
+        bottom.firstChild.textContent = value;
+        return;
+      }
+      const flapTop = make('flap-top', previous);
+      const flapBottom = make('flap-bottom', value);
+      flapBottom.addEventListener('animationend', (event) => {
+        if (event.target === flapBottom && !event.pseudoElement) settle();
+      });
+      flaps = [flapTop, flapBottom];
+      card.append(flapTop, flapBottom);
+      void card.offsetWidth; // restart the shading animations
+      card.classList.add('flipping');
+    };
+  }
+
+  // Each variant returns a setter per unit that takes a two-character string.
+  const variants = {
+    classic(value) {
+      return (text) => { value.textContent = text; };
+    },
+    flip(value) {
+      return createFlip(value);
+    },
+    splitflap(value) {
+      const setters = [createFlip(value), createFlip(value)];
+      return (text) => setters.forEach((set, index) => set(text[index]));
+    },
+  };
+  let display = {};
+  let currentVariant = 'classic';
+  function buildTimer(variant) {
+    currentVariant = variants[variant] ? variant : 'classic';
+    timer.dataset.variant = currentVariant;
+    timer.textContent = '';
+    display = {};
+    units.forEach((unit, index) => {
+      if (index) {
+        const colon = document.createElement('span');
+        colon.className = 'colon';
+        colon.setAttribute('aria-hidden', 'true');
+        colon.textContent = ':';
+        timer.append(colon);
+      }
+      const wrap = document.createElement('div');
+      wrap.className = 'unit';
+      const value = document.createElement('span');
+      value.className = 'digits';
+      value.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.className = 'unit-label';
+      label.textContent = unit;
+      wrap.append(value, label);
+      timer.append(wrap);
+      display[unit] = variants[currentVariant](value);
+    });
+  }
+
+  function paint() {
+    const left = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+    const hours = Math.floor(left / 3600);
+    const minutes = Math.floor((left % 3600) / 60);
+    const seconds = left % 60;
+    display.hours(pad(hours));
+    display.minutes(pad(minutes));
+    display.seconds(pad(seconds));
+    timer.setAttribute('aria-label', `${hours} hours, ${minutes} minutes, ${seconds} seconds`);
+    return left;
+  }
+
+  function tick() {
+    const left = paint();
+    if (left === 0) {
+      document.querySelector('#countdown-label').textContent = 'Doors are open';
+      return;
+    }
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+  }
+
+  // Design variations switcher: remove with its markup before launch.
+  const variantKey = 'meji-countdown-variant';
+  const toggleButtons = Array.from(document.querySelectorAll('.variant-toggle [data-variant]'));
+  function useVariant(variant) {
+    buildTimer(variant);
+    paint();
+    toggleButtons.forEach((button) => {
+      button.setAttribute('aria-checked', String(button.dataset.variant === currentVariant));
+    });
+    try { localStorage.setItem(variantKey, currentVariant); } catch {}
+  }
+  toggleButtons.forEach((button) => {
+    button.addEventListener('click', () => useVariant(button.dataset.variant));
+  });
+  let initialVariant = new URLSearchParams(window.location.search).get('v');
+  if (!initialVariant) {
+    try { initialVariant = localStorage.getItem(variantKey); } catch {}
+  }
+  useVariant(initialVariant || 'classic');
+  tick();
+
+  function show(view) {
+    view.hidden = false;
+    view.classList.remove('view-enter');
+    void view.offsetWidth;
+    view.classList.add('view-enter');
+  }
+  document.querySelector('.password-button').addEventListener('click', () => {
+    countdown.hidden = true;
+    show(form);
+    input.focus({ preventScroll: true });
+  });
+  document.querySelector('.back-button').addEventListener('click', () => {
+    if (busy) return;
+    form.hidden = true;
+    input.value = '';
+    feedback.textContent = '';
+    render();
+    show(countdown);
+    document.querySelector('.password-button').focus({ preventScroll: true });
+  });
 })();
