@@ -1875,9 +1875,10 @@
 
       let THREE, OrbitControls, preview = null;
 
-      // Sideways push (m/s²) at full strength and the top of a gust: well past gravity's
-      // 9.8, so the banner swings clearly out to the side
-      const WIND_MAX = 12;
+      // Sideways push (m/s²) at full strength and the top of a gust. Tuned so the slider
+      // reads naturally: 30 already pushes the banner clearly to the side (≈ 12, past
+      // gravity's 9.8), 50 pushes it properly, 100 throws it really far.
+      const WIND_MAX = 40;
       // One wind cycle (s): breeze → build → gust → fade, as a 0–1 level
       const smooth = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
       function windCycle(t) {
