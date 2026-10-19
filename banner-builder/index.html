@@ -52,6 +52,20 @@
       .mc-group + .mc-group { margin-top: 16px; padding-top: 16px; border-top: 1px solid #eff0ef; }
       .mc-group-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
       .mc-group-head h3 { font: 700 12px "Manrope", sans-serif; margin: 0; }
+      .mc-import {
+        border: 1px solid #dee0df; background: #fff; color: var(--green); border-radius: 999px; padding: 5px 11px;
+        font: 600 12px "Manrope", sans-serif; cursor: pointer;
+      }
+      .mc-import:hover { background: #f5f5f5; border-color: #68726d; }
+      .mc-import:focus-visible, .mc-del:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .mc-upload-hint { margin: 0; font-size: 12px; line-height: 1.5; color: rgba(50, 64, 56, .6); }
+      .mc-upload { position: relative; }
+      .mc-del {
+        position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; display: grid; place-items: center;
+        border: 0; border-radius: 999px; background: rgba(255, 255, 255, .92); color: #cc2f26; cursor: pointer;
+        box-shadow: 0 0 0 1px rgba(50, 64, 56, .12);
+      }
+      .mc-del svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
       .mc-count { font: 600 11px "Manrope", sans-serif; color: rgba(50, 64, 56, .5); }
       .mc-piece small { font-weight: 500; font-size: 10px; color: rgba(50, 64, 56, .55); }
       .mc-pieces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -1015,7 +1029,7 @@
           });
           if (group.keys.length) banners.push(group);
         });
-        defs.forEach((d) => {
+        function measure(d) {
           let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
           d.els.forEach((n) => {
             const b = n.getBBox();
@@ -1035,7 +1049,8 @@
           d.cy = y0 + d.bb.h / 2;
           // Ribbon borders are strokes clipped to the ribbon; keep that clip on the piece itself
           d.ribbonStroke = d.els.every((n) => n.getAttribute("href") === "#ribbon" && n.getAttribute("fill") === "none");
-        });
+        }
+        defs.forEach(measure);
 
         function pieceContent(d) {
           const g = el("g");
@@ -1048,6 +1063,66 @@
           });
           return g;
         }
+
+        // ---- Your own SVGs ---------------------------------------------------
+        // Imported files are kept in this browser (localStorage), so they survive refreshes.
+        // Each is drawn as a self-contained <image>, so its styles, ids and scripts can't
+        // leak into the page. Codes start with "u"; a shared link to someone else simply
+        // skips them, since the file only lives in your browser.
+        const UPLOADS_KEY = "meji-uploads-v1";
+        const MAX_UPLOAD = 1.5e6; // characters per file
+        const uploadSrc = el("svg", { "data-banner": "Your uploads", viewBox: `0 0 ${W} ${H}` });
+        $("#mc-sources").appendChild(uploadSrc);
+        let uploads = [];
+        try { uploads = JSON.parse(localStorage.getItem(UPLOADS_KEY) || "[]"); } catch {}
+        if (!Array.isArray(uploads)) uploads = [];
+
+        function svgDataURL(text) {
+          const bytes = new TextEncoder().encode(text);
+          let bin = "";
+          for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+          return "data:image/svg+xml;base64," + btoa(bin);
+        }
+        // Validate an SVG file and work out its size; returns { svg, w, h } or throws
+        function prepareSVG(text) {
+          if (text.length > MAX_UPLOAD) throw new Error("that file is too large (keep it under about 1.5 MB)");
+          const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+          const svgRoot = doc.documentElement;
+          if (doc.querySelector("parsererror") || svgRoot.localName !== "svg") throw new Error("that doesn't look like a valid SVG file");
+          // belt and braces: an <image> never runs scripts, but don't keep any either
+          svgRoot.querySelectorAll("script, foreignObject").forEach((n) => n.remove());
+          [svgRoot, ...svgRoot.querySelectorAll("*")].forEach((n) =>
+            [...n.attributes].forEach((a) => /^on/i.test(a.name) && n.removeAttribute(a.name)));
+          let w, h;
+          const vb = (svgRoot.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+          if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) { w = vb[2]; h = vb[3]; }
+          else {
+            w = parseFloat(svgRoot.getAttribute("width")) || 100;
+            h = parseFloat(svgRoot.getAttribute("height")) || 100;
+            svgRoot.setAttribute("viewBox", `0 0 ${w} ${h}`);
+          }
+          return { svg: new XMLSerializer().serializeToString(svgRoot), w, h };
+        }
+        // Add an upload to the catalogue as a piece, fitted into the upper part of the banner
+        function registerUpload(u) {
+          const scale = Math.min(120 / u.w, 160 / u.h);
+          const w = u.w * scale, hh = u.h * scale;
+          const img = el("image", {
+            "data-piece": u.name, "data-pid": u.id,
+            x: CX - w / 2, y: 180 - hh / 2, width: w, height: hh,
+            preserveAspectRatio: "xMidYMid meet", href: svgDataURL(u.svg),
+          });
+          uploadSrc.appendChild(img);
+          const d = { key: u.id, banner: "Your uploads", name: u.name, els: [img], upload: true };
+          defs.set(u.id, d);
+          measure(d);
+          return d;
+        }
+        function saveUploads() {
+          localStorage.setItem(UPLOADS_KEY, JSON.stringify(uploads)); // throws if storage is full/blocked
+        }
+        uploads = uploads.filter((u) => u && /^u[a-z0-9]+$/.test(u.id) && typeof u.svg === "string");
+        uploads.forEach(registerUpload);
 
         // ---- State -----------------------------------------------------------
         let state = {
@@ -1575,7 +1650,7 @@
         // Pieces that are the same artwork in several banners (e.g. a shared border) are listed once
         const signature = (d) => d.els.map((n) => n.outerHTML.replace(/\s*data-piece="[^"]*"/g, "").replace(/#b\d+-/g, "#b-").replace(/\s+/g, " ")).join("");
 
-        function pieceTile(d, sources) {
+        function pieceTile(d, sources, onDelete) {
           const pad = 4;
           const thumb = el("svg", {
             viewBox: `${d.bb.x - pad} ${d.bb.y - pad} ${d.bb.w + pad * 2} ${d.bb.h + pad * 2}`,
@@ -1583,17 +1658,80 @@
           });
           thumb.appendChild(pieceContent(d));
           const btn = h("button", { type: "button", class: "mc-piece", title: `Add “${d.name}” (or drag onto the canvas)` },
-            thumb, h("span", {}, d.name), h("small", {}, "from " + sources.join(", ")));
+            thumb, h("span", {}, d.name), h("small", {}, d.upload ? "your SVG" : "from " + sources.join(", ")));
           btn.addEventListener("click", () => { if (!btn.dataset.dragged) addPiece(d.key); });
           btn.addEventListener("pointerdown", (e) => startLibraryDrag(e, d, btn));
-          return h("li", {}, btn);
+          const li = h("li", { class: onDelete ? "mc-upload" : "" }, btn);
+          if (onDelete) {
+            const del = h("button", { type: "button", class: "mc-del", "aria-label": `Delete “${d.name}”`, title: "Delete from this browser" });
+            del.innerHTML = ICON.x;
+            del.addEventListener("click", onDelete);
+            li.append(del);
+          }
+          return li;
+        }
+
+        // Hidden file picker for "Import SVG"
+        const filePick = Object.assign(document.createElement("input"), { type: "file", accept: ".svg,image/svg+xml", multiple: true, hidden: true });
+        document.body.appendChild(filePick);
+        filePick.addEventListener("change", async () => {
+          const files = [...filePick.files];
+          filePick.value = "";
+          for (const file of files) {
+            try {
+              const { svg, w, h } = prepareSVG(await file.text());
+              let id;
+              do id = "u" + Math.random().toString(36).slice(2, 7); while (defs.has(id));
+              const u = { id, name: file.name.replace(/\.svg$/i, "").slice(0, 40) || "My SVG", svg, w, h };
+              uploads.push(u);
+              try { saveUploads(); } catch {
+                uploads.pop();
+                alert(`“${file.name}” couldn't be saved: this browser's storage is full or blocked.`);
+                continue;
+              }
+              registerUpload(u);
+              renderLibrary();
+              addPiece(id);
+            } catch (err) {
+              alert(`Couldn't import “${file.name}”: ${err.message}.`);
+            }
+          }
+        });
+
+        function deleteUpload(id) {
+          const u = uploads.find((x) => x.id === id);
+          if (!u || !confirm(`Delete “${u.name}” from this browser? It will also be removed from the banner.`)) return;
+          uploads = uploads.filter((x) => x.id !== id);
+          try { saveUploads(); } catch {}
+          defs.get(id)?.els.forEach((n) => n.remove());
+          defs.delete(id);
+          // drop it from the banner and from undo/redo, so nothing points at it any more
+          const strip = (json) => { const st = JSON.parse(json); st.items = st.items.filter((i) => i.key !== id); return JSON.stringify(st); };
+          history = history.map(strip);
+          future = future.map(strip);
+          state.items = state.items.filter((i) => i.key !== id);
+          if (!itemById(selected)) selected = null;
+          commit();
+          renderLibrary();
+          renderAll();
         }
 
         function renderLibrary() {
           ui.library.replaceChildren();
 
+          // Your own SVGs first: always shown, so the Import button is easy to find
+          const importBtn = h("button", { type: "button", class: "mc-import" }, "Import SVG");
+          importBtn.addEventListener("click", () => filePick.click());
+          const mine = [...defs.values()].filter((d) => d.upload);
+          const mineList = h("ul", { class: "mc-pieces" });
+          mine.forEach((d) => mineList.append(pieceTile(d, [], () => deleteUpload(d.key))));
+          ui.library.append(h("section", { class: "mc-group" },
+            h("div", { class: "mc-group-head" }, h("h3", {}, "Your uploads"), importBtn),
+            mine.length ? mineList : h("p", { class: "mc-upload-hint" }, "Bring in your own artwork. It's saved in this browser.")));
+
           const groups = new Map(TYPES.map(([t]) => [t, new Map()]));
           defs.forEach((d) => {
+            if (d.upload) return; // listed above
             const bucket = groups.get(typeOf(d.name));
             const sig = signature(d);
             if (!bucket.has(sig)) bucket.set(sig, { d, sources: [] });
@@ -1737,6 +1875,21 @@
 
       let THREE, OrbitControls, preview = null;
 
+      // Sideways push (m/s²) at full strength and the top of a gust: well past gravity's
+      // 9.8, so the banner swings clearly out to the side
+      const WIND_MAX = 12;
+      // One wind cycle (s): breeze → build → gust → fade, as a 0–1 level
+      const smooth = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+      function windCycle(t) {
+        const T = 16, u = t % T, breeze = 0.18;
+        let level;
+        if (u < 4) level = breeze;                                       // gentle breeze
+        else if (u < 8) level = breeze + (1 - breeze) * smooth(4, 8, u);  // building
+        else if (u < 10) level = 1;                                      // strong gust
+        else level = 1 - (1 - breeze) * smooth(10, 16, u);               // fading back down
+        return level * (0.94 + 0.06 * Math.sin(t * 2.3));                // a little natural unsteadiness
+      }
+
       // Own cell, then the 13 neighbour cells that come "after" it (the other 13 are covered from their side)
       const HALF = [0, 0, 0];
       for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
@@ -1800,6 +1953,8 @@
           this.preset = q.get("light") in PRESETS ? q.get("light") : "studio";
           this.wind = w !== "0";
           this.windStrength = w && w !== "0" ? Math.max(0.05, Math.min(1, +w / 100 || 0.5)) : 0.5;
+          this.windTime = 0;  // position in the breeze → gust → calm cycle
+          this.windLevel = 0; // wind actually blowing right now (eases toward the target)
           this.grabbed = -1;
           this.time = 0;
         }
@@ -1858,16 +2013,33 @@
 
           o.querySelectorAll(".pv-seg").forEach((b) => b.addEventListener("click", () => this.applyPreset(b.dataset.preset)));
           const wind = o.querySelector(".pv-wind"), range = o.querySelector(".pv-range");
+          // The switch and the slider control one wind: the slider sets how strong the gusts
+          // get, the switch turns it on/off. Dragging the slider turns wind on; dragging it to
+          // zero turns it off. Changes never jump: the wind eases to its new level.
+          range.min = "0";
           wind.checked = this.wind;
-          range.value = this.windStrength;
-          range.disabled = !this.wind;
+          range.value = this.wind ? this.windStrength : 0;
           wind.addEventListener("change", () => {
             this.wind = wind.checked;
-            range.disabled = !this.wind;
+            if (this.wind) {
+              if (this.windStrength < 0.05) this.windStrength = 0.5;
+              range.value = this.windStrength;
+              this.windTime = 0; // start again from a gentle breeze
+            } else {
+              range.value = 0;
+            }
             this.syncLink();
           });
           range.addEventListener("input", () => {
-            this.windStrength = +range.value;
+            const v = +range.value;
+            if (v <= 0.001) {
+              this.wind = false;
+            } else {
+              if (!this.wind) this.windTime = 0;
+              this.wind = true;
+              this.windStrength = v;
+            }
+            wind.checked = this.wind;
             this.syncLink();
           });
           o.querySelector(".pv-reset").addEventListener("click", () => this.resetCloth());
@@ -2115,10 +2287,14 @@
             this.pos[p + 2] = this.prev[p + 2] = 0;
             this.invMass[k] = j === 0 ? 0 : 1; // top edge is sewn onto the rod
           }
-          // a little nudge so it settles with life in it
-          if (this.cloth) for (let k = 0; k < this.prev.length; k += 3) this.prev[k + 2] -= 0.002 * Math.random();
+          // back to exactly where it started: no velocity, nothing held, wind cycle restarted
           this.renderPrev?.set(this.pos);
           this.grabbed = -1;
+          if (this.controls) this.controls.enabled = true;
+          this.renderer?.domElement.classList.remove("is-grabbing");
+          this.windTime = 0;
+          this.windLevel = 0;
+          this.acc = 0;
         }
 
         step(dt) {
@@ -2130,14 +2306,13 @@
           const maxMove = this.thickness * 0.6; // per-step speed cap: nothing can tunnel through a layer
           const normals = this.geo.attributes.normal.array;
 
-          // Wind blows from left to right. Gusts swing the banner out to the right and it
-          // drifts back in the lulls; a travelling ripple makes the fabric flutter as it goes.
-          let windS = 0;
-          if (this.wind && this.windStrength > 0) {
-            const t = this.time;
-            const gust = Math.max(0, Math.min(1, 0.5 + 0.3 * Math.sin(t * 0.8) + 0.2 * Math.sin(t * 2.1 + 1)));
-            windS = this.windStrength * 7 * (0.2 + 0.8 * gust);
-          }
+          // Wind blows from left to right in a repeating cycle: a gentle breeze builds into a
+          // strong gust, holds, then fades smoothly back down. The level eases toward its
+          // target, so switching wind on/off or moving the slider never makes the banner jump.
+          const target = this.wind ? this.windStrength * windCycle(this.windTime) : 0;
+          this.windLevel += (target - this.windLevel) * (1 - Math.exp(-dt * 1.5));
+          if (this.wind) this.windTime += dt;
+          const windS = this.windLevel > 0.002 ? this.windLevel * WIND_MAX : 0;
 
           for (let k = 0; k < n; k++) {
             if (!invMass[k]) continue;
