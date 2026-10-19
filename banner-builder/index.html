@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Banner Builder — Meji-Meji</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,13 +53,6 @@
       .mc-group-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
       .mc-group-head h3 { font: 700 12px "Manrope", sans-serif; margin: 0; }
       .mc-count { font: 600 11px "Manrope", sans-serif; color: rgba(50, 64, 56, .5); }
-      .mc-starters { display: flex; flex-wrap: wrap; gap: 6px; }
-      .mc-chip {
-        border: 1px solid #dee0df; background: #fff; color: var(--green); border-radius: 999px; padding: 5px 11px;
-        font: 600 12px "Manrope", sans-serif; cursor: pointer; transition: background .15s, border-color .15s;
-      }
-      .mc-chip:hover { background: #f5f5f5; border-color: #68726d; }
-      .mc-chip:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
       .mc-piece small { font-weight: 500; font-size: 10px; color: rgba(50, 64, 56, .55); }
       .mc-pieces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
       .mc-piece {
@@ -86,7 +79,6 @@
         font: 600 12.5px "Manrope", sans-serif; color: var(--green); border: 1px solid #dee0df; border-radius: 8px; padding: 5px 8px; background: #fff;
       }
       .mc-saved { font: 600 11.5px "Manrope", sans-serif; color: rgba(50, 64, 56, .55); margin-right: 4px; }
-      .mc-saved.is-error { color: #cc2f26; }
       .mc-btn {
         border: 1px solid #dee0df; background: #fff; color: var(--green); padding: 6px 12px; border-radius: 999px;
         font: 600 12.5px "Manrope", sans-serif; cursor: pointer; transition: background .15s, border-color .15s;
@@ -201,25 +193,71 @@
         .pv-hint { white-space: normal; text-align: center; border-radius: 12px; }
       }
 
-      /* ---- Mobile: banner and "Preview in 3D" on screen straight away ---- */
-      @media (max-width: 1000px) {
+      /* ---- Tablet: banner and "Preview in 3D" first, panels below ---- */
+      @media (min-width: 761px) and (max-width: 1000px) {
         .mc-main { order: -1; display: flex; flex-direction: column; }
         .mc-canvas { order: 1; }
         .mc-preview-row { order: 2; }
         .mc-toolbar { order: 3; margin: 12px 0 0; }
         .mc-hint { order: 4; }
       }
-      @media (max-width: 700px) {
-        .merge { padding-top: 16px; }
-        .merge-head h1 { font-size: 24px; margin-bottom: 0; }
+      /* ---- Phone: app layout. Fixed top bar, canvas fills the screen, one panel at a
+         time in a bottom sheet with tabs; nothing on the page itself scrolls ---- */
+      .mc-mbar, .mc-tabs { display: none; }
+      @media (max-width: 760px) {
+        body { overflow: hidden; }
+        .merge { height: 100vh; height: 100dvh; max-width: none; padding: 0; display: flex; flex-direction: column; }
+        .merge-head { display: flex; align-items: center; gap: 8px; margin: 0; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; }
+        .merge-head h1 { flex: 1; min-width: 0; margin: 0; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .merge-head p { display: none; }
-        .merge-head { margin-bottom: 12px; }
-        .mc-canvas { padding: 10px; border-radius: 16px; }
-        #mc-svg { height: min(58svh, 520px); }
-        .mc-preview-row { margin: 10px 0 0; }
-        .mc-preview-btn { flex: 1; justify-content: center; padding: 12px 16px; font-size: 14px; }
-        .mc-preview-note { display: none; }
-        .mc-hint { display: none; } /* keyboard shortcuts don't apply on touch */
+        .mc-mbar { display: flex; align-items: center; gap: 4px; }
+        .mc-mbtn {
+          width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 999px;
+          background: #fff; color: var(--green); cursor: pointer;
+        }
+        .mc-mbtn:disabled { opacity: .35; }
+        .mc-mbtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .mc-m-preview { padding: 10px 14px; font-size: 13px; margin-left: 4px; }
+
+        .merge-layout { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+        .mc-main { display: contents; }
+        .mc-canvas { order: 0; flex: 1; min-height: 0; margin: 0 12px; padding: 8px; border-radius: 18px; display: flex; align-items: center; justify-content: center; }
+        #mc-svg { height: 100%; width: auto; max-width: 100%; }
+        .mc-preview-row, .mc-hint { display: none; }
+
+        /* bottom sheet: only the active tab's panel is shown */
+        .mc-library-panel, .mc-side, .mc-toolbar {
+          order: 1; display: none; position: static; height: 42dvh; max-height: none; overflow-y: auto; overscroll-behavior: contain;
+          margin: 10px 0 0; padding: 14px 14px 10px; border-radius: 20px 20px 0 0; background: #fff;
+          box-shadow: 0 -1px 0 rgba(50, 64, 56, .06);
+        }
+        .merge[data-sheet="open"][data-tab="pieces"] .mc-library-panel,
+        .merge[data-sheet="open"][data-tab="layers"] .mc-side { display: block; }
+        .merge[data-sheet="open"][data-tab="canvas"] .mc-toolbar { display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; }
+        .mc-toolbar-group { gap: 12px 16px; }
+        .mc-library-panel > .mc-panel-title { display: none; }
+        .mc-pieces { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); }
+        .mc-thumb { height: 52px; }
+        .mc-side .mc-layers { max-height: none; }
+        .mc-btn { padding: 8px 14px; }
+        .mc-side .mc-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+        .mc-side .mc-fields input { padding: 6px; }
+        .mc-side .mc-actions .mc-btn { padding: 6px 10px; font-size: 12px; }
+        .mc-inspector { margin-bottom: 12px; padding-bottom: 12px; }
+
+        .mc-tabs {
+          order: 2; display: grid; grid-template-columns: repeat(3, 1fr); background: #fff;
+          border-top: 1px solid #eff0ef; padding: 4px 8px calc(6px + env(safe-area-inset-bottom));
+        }
+        .merge[data-sheet="closed"] .mc-tabs { margin-top: 10px; border-top: 0; border-radius: 20px 20px 0 0; }
+        .mc-tab {
+          display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border: 0; border-radius: 12px;
+          background: none; color: rgba(50, 64, 56, .6); font: 600 11.5px "Manrope", sans-serif; cursor: pointer;
+        }
+        .mc-tab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+        .mc-tab[aria-selected="true"] { color: var(--green); background: rgba(50, 64, 56, .07); }
+        .mc-tab b { font-weight: 700; }
+        .mc-mbtn:focus-visible, .mc-tab:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
       }
     </style>
     <script type="importmap">
@@ -280,27 +318,27 @@
                 <rect x="11" y="11" width="11" height="11" fill="#e4dba8" />
               </pattern>
             </defs>
-            <use data-piece="Background · green" href="#ribbon" fill="var(--green)" />
+            <use data-piece="Background · green" data-pid="gbg" href="#ribbon" fill="var(--green)" />
             <g clip-path="url(#ribbon-clip)">
-              <rect data-piece="Checkered window" x="22" y="16" width="131" height="222" rx="7" fill="url(#b1-check)" />
-              <text data-piece="Year 20 / 19" x="36" y="42" font-family="New Spirit" font-weight="700" font-size="19" fill="var(--green)" text-anchor="middle">20</text>
-              <text data-piece="Year 20 / 19" x="139" y="42" font-family="New Spirit" font-weight="700" font-size="19" fill="var(--green)" text-anchor="middle">19</text>
-              <use data-piece="Head silhouette" href="#head" x="18.5" y="98" width="138" height="141" fill="var(--green)" />
-              <rect data-piece="Green base block" x="0" y="238" width="175" height="210" fill="var(--green)" />
-              <use data-piece="Maroon edge · thin" href="#ribbon" fill="none" stroke="var(--maroon)" stroke-width="4" />
-              <text data-piece="New York POP-UP" x="87.5" y="268" font-family="New Spirit" font-weight="600" font-size="21" fill="var(--cream)" text-anchor="middle">New York</text>
-              <text data-piece="New York POP-UP" x="87.5" y="298" font-family="New Spirit" font-weight="700" font-size="27" fill="var(--yellow)" text-anchor="middle" textLength="112" lengthAdjust="spacingAndGlyphs">POP-UP</text>
+              <rect data-piece="Checkered window" data-pid="chw" x="22" y="16" width="131" height="222" rx="7" fill="url(#b1-check)" />
+              <text data-piece="Year 20 / 19" data-pid="yr" x="36" y="42" font-family="New Spirit" font-weight="700" font-size="19" fill="var(--green)" text-anchor="middle">20</text>
+              <text data-piece="Year 20 / 19" data-pid="yr" x="139" y="42" font-family="New Spirit" font-weight="700" font-size="19" fill="var(--green)" text-anchor="middle">19</text>
+              <use data-piece="Head silhouette" data-pid="hd" href="#head" x="18.5" y="98" width="138" height="141" fill="var(--green)" />
+              <rect data-piece="Green base block" data-pid="gbb" x="0" y="238" width="175" height="210" fill="var(--green)" />
+              <use data-piece="Maroon edge · thin" data-pid="met" href="#ribbon" fill="none" stroke="var(--maroon)" stroke-width="4" />
+              <text data-piece="New York POP-UP" data-pid="nyp" x="87.5" y="268" font-family="New Spirit" font-weight="600" font-size="21" fill="var(--cream)" text-anchor="middle">New York</text>
+              <text data-piece="New York POP-UP" data-pid="nyp" x="87.5" y="298" font-family="New Spirit" font-weight="700" font-size="27" fill="var(--yellow)" text-anchor="middle" textLength="112" lengthAdjust="spacingAndGlyphs">POP-UP</text>
             </g>
           </svg>
         <svg data-banner="02 Sunburst Arch" viewBox="0 0 175 441">
             <defs>
               <clipPath id="b2-arch"><path d="M30 300V90A57.5 57.5 0 0 1 145 90V300Z" /></clipPath>
             </defs>
-            <use data-piece="Background · maroon" href="#ribbon" fill="var(--maroon)" />
+            <use data-piece="Background · maroon" data-pid="mbg" href="#ribbon" fill="var(--maroon)" />
             <g clip-path="url(#ribbon-clip)">
-              <path data-piece="Sunburst arch" d="M24 306V90A63.5 63.5 0 0 1 151 90V306Z" fill="none" stroke="var(--yellow)" stroke-width="1.2" />
-              <path data-piece="Sunburst arch" d="M30 300V90A57.5 57.5 0 0 1 145 90V300Z" fill="var(--yellow)" />
-              <g data-piece="Sunburst arch" clip-path="url(#b2-arch)" stroke="var(--green)" stroke-width="1.4" opacity=".45">
+              <path data-piece="Sunburst arch" data-pid="sun" d="M24 306V90A63.5 63.5 0 0 1 151 90V306Z" fill="none" stroke="var(--yellow)" stroke-width="1.2" />
+              <path data-piece="Sunburst arch" data-pid="sun" d="M30 300V90A57.5 57.5 0 0 1 145 90V300Z" fill="var(--yellow)" />
+              <g data-piece="Sunburst arch" data-pid="sun" clip-path="url(#b2-arch)" stroke="var(--green)" stroke-width="1.4" opacity=".45">
                 <g id="b2-rays">
                   <line x1="87.5" y1="300" x2="87.5" y2="0" />
                   <line x1="87.5" y1="300" x2="87.5" y2="0" transform="rotate(8 87.5 300)" />
@@ -319,20 +357,20 @@
                   <line x1="87.5" y1="300" x2="87.5" y2="0" transform="rotate(-68 87.5 300)" />
                 </g>
               </g>
-              <path data-piece="Sunburst arch" d="M30 300V90A57.5 57.5 0 0 1 145 90V300Z" fill="none" stroke="var(--green)" stroke-width="3" />
-              <text data-piece="EST. 2019 small" x="87.5" y="66" font-family="Manrope" font-weight="800" font-size="8" letter-spacing="2" fill="var(--green)" text-anchor="middle">EST. 2019</text>
-              <rect data-piece="Name pill" x="38" y="146" width="99" height="78" rx="39" fill="var(--maroon)" />
-              <rect data-piece="Name pill" x="42" y="150" width="91" height="70" rx="35" fill="none" stroke="var(--yellow)" stroke-width="1" />
-              <text data-piece="Name pill" x="87.5" y="181" font-family="New Spirit" font-weight="600" font-size="18" fill="var(--cream)" text-anchor="middle">New York</text>
-              <text data-piece="Name pill" x="87.5" y="205" font-family="New Spirit" font-weight="700" font-size="20" fill="var(--yellow)" text-anchor="middle">Pop-Up</text>
-              <rect data-piece="Meji · Meji tag" x="56" y="278" width="63" height="11" rx="5.5" fill="var(--yellow)" />
-              <text data-piece="Meji · Meji tag" x="87.5" y="286" font-family="Manrope" font-weight="800" font-size="7" letter-spacing="2.5" fill="var(--green)" text-anchor="middle">MEJI · MEJI</text>
-              <g data-piece="Diamonds" fill="var(--yellow)">
+              <path data-piece="Sunburst arch" data-pid="sun" d="M30 300V90A57.5 57.5 0 0 1 145 90V300Z" fill="none" stroke="var(--green)" stroke-width="3" />
+              <text data-piece="EST. 2019 small" data-pid="ess" x="87.5" y="66" font-family="Manrope" font-weight="800" font-size="8" letter-spacing="2" fill="var(--green)" text-anchor="middle">EST. 2019</text>
+              <rect data-piece="Name pill" data-pid="pil" x="38" y="146" width="99" height="78" rx="39" fill="var(--maroon)" />
+              <rect data-piece="Name pill" data-pid="pil" x="42" y="150" width="91" height="70" rx="35" fill="none" stroke="var(--yellow)" stroke-width="1" />
+              <text data-piece="Name pill" data-pid="pil" x="87.5" y="181" font-family="New Spirit" font-weight="600" font-size="18" fill="var(--cream)" text-anchor="middle">New York</text>
+              <text data-piece="Name pill" data-pid="pil" x="87.5" y="205" font-family="New Spirit" font-weight="700" font-size="20" fill="var(--yellow)" text-anchor="middle">Pop-Up</text>
+              <rect data-piece="Meji · Meji tag" data-pid="tag" x="56" y="278" width="63" height="11" rx="5.5" fill="var(--yellow)" />
+              <text data-piece="Meji · Meji tag" data-pid="tag" x="87.5" y="286" font-family="Manrope" font-weight="800" font-size="7" letter-spacing="2.5" fill="var(--green)" text-anchor="middle">MEJI · MEJI</text>
+              <g data-piece="Diamonds" data-pid="dia" fill="var(--yellow)">
                 <path d="M87.5 108l4 6-4 6-4-6z" />
                 <path d="M87.5 252l4 6-4 6-4-6z" />
               </g>
-              <use data-piece="Yellow frame" href="#ribbon" fill="none" stroke="var(--yellow)" stroke-width="7" />
-              <use data-piece="Yellow frame" href="#ribbon" fill="none" stroke="var(--green)" stroke-width="2.5" />
+              <use data-piece="Yellow frame" data-pid="yfr" href="#ribbon" fill="none" stroke="var(--yellow)" stroke-width="7" />
+              <use data-piece="Yellow frame" data-pid="yfr" href="#ribbon" fill="none" stroke="var(--green)" stroke-width="2.5" />
             </g>
           </svg>
         <svg data-banner="04 Headliner" viewBox="0 0 175 441">
@@ -340,40 +378,40 @@
               <path id="b4-plaque" d="M24 300V112H32V98H50A37.5 37.5 0 0 1 125 98H143V112H151V300Z" />
               <path id="b4-arc" d="M66.5 100A21 21 0 0 1 108.5 100" />
             </defs>
-            <use data-piece="Background · cream" href="#ribbon" fill="var(--cream)" />
+            <use data-piece="Background · cream" data-pid="cbg" href="#ribbon" fill="var(--cream)" />
             <g clip-path="url(#ribbon-clip)">
-              <use data-piece="Plaque" href="#b4-plaque" fill="var(--yellow)" stroke="var(--green)" stroke-width="11" stroke-linejoin="round" />
-              <use data-piece="Plaque" href="#b4-plaque" fill="none" stroke="var(--cream)" stroke-width="6" stroke-linejoin="round" />
-              <use data-piece="Plaque" href="#b4-plaque" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round" />
-              <text data-piece="MEJI-MEJI presents" font-family="New Spirit" font-weight="700" font-size="9" letter-spacing=".3" fill="var(--green)">
+              <use data-piece="Plaque" data-pid="plq" href="#b4-plaque" fill="var(--yellow)" stroke="var(--green)" stroke-width="11" stroke-linejoin="round" />
+              <use data-piece="Plaque" data-pid="plq" href="#b4-plaque" fill="none" stroke="var(--cream)" stroke-width="6" stroke-linejoin="round" />
+              <use data-piece="Plaque" data-pid="plq" href="#b4-plaque" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round" />
+              <text data-piece="MEJI-MEJI presents" data-pid="prs" font-family="New Spirit" font-weight="700" font-size="9" letter-spacing=".3" fill="var(--green)">
                 <textPath href="#b4-arc" startOffset="50%" text-anchor="middle">MEJI-MEJI</textPath>
               </text>
-              <text data-piece="MEJI-MEJI presents" x="87.5" y="108" font-family="Manrope" font-weight="800" font-size="6" letter-spacing="1" fill="var(--maroon)" text-anchor="middle">PRESENTS</text>
+              <text data-piece="MEJI-MEJI presents" data-pid="prs" x="87.5" y="108" font-family="Manrope" font-weight="800" font-size="6" letter-spacing="1" fill="var(--maroon)" text-anchor="middle">PRESENTS</text>
               <!-- Swirl ornaments -->
-              <g data-piece="Ornaments" fill="var(--green)">
+              <g data-piece="Ornaments" data-pid="orn" fill="var(--green)">
                 <path d="M34 128c0-9 8-14 16-11 6 2 8 8 5 12-2-4-6-6-10-4-4 2-4 7 0 9-6 1-11-1-11-6z" />
                 <path d="M141 128c0-9-8-14-16-11-6 2-8 8-5 12 2-4 6-6 10-4 4 2 4 7 0 9 6 1 11-1 11-6z" />
                 <path d="M60 124c6-8 14-6 18 0-5-2-9 0-11 4-2-3-5-4-7-4z" />
                 <path d="M115 124c-6-8-14-6-18 0 5-2 9 0 11 4 2-3 5-4 7-4z" />
                 
               </g>
-              <g data-piece="Ornaments" fill="var(--cream)">
+              <g data-piece="Ornaments" data-pid="orn" fill="var(--cream)">
                 <circle cx="85" cy="122" r="2.6" /><circle cx="90" cy="122" r="2.6" />
                 <circle cx="85" cy="127" r="2.6" /><circle cx="90" cy="127" r="2.6" />
               </g>
-              <rect data-piece="POP UP! block" x="30" y="138" width="115" height="112" fill="var(--maroon)" />
-              <text data-piece="POP UP! block" x="34" y="186" font-family="New Spirit" font-weight="700" font-size="44" fill="var(--cream)" textLength="78" lengthAdjust="spacingAndGlyphs">POP</text>
-              <text data-piece="POP UP! block" x="127" y="160" font-family="Manrope" font-weight="800" font-size="7.5" letter-spacing=".5" fill="var(--yellow)" text-anchor="middle">NEW</text>
-              <text data-piece="POP UP! block" x="127" y="185" font-family="New Spirit" font-weight="700" font-size="22" fill="var(--yellow)" text-anchor="middle" textLength="24" lengthAdjust="spacingAndGlyphs">NY</text>
-              <text data-piece="POP UP! block" x="34" y="243" font-family="New Spirit" font-weight="700" font-size="58" fill="var(--cream)" textLength="78" lengthAdjust="spacingAndGlyphs">UP</text>
-              <text data-piece="POP UP! block" x="125" y="243" font-family="New Spirit" font-weight="700" font-size="58" fill="var(--yellow)" text-anchor="middle">!</text>
-              <rect data-piece="EST pill" x="32" y="262" width="111" height="20" rx="10" fill="var(--green)" />
-              <g data-piece="EST pill">
+              <rect data-piece="POP UP! block" data-pid="pub" x="30" y="138" width="115" height="112" fill="var(--maroon)" />
+              <text data-piece="POP UP! block" data-pid="pub" x="34" y="186" font-family="New Spirit" font-weight="700" font-size="44" fill="var(--cream)" textLength="78" lengthAdjust="spacingAndGlyphs">POP</text>
+              <text data-piece="POP UP! block" data-pid="pub" x="127" y="160" font-family="Manrope" font-weight="800" font-size="7.5" letter-spacing=".5" fill="var(--yellow)" text-anchor="middle">NEW</text>
+              <text data-piece="POP UP! block" data-pid="pub" x="127" y="185" font-family="New Spirit" font-weight="700" font-size="22" fill="var(--yellow)" text-anchor="middle" textLength="24" lengthAdjust="spacingAndGlyphs">NY</text>
+              <text data-piece="POP UP! block" data-pid="pub" x="34" y="243" font-family="New Spirit" font-weight="700" font-size="58" fill="var(--cream)" textLength="78" lengthAdjust="spacingAndGlyphs">UP</text>
+              <text data-piece="POP UP! block" data-pid="pub" x="125" y="243" font-family="New Spirit" font-weight="700" font-size="58" fill="var(--yellow)" text-anchor="middle">!</text>
+              <rect data-piece="EST pill" data-pid="esp" x="32" y="262" width="111" height="20" rx="10" fill="var(--green)" />
+              <g data-piece="EST pill" data-pid="esp">
                 <circle cx="43" cy="272" r="6" fill="var(--cream)" /><circle cx="43" cy="272" r="2.6" fill="var(--maroon)" />
                 <circle cx="132" cy="272" r="6" fill="var(--cream)" /><circle cx="132" cy="272" r="2.6" fill="var(--maroon)" />
               </g>
-              <text data-piece="EST pill" x="87.5" y="275" font-family="Manrope" font-weight="800" font-size="7.5" letter-spacing="1.5" fill="var(--cream)" text-anchor="middle">EST · 2019</text>
-              <use data-piece="Maroon edge" href="#ribbon" fill="none" stroke="var(--maroon)" stroke-width="6" />
+              <text data-piece="EST pill" data-pid="esp" x="87.5" y="275" font-family="Manrope" font-weight="800" font-size="7.5" letter-spacing="1.5" fill="var(--cream)" text-anchor="middle">EST · 2019</text>
+              <use data-piece="Maroon edge" data-pid="me" href="#ribbon" fill="none" stroke="var(--maroon)" stroke-width="6" />
             </g>
           </svg>
         <svg data-banner="05 Medallion" viewBox="0 0 175 441">
@@ -390,26 +428,26 @@
               <clipPath id="b5-capsule"><rect x="30" y="34" width="115" height="262" rx="57.5" /></clipPath>
               <path id="b5-arc" d="M47.5 96A40 40 0 0 1 127.5 96" />
             </defs>
-            <use data-piece="Striped background" href="#ribbon" fill="url(#b5-stripes)" />
+            <use data-piece="Striped background" data-pid="sbg" href="#ribbon" fill="url(#b5-stripes)" />
             <g clip-path="url(#ribbon-clip)">
-              <rect data-piece="Capsule medallion" x="26" y="30" width="123" height="270" rx="61.5" fill="var(--cream)" stroke="var(--maroon)" stroke-width="2.5" />
-              <rect data-piece="Capsule medallion" x="30" y="34" width="115" height="262" rx="57.5" fill="none" stroke="var(--maroon)" stroke-width=".8" />
-              <text data-piece="MEJI-MEJI arc" font-family="New Spirit" font-weight="600" font-size="15" letter-spacing="1" fill="var(--maroon)">
+              <rect data-piece="Capsule medallion" data-pid="cap" x="26" y="30" width="123" height="270" rx="61.5" fill="var(--cream)" stroke="var(--maroon)" stroke-width="2.5" />
+              <rect data-piece="Capsule medallion" data-pid="cap" x="30" y="34" width="115" height="262" rx="57.5" fill="none" stroke="var(--maroon)" stroke-width=".8" />
+              <text data-piece="MEJI-MEJI arc" data-pid="arc" font-family="New Spirit" font-weight="600" font-size="15" letter-spacing="1" fill="var(--maroon)">
                 <textPath href="#b5-arc" startOffset="50%" text-anchor="middle">·MEJI-MEJI·</textPath>
               </text>
-              <circle data-piece="NY emblem" cx="87.5" cy="104" r="10" fill="none" stroke="var(--maroon)" stroke-width="1" />
-              <text data-piece="NY emblem" x="87.5" y="108" font-family="New Spirit" font-weight="700" font-size="10" fill="var(--maroon)" text-anchor="middle">NY</text>
-              <text data-piece="NY emblem" x="87.5" y="124" font-family="Manrope" font-weight="800" font-size="5.5" letter-spacing="1" fill="var(--maroon)" text-anchor="middle">SPECIAL EVENT</text>
-              <text data-piece="New York POP-UP gradient" x="87.5" y="146" font-family="New Spirit" font-weight="600" font-size="15" fill="var(--green)" text-anchor="middle">New York</text>
+              <circle data-piece="NY emblem" data-pid="nye" cx="87.5" cy="104" r="10" fill="none" stroke="var(--maroon)" stroke-width="1" />
+              <text data-piece="NY emblem" data-pid="nye" x="87.5" y="108" font-family="New Spirit" font-weight="700" font-size="10" fill="var(--maroon)" text-anchor="middle">NY</text>
+              <text data-piece="NY emblem" data-pid="nye" x="87.5" y="124" font-family="Manrope" font-weight="800" font-size="5.5" letter-spacing="1" fill="var(--maroon)" text-anchor="middle">SPECIAL EVENT</text>
+              <text data-piece="New York POP-UP gradient" data-pid="nyg" x="87.5" y="146" font-family="New Spirit" font-weight="600" font-size="15" fill="var(--green)" text-anchor="middle">New York</text>
               <!-- Stroke-only echo behind, gradient fill in front -->
-              <text data-piece="New York POP-UP gradient" x="89" y="182" font-family="New Spirit" font-weight="700" font-size="36" fill="none" stroke="var(--maroon)" stroke-width=".8" text-anchor="middle" textLength="106" lengthAdjust="spacingAndGlyphs">POP-UP</text>
-              <text data-piece="New York POP-UP gradient" x="87.5" y="180" font-family="New Spirit" font-weight="700" font-size="36" fill="url(#b5-grad)" stroke="var(--maroon)" stroke-width=".5" text-anchor="middle" textLength="106" lengthAdjust="spacingAndGlyphs">POP-UP</text>
-              <g data-piece="Mama head" clip-path="url(#b5-capsule)">
+              <text data-piece="New York POP-UP gradient" data-pid="nyg" x="89" y="182" font-family="New Spirit" font-weight="700" font-size="36" fill="none" stroke="var(--maroon)" stroke-width=".8" text-anchor="middle" textLength="106" lengthAdjust="spacingAndGlyphs">POP-UP</text>
+              <text data-piece="New York POP-UP gradient" data-pid="nyg" x="87.5" y="180" font-family="New Spirit" font-weight="700" font-size="36" fill="url(#b5-grad)" stroke="var(--maroon)" stroke-width=".5" text-anchor="middle" textLength="106" lengthAdjust="spacingAndGlyphs">POP-UP</text>
+              <g data-piece="Mama head" data-pid="mh" clip-path="url(#b5-capsule)">
                 <use href="#mama" x="49.5" y="190" width="76" height="95"
                   style="--hair: var(--green); --body: var(--maroon); --skin: #d9853b; --line: var(--green); --lips: var(--maroon); --hoop: var(--yellow)" />
               </g>
-                            <text data-piece="EST. 2019" x="87.5" y="293" font-family="New Spirit" font-weight="600" font-size="8" letter-spacing=".5" fill="var(--maroon)" text-anchor="middle">EST. 2019</text>
-              <use data-piece="Maroon edge" href="#ribbon" fill="none" stroke="var(--maroon)" stroke-width="6" />
+                            <text data-piece="EST. 2019" data-pid="est" x="87.5" y="293" font-family="New Spirit" font-weight="600" font-size="8" letter-spacing=".5" fill="var(--maroon)" text-anchor="middle">EST. 2019</text>
+              <use data-piece="Maroon edge" data-pid="me5" href="#ribbon" fill="none" stroke="var(--maroon)" stroke-width="6" />
             </g>
           </svg>
         <svg data-banner="06 Grand Label" viewBox="0 0 175 441">
@@ -434,28 +472,28 @@
               <path id="b6-top" d="M41.5 168A46 112 0 0 1 133.5 168" />
               <path id="b6-bottom" d="M34.5 168A53 120 0 0 0 140.5 168" />
             </defs>
-            <use data-piece="Checker background" href="#ribbon" fill="url(#b6-check)" />
+            <use data-piece="Checker background" data-pid="kbg" href="#ribbon" fill="url(#b6-check)" />
             <g clip-path="url(#ribbon-clip)">
-              <ellipse data-piece="Oval label" cx="87.5" cy="168" rx="62" ry="131" fill="none" stroke="var(--cream)" stroke-width="7" stroke-dasharray="0 6.5" stroke-linecap="round" />
-              <ellipse data-piece="Oval label" cx="87.5" cy="168" rx="61" ry="130" fill="var(--cream)" />
-              <ellipse data-piece="Oval label" cx="87.5" cy="168" rx="56" ry="124" fill="var(--yellow)" stroke="var(--maroon)" stroke-width="1" />
-              <ellipse data-piece="Oval label" cx="87.5" cy="168" rx="44" ry="108" fill="var(--cream)" stroke="var(--maroon)" stroke-width="1" />
-              <text data-piece="Curved type" font-family="New Spirit" font-weight="700" font-size="10" letter-spacing="3" fill="var(--maroon)">
+              <ellipse data-piece="Oval label" data-pid="ov" cx="87.5" cy="168" rx="62" ry="131" fill="none" stroke="var(--cream)" stroke-width="7" stroke-dasharray="0 6.5" stroke-linecap="round" />
+              <ellipse data-piece="Oval label" data-pid="ov" cx="87.5" cy="168" rx="61" ry="130" fill="var(--cream)" />
+              <ellipse data-piece="Oval label" data-pid="ov" cx="87.5" cy="168" rx="56" ry="124" fill="var(--yellow)" stroke="var(--maroon)" stroke-width="1" />
+              <ellipse data-piece="Oval label" data-pid="ov" cx="87.5" cy="168" rx="44" ry="108" fill="var(--cream)" stroke="var(--maroon)" stroke-width="1" />
+              <text data-piece="Curved type" data-pid="ct" font-family="New Spirit" font-weight="700" font-size="10" letter-spacing="3" fill="var(--maroon)">
                 <textPath href="#b6-top" startOffset="50%" text-anchor="middle">NEW YORK POP-UP</textPath>
               </text>
-              <text data-piece="Curved type" font-family="New Spirit" font-weight="700" font-size="9" letter-spacing="1.5" fill="var(--green)">
+              <text data-piece="Curved type" data-pid="ct" font-family="New Spirit" font-weight="700" font-size="9" letter-spacing="1.5" fill="var(--green)">
                 <textPath href="#b6-bottom" startOffset="50%" text-anchor="middle">EST · 2019</textPath>
               </text>
-              <g data-piece="Mama head + halftone" clip-path="url(#b6-inner)">
+              <g data-piece="Mama head + halftone" data-pid="mhh" clip-path="url(#b6-inner)">
                 <rect x="30" y="140" width="115" height="140" fill="url(#b6-dots)" mask="url(#b6-mask)" opacity=".7" />
                 <use href="#mama" x="45.5" y="172" width="84" height="105"
                   style="--hair: var(--green); --body: var(--maroon); --skin: #d9853b; --line: var(--green); --lips: var(--maroon); --hoop: var(--yellow)" />
               </g>
-              <text data-piece="MEJI-MEJI band" x="87.5" y="102" font-family="Manrope" font-weight="800" font-size="5.5" letter-spacing="1.5" fill="var(--green)" text-anchor="middle">SPECIAL EVENT</text>
-              <path data-piece="MEJI-MEJI band" d="M40 112H135L130 123L135 134H40L45 123Z" fill="var(--maroon)" />
-              <text data-piece="MEJI-MEJI band" x="87.5" y="127.5" font-family="New Spirit" font-weight="700" font-size="12" letter-spacing=".5" fill="var(--cream)" text-anchor="middle">MEJI-MEJI</text>
-              <use data-piece="Triangle border" href="#ribbon" fill="none" stroke="url(#b6-tri)" stroke-width="16" />
-              <use data-piece="Triangle border" href="#ribbon" fill="none" stroke="var(--green)" stroke-width="2.5" />
+              <text data-piece="MEJI-MEJI band" data-pid="bnd" x="87.5" y="102" font-family="Manrope" font-weight="800" font-size="5.5" letter-spacing="1.5" fill="var(--green)" text-anchor="middle">SPECIAL EVENT</text>
+              <path data-piece="MEJI-MEJI band" data-pid="bnd" d="M40 112H135L130 123L135 134H40L45 123Z" fill="var(--maroon)" />
+              <text data-piece="MEJI-MEJI band" data-pid="bnd" x="87.5" y="127.5" font-family="New Spirit" font-weight="700" font-size="12" letter-spacing=".5" fill="var(--cream)" text-anchor="middle">MEJI-MEJI</text>
+              <use data-piece="Triangle border" data-pid="tri" href="#ribbon" fill="none" stroke="url(#b6-tri)" stroke-width="16" />
+              <use data-piece="Triangle border" data-pid="tri" href="#ribbon" fill="none" stroke="var(--green)" stroke-width="2.5" />
             </g>
           </svg>
         <svg data-banner="07 Grand Label II" viewBox="0 0 175 441">
@@ -480,30 +518,30 @@
               <path id="b7-top" d="M41.5 168A46 112 0 0 1 133.5 168" />
               <path id="b7-bottom" d="M34.5 168A53 120 0 0 0 140.5 168" />
             </defs>
-            <use data-piece="Harlequin background" href="#ribbon" fill="url(#b7-harl)" />
+            <use data-piece="Harlequin background" data-pid="hbg" href="#ribbon" fill="url(#b7-harl)" />
             <g clip-path="url(#ribbon-clip)">
-              <ellipse data-piece="Oval label" cx="87.5" cy="168" rx="62" ry="131" fill="none" stroke="var(--cream)" stroke-width="7" stroke-dasharray="0 6.5" stroke-linecap="round" />
-              <ellipse data-piece="Oval label" cx="87.5" cy="168" rx="61" ry="130" fill="var(--cream)" />
-              <ellipse data-piece="Oval label" cx="87.5" cy="168" rx="56" ry="124" fill="var(--yellow)" stroke="var(--maroon)" stroke-width="1" />
-              <ellipse data-piece="Oval label" cx="87.5" cy="168" rx="44" ry="108" fill="var(--cream)" stroke="var(--maroon)" stroke-width="1" />
-              <text data-piece="Curved type" font-family="New Spirit" font-weight="700" font-size="10" letter-spacing="3" fill="var(--maroon)">
+              <ellipse data-piece="Oval label" data-pid="ov2" cx="87.5" cy="168" rx="62" ry="131" fill="none" stroke="var(--cream)" stroke-width="7" stroke-dasharray="0 6.5" stroke-linecap="round" />
+              <ellipse data-piece="Oval label" data-pid="ov2" cx="87.5" cy="168" rx="61" ry="130" fill="var(--cream)" />
+              <ellipse data-piece="Oval label" data-pid="ov2" cx="87.5" cy="168" rx="56" ry="124" fill="var(--yellow)" stroke="var(--maroon)" stroke-width="1" />
+              <ellipse data-piece="Oval label" data-pid="ov2" cx="87.5" cy="168" rx="44" ry="108" fill="var(--cream)" stroke="var(--maroon)" stroke-width="1" />
+              <text data-piece="Curved type" data-pid="ct2" font-family="New Spirit" font-weight="700" font-size="10" letter-spacing="3" fill="var(--maroon)">
                 <textPath href="#b7-top" startOffset="50%" text-anchor="middle">NEW YORK POP-UP</textPath>
               </text>
-              <text data-piece="Curved type" font-family="New Spirit" font-weight="700" font-size="9" letter-spacing="1.5" fill="var(--green)">
+              <text data-piece="Curved type" data-pid="ct2" font-family="New Spirit" font-weight="700" font-size="9" letter-spacing="1.5" fill="var(--green)">
                 <textPath href="#b7-bottom" startOffset="50%" text-anchor="middle">EST · 2019</textPath>
               </text>
-              <g data-piece="Mama head + halftone" clip-path="url(#b7-inner)">
+              <g data-piece="Mama head + halftone" data-pid="mh2" clip-path="url(#b7-inner)">
                 <rect x="30" y="140" width="115" height="140" fill="url(#b7-dots)" mask="url(#b7-mask)" opacity=".7" />
                 <use href="#mama" x="45.5" y="172" width="84" height="105"
                   style="--hair: var(--green); --body: var(--maroon); --skin: #d9853b; --line: var(--green); --lips: var(--maroon); --hoop: var(--yellow)" />
               </g>
-              <text data-piece="MEJI-MEJI band gradient" x="87.5" y="102" font-family="Manrope" font-weight="800" font-size="5.5" letter-spacing="1.5" fill="var(--green)" text-anchor="middle">SPECIAL EVENT</text>
-                            <path data-piece="MEJI-MEJI band gradient" d="M40 112H135L130 123L135 134H40L45 123Z" fill="var(--maroon)" />
-              <text data-piece="MEJI-MEJI band gradient" x="88.3" y="128.6" font-family="New Spirit" font-weight="700" font-size="13" fill="none" stroke="var(--yellow)" stroke-width=".5" text-anchor="middle" textLength="70" lengthAdjust="spacingAndGlyphs">MEJI-MEJI</text>
-              <text data-piece="MEJI-MEJI band gradient" x="87.5" y="127.8" font-family="New Spirit" font-weight="700" font-size="13" fill="url(#b7-grad)" text-anchor="middle" textLength="70" lengthAdjust="spacingAndGlyphs">MEJI-MEJI</text>
-              <use data-piece="Checker border" href="#ribbon" fill="none" stroke="var(--green)" stroke-width="16" />
-              <use data-piece="Checker border" href="#ribbon" fill="none" stroke="var(--yellow)" stroke-width="16" stroke-dasharray="8 8" />
-              <use data-piece="Checker border" href="#ribbon" fill="none" stroke="var(--green)" stroke-width="2.5" />
+              <text data-piece="MEJI-MEJI band gradient" data-pid="bng" x="87.5" y="102" font-family="Manrope" font-weight="800" font-size="5.5" letter-spacing="1.5" fill="var(--green)" text-anchor="middle">SPECIAL EVENT</text>
+                            <path data-piece="MEJI-MEJI band gradient" data-pid="bng" d="M40 112H135L130 123L135 134H40L45 123Z" fill="var(--maroon)" />
+              <text data-piece="MEJI-MEJI band gradient" data-pid="bng" x="88.3" y="128.6" font-family="New Spirit" font-weight="700" font-size="13" fill="none" stroke="var(--yellow)" stroke-width=".5" text-anchor="middle" textLength="70" lengthAdjust="spacingAndGlyphs">MEJI-MEJI</text>
+              <text data-piece="MEJI-MEJI band gradient" data-pid="bng" x="87.5" y="127.8" font-family="New Spirit" font-weight="700" font-size="13" fill="url(#b7-grad)" text-anchor="middle" textLength="70" lengthAdjust="spacingAndGlyphs">MEJI-MEJI</text>
+              <use data-piece="Checker border" data-pid="kbd" href="#ribbon" fill="none" stroke="var(--green)" stroke-width="16" />
+              <use data-piece="Checker border" data-pid="kbd" href="#ribbon" fill="none" stroke="var(--yellow)" stroke-width="16" stroke-dasharray="8 8" />
+              <use data-piece="Checker border" data-pid="kbd" href="#ribbon" fill="none" stroke="var(--green)" stroke-width="2.5" />
             </g>
           </svg>
     </div>
@@ -511,17 +549,22 @@
     <main class="merge" id="merge" aria-labelledby="merge-title">
       <div class="merge-head">
         <h1 id="merge-title">Banner builder</h1>
-        <p>Build a Meji-Meji event banner from ready-made pieces. Click a piece to drop it in its usual spot, or drag it onto the artboard. Your work saves in this browser automatically.</p>
+        <div class="mc-mbar">
+          <button type="button" class="mc-mbtn" id="mc-m-undo" aria-label="Undo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 2.5 6.5l3 3"/><path d="M2.5 6.5h7a3.5 3.5 0 0 1 0 7H7"/></svg></button>
+          <button type="button" class="mc-mbtn" id="mc-m-redo" aria-label="Redo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 3.5 3 3-3 3"/><path d="M13.5 6.5h-7a3.5 3.5 0 0 0 0 7H9"/></svg></button>
+          <button type="button" class="mc-btn mc-btn-primary mc-m-preview" id="mc-m-preview">Preview in 3D</button>
+        </div>
+        <p>Build a Meji-Meji event banner from ready-made pieces. Click a piece to drop it in its usual spot, or drag it onto the artboard. The page link updates as you build, so you can share it to show exactly this banner.</p>
       </div>
 
       <div class="merge-layout">
-        <aside class="mc-panel mc-library-panel" aria-label="Pieces">
+        <aside class="mc-panel mc-library-panel" id="mc-panel-pieces" aria-label="Pieces">
           <h3 class="mc-panel-title">Pieces</h3>
           <div id="mc-library" class="mc-library"></div>
         </aside>
 
         <div class="mc-main">
-          <div class="mc-toolbar" role="toolbar" aria-label="Canvas options">
+          <div class="mc-toolbar" id="mc-panel-canvas" role="toolbar" aria-label="Canvas options">
             <div class="mc-toolbar-group">
               <label class="mc-check"><input type="checkbox" id="mc-opt-grid" /> Grid</label>
               <label class="mc-check"><input type="checkbox" id="mc-opt-snapgrid" /> Snap to grid</label>
@@ -568,7 +611,7 @@
           <p class="mc-hint">Drag to move · corner handle scales · round handle rotates (snaps to 15°, <kbd>Shift</kbd> for 45°) · <kbd>,</kbd> <kbd>.</kbd> rotate · hold <kbd>Alt</kbd> to skip snapping · arrows nudge (<kbd>Shift</kbd> for a grid step) · <kbd>Ctrl/⌘ D</kbd> duplicates · <kbd>[</kbd> <kbd>]</kbd> reorder · <kbd>Delete</kbd> removes</p>
         </div>
 
-        <aside class="mc-panel mc-side" aria-label="Layers and properties">
+        <aside class="mc-panel mc-side" id="mc-panel-layers" aria-label="Layers and properties">
           <div id="mc-inspector" class="mc-inspector" hidden>
             <h3 class="mc-panel-title">Selected</h3>
             <p id="mc-in-name" class="mc-in-name"></p>
@@ -589,6 +632,13 @@
           <h3 class="mc-panel-title">Layers <span>top first</span></h3>
           <ul id="mc-layers" class="mc-layers"></ul>
         </aside>
+
+        <!-- Phones: one panel at a time in a bottom sheet; tap the open tab again to hide it -->
+        <nav class="mc-tabs" aria-label="Builder panels">
+          <button type="button" class="mc-tab" data-tab="pieces" aria-controls="mc-panel-pieces"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg><span>Pieces</span></button>
+          <button type="button" class="mc-tab" data-tab="layers" aria-controls="mc-panel-layers"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 3 7 3.5-7 3.5-7-3.5z"/><path d="m3 10 7 3.5 7-3.5"/><path d="m3 13.5 7 3.5 7-3.5"/></svg><span>Layers <b id="mc-tab-count"></b></span></button>
+          <button type="button" class="mc-tab" data-tab="canvas" aria-controls="mc-panel-canvas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.8"/><circle cx="13" cy="10" r="1.8"/><circle cx="7" cy="15" r="1.8"/></svg><span>Canvas</span></button>
+        </nav>
       </div>
     </main>
 
@@ -911,7 +961,6 @@
         const SNAP = 4; // centre/outline snap threshold, artboard units
         // Ribbon outline (#ribbon: M12 6H163V425L87.5 326L12 425Z)
         const OUTLINE = { left: 12, right: 163, top: 6, notch: 326, bottom: 425 };
-        const STORE = "meji-merge-canvas-v1";
 
         const $ = (sel, root = document) => root.querySelector(sel);
         const el = (tag, attrs = {}, ns = NS) => {
@@ -927,9 +976,20 @@
 
         const root = $("#merge");
         const svg = $("#mc-svg");
+        const mobile = { undo: $("#mc-m-undo"), redo: $("#mc-m-redo"), preview: $("#mc-m-preview"), count: $("#mc-tab-count") };
         const layers = {
           grid: $("#mc-grid"), content: $("#mc-content"), guides: $("#mc-guides"), sel: $("#mc-sel"),
         };
+        // Phone layout: bottom-sheet tabs. Tapping the open tab again hides the sheet.
+        const tabs = [...document.querySelectorAll(".mc-tab")];
+        function setTab(tab) {
+          if (root.dataset.tab === tab && root.dataset.sheet === "open") root.dataset.sheet = "closed";
+          else { root.dataset.tab = tab; root.dataset.sheet = "open"; }
+          tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === root.dataset.tab && root.dataset.sheet === "open")));
+        }
+        tabs.forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+        setTab("pieces");
+
         const ui = {
           library: $("#mc-library"), layerList: $("#mc-layers"), inspector: $("#mc-inspector"),
           grid: $("#mc-opt-grid"), snapGrid: $("#mc-opt-snapgrid"), snapCenter: $("#mc-opt-snapcenter"), snapOutline: $("#mc-opt-snapoutline"),
@@ -941,13 +1001,12 @@
         // ---- Piece catalogue -------------------------------------------------
         const defs = new Map(); // key -> { key, banner, name, els, bb, cx, cy, ribbonStroke }
         const banners = [];
-        document.querySelectorAll("#mc-sources svg[data-banner]").forEach((src, i) => {
-          const bi = i + 1; // keeps piece keys identical to earlier saves
+        document.querySelectorAll("#mc-sources svg[data-banner]").forEach((src) => {
           const title = src.dataset.banner;
           const group = { title, keys: [] };
           src.querySelectorAll("[data-piece]").forEach((node) => {
             const name = node.dataset.piece;
-            const key = `${bi}|${name}`;
+            const key = node.dataset.pid; // permanent short code, used in share links
             if (!defs.has(key)) {
               defs.set(key, { key, banner: title, name, els: [] });
               group.keys.push(key);
@@ -984,6 +1043,7 @@
           d.els.forEach((n) => {
             const c = n.cloneNode(true);
             c.removeAttribute("data-piece");
+            c.removeAttribute("data-pid");
             g.appendChild(c);
           });
           return g;
@@ -999,57 +1059,71 @@
         let history = [];
         let future = [];
 
-        // ---- Persistence -------------------------------------------------------
-        // The layout, selection and undo/redo history live in localStorage, so a
-        // refresh picks up exactly where you left off.
-        const RENAMED = { "1|Maroon edge": "1|Maroon edge · thin" }; // piece keys renamed since first saves
-        const cleanState = (st) => {
-          const items = (st.items || [])
-            .map((i) => ({ r: 0, ...i, key: RENAMED[i.key] || i.key }))
-            .filter((i) => defs.has(i.key));
-          return { ...state, ...st, items };
-        };
-        const cleanJSON = (json) => { try { return JSON.stringify(cleanState(JSON.parse(json))); } catch { return null; } };
-
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORE) || "null");
-          if (saved && saved.state) {
-            state = cleanState(saved.state);
-            history = (saved.history || []).map(cleanJSON).filter(Boolean);
-            future = (saved.future || []).map(cleanJSON).filter(Boolean);
-            selected = saved.selected ?? null;
-          } else if (saved && Array.isArray(saved.items)) {
-            state = cleanState(saved); // first version stored the layout only
+        // ---- Share link (the URL is the build) --------------------------------
+        // ?b=<pieces, bottom layer first>, each piece "code[_x[_y[_scale%[_rotation]]]]",
+        // "~" in front = hidden. Trailing defaults are dropped, e.g.
+        //   ?b=hbg,ov2_0_10,~ct2,bng_0_0_120_15,kbd
+        // Unknown codes (pieces deleted since the link was made) are skipped.
+        // Extras: clip=0 (ribbon clip off); view=3d&light=<preset>&wind=<0-100> (3D preview).
+        const urlView = { view: null, light: null, wind: null }; // kept up to date by the 3D preview
+        const fmt = (v) => String(Math.round(v * 10) / 10 || 0);
+        function encodeItems() {
+          return state.items.map((it) => {
+            const nums = [fmt(it.x), fmt(it.y), String(Math.round(it.s * 100)), fmt(it.r || 0)];
+            const dflt = ["0", "0", "100", "0"];
+            while (nums.length && nums[nums.length - 1] === dflt[nums.length - 1]) nums.pop();
+            return (it.hidden ? "~" : "") + [it.key, ...nums].join("_");
+          }).join(",");
+        }
+        function shareQuery() {
+          const parts = [`b=${encodeItems()}`];
+          if (!state.clip) parts.push("clip=0");
+          if (urlView.view === "3d") {
+            parts.push("view=3d");
+            if (urlView.light) parts.push(`light=${urlView.light}`);
+            if (urlView.wind != null) parts.push(`wind=${urlView.wind}`);
           }
-        } catch {}
-        // First visit (nothing saved yet): start from banner 07, minus the mama head + halftone
-        let hadSave = false;
-        try { hadSave = localStorage.getItem(STORE) !== null; } catch {}
-        if (!hadSave) {
-          const preset = banners.find((b) => b.title.startsWith("07"));
-          if (preset) {
-            state.items = preset.keys
-              .filter((key) => !/mama head/i.test(defs.get(key).name))
-              .map((key, i) => ({ id: i + 1, key, x: 0, y: 0, s: 1, r: 0, hidden: false }));
+          return "?" + parts.join("&");
+        }
+        const shareLabel = $("#mc-saved");
+        function persist() {
+          const q = shareQuery();
+          if (q !== location.search) {
+            window.history.replaceState(null, "", location.pathname + q + location.hash);
+            shareLabel.textContent = "Link updated";
           }
         }
-        if (!state.items.some((i) => i.id === selected)) selected = null;
-        nextId = [state, ...history.map((j) => JSON.parse(j))]
-          .reduce((m, st) => Math.max(m, ...st.items.map((i) => i.id)), 0) + 1;
+        // The 3D preview reports its view here so the link opens straight into it
+        window.mejiSetView = (v) => {
+          Object.assign(urlView, v || { view: null, light: null, wind: null });
+          persist();
+        };
+
+        const q = new URLSearchParams(location.search);
+        const num = (v, d) => { const n = parseFloat(v); return Number.isFinite(n) ? n : d; };
+        if (q.has("b")) {
+          for (const tok of (q.get("b") || "").split(",")) {
+            if (!tok) continue;
+            const hidden = tok.startsWith("~");
+            const [code, x, y, sc, r] = (hidden ? tok.slice(1) : tok).split("_");
+            if (!defs.has(code)) continue; // piece no longer exists: leave it out
+            state.items.push({
+              id: state.items.length + 1, key: code, hidden,
+              x: num(x, 0), y: num(y, 0), r: num(r, 0),
+              s: Math.max(0.1, Math.min(6, num(sc, 100) / 100)),
+            });
+          }
+          state.clip = q.get("clip") !== "0";
+        } else {
+          // No build in the link: start with the harlequin background and the checker border on top
+          state.items = ["hbg", "kbd"]
+            .filter((key) => defs.has(key))
+            .map((key, i) => ({ id: i + 1, key, x: 0, y: 0, s: 1, r: 0, hidden: false }));
+        }
+        const openPreviewOnLoad = q.get("view") === "3d";
+        nextId = state.items.length + 1;
 
         const snapshot = () => JSON.stringify(state);
-        const savedLabel = $("#mc-saved");
-        function persist() {
-          try {
-            localStorage.setItem(STORE, JSON.stringify({ state, selected, history: history.slice(-60), future: future.slice(-60) }));
-            const t = new Date();
-            savedLabel.textContent = `Saved · ${t.getHours()}:${String(t.getMinutes()).padStart(2, "0")}`;
-            savedLabel.classList.remove("is-error");
-          } catch {
-            savedLabel.textContent = "Can't save in this browser";
-            savedLabel.classList.add("is-error");
-          }
-        }
         function commit() {
           history.push(snapshot());
           if (history.length > 100) history.shift();
@@ -1074,9 +1148,7 @@
           history.push(s);
           restore(s);
         }
-        if (!history.length || history[history.length - 1] !== snapshot()) history.push(snapshot());
-        // Catch anything mid-flight (e.g. the tab closes during a drag)
-        addEventListener("pagehide", persist);
+        history.push(snapshot());
 
         const itemById = (id) => state.items.find((i) => i.id === id);
         // Axis-aligned box on the artboard (after scale + rotation); `ow`/`oh` are the unrotated size
@@ -1188,8 +1260,10 @@
         }
 
         function syncButtons() {
-          ui.undo.disabled = history.length < 2;
-          ui.redo.disabled = !future.length;
+          ui.undo.disabled = mobile.undo.disabled = history.length < 2;
+          ui.redo.disabled = mobile.redo.disabled = !future.length;
+          mobile.preview.disabled = !state.items.length;
+          mobile.count.textContent = state.items.length || "";
           ui.clear.disabled = ui.download.disabled = ui.preview.disabled = !state.items.length;
         }
 
@@ -1518,16 +1592,6 @@
         function renderLibrary() {
           ui.library.replaceChildren();
 
-          // Quick start: load a whole banner
-          const starters = h("div", { class: "mc-starters" });
-          banners.forEach((b) => {
-            const btn = h("button", { type: "button", class: "mc-chip", title: `Add every piece from ${b.title}` }, bannerNo(b.title));
-            btn.addEventListener("click", () => b.keys.forEach((k) => addPiece(k)));
-            starters.append(btn);
-          });
-          ui.library.append(h("section", { class: "mc-group" },
-            h("div", { class: "mc-group-head" }, h("h3", {}, "Start from a banner")), starters));
-
           const groups = new Map(TYPES.map(([t]) => [t, new Map()]));
           defs.forEach((d) => {
             const bucket = groups.get(typeOf(d.name));
@@ -1553,6 +1617,9 @@
         bindToggle(ui.clip, "clip");
         ui.gridSize.addEventListener("change", () => { state.gridSize = +ui.gridSize.value; commit(); renderAll(); });
         ui.undo.addEventListener("click", undo);
+        mobile.undo.addEventListener("click", undo);
+        mobile.redo.addEventListener("click", redo);
+        mobile.preview.addEventListener("click", () => ui.preview.click());
         ui.redo.addEventListener("click", redo);
         ui.clear.addEventListener("click", () => {
           if (!confirm("Remove every piece from the canvas?")) return;
@@ -1641,7 +1708,9 @@
 
         renderLibrary();
         renderAll();
-        savedLabel.textContent = hadSave && state.items.length ? "Restored from last session" : "Saves automatically";
+        if (openPreviewOnLoad && state.items.length) ui.preview.click();
+        else persist();
+        shareLabel.textContent = "The link updates as you build";
         // Handle size depends on on-screen scale
         new ResizeObserver(renderSelection).observe(svg);
       });
@@ -1725,9 +1794,12 @@
       class ClothPreview {
         constructor(svgText) {
           this.svgText = svgText;
-          this.preset = localStorageGet("meji-preview-light") || "studio";
-          this.wind = localStorageGet("meji-preview-wind") !== "off";
-          this.windStrength = +(localStorageGet("meji-preview-windstrength") || 0.5);
+          // Lighting and wind come from the page link (?light=…&wind=0-100), if it has them
+          const q = new URLSearchParams(location.search);
+          const w = q.get("wind");
+          this.preset = q.get("light") in PRESETS ? q.get("light") : "studio";
+          this.wind = w !== "0";
+          this.windStrength = w && w !== "0" ? Math.max(0.05, Math.min(1, +w / 100 || 0.5)) : 0.5;
           this.grabbed = -1;
           this.time = 0;
         }
@@ -1746,6 +1818,7 @@
           this.setupCloth();
           this.applyPreset(this.preset);
           this.bindInput();
+          this.syncLink();
           this.status.hidden = true;
           this.last = performance.now();
           this.loop = this.loop.bind(this);
@@ -1791,11 +1864,11 @@
           wind.addEventListener("change", () => {
             this.wind = wind.checked;
             range.disabled = !this.wind;
-            localStorageSet("meji-preview-wind", this.wind ? "on" : "off");
+            this.syncLink();
           });
           range.addEventListener("input", () => {
             this.windStrength = +range.value;
-            localStorageSet("meji-preview-windstrength", range.value);
+            this.syncLink();
           });
           o.querySelector(".pv-reset").addEventListener("click", () => this.resetCloth());
           o.querySelector(".pv-close").addEventListener("click", () => this.close());
@@ -1871,10 +1944,19 @@
           this.ro.observe(this.stage);
         }
 
+        // Keep the page link pointing at this preview (with its lighting/wind), so copying it
+        // or refreshing opens straight back into the 3D view
+        syncLink() {
+          window.mejiSetView?.({
+            view: "3d", light: this.preset,
+            wind: this.wind ? Math.round(this.windStrength * 100) : 0,
+          });
+        }
+
         applyPreset(name) {
           const p = PRESETS[name] || PRESETS.studio;
           this.preset = name in PRESETS ? name : "studio";
-          localStorageSet("meji-preview-light", this.preset);
+          this.syncLink();
           this.root.querySelectorAll(".pv-seg").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === this.preset)));
           this.root.dataset.preset = this.preset;
           if (!this.scene) return;
@@ -2336,11 +2418,10 @@
           document.body.classList.remove("pv-open");
           setTimeout(() => this.returnFocus?.focus?.(), 0);
           preview = window.__bannerPreview = null;
+          window.mejiSetView?.(null); // back to a plain builder link
         }
       }
 
-      function localStorageGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
-      function localStorageSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
     </script>
   </body>
 </html>
