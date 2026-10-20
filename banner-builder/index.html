@@ -52,20 +52,27 @@
       .mc-group + .mc-group { margin-top: 16px; padding-top: 16px; border-top: 1px solid #eff0ef; }
       .mc-group-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
       .mc-group-head h3 { font: 700 12px "Manrope", sans-serif; margin: 0; }
-      .mc-textctl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
-      .mc-textctl label { display: grid; gap: 4px; font: 600 11px "Manrope", sans-serif; color: rgba(50, 64, 56, .7); }
+      /* Text toolbar: sits on top of the canvas whenever a text piece is selected */
+      .mc-textctl {
+        flex: none; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; padding: 8px 10px;
+        background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(50, 64, 56, .08);
+      }
+      .mc-textctl[hidden] { display: none; }
+      .mc-textctl label { display: grid; gap: 3px; font: 600 11px "Manrope", sans-serif; color: rgba(50, 64, 56, .7); }
+      .mc-textctl label:has(input[type="number"]) { width: 64px; }
       .mc-textctl input[type="text"], .mc-textctl input[type="number"], .mc-textctl select {
         width: 100%; min-width: 0; font: 600 12.5px "Manrope", sans-serif; color: var(--green);
         border: 1px solid #dee0df; border-radius: 8px; padding: 6px 8px; background: #fff;
       }
-      .mc-tx-wide { grid-column: 1 / -1; }
+      .mc-tx-wide { flex: 1 1 160px; min-width: 0; }
+      .mc-tx-colors.mc-tx-wide { flex: 0 1 auto; align-self: center; }
       .mc-tx-curve { display: flex; align-items: center; gap: 8px; }
       .mc-tx-curve input { flex: 1; accent-color: var(--green); }
       .mc-tx-curve output { min-width: 3ch; text-align: right; font: 600 12px "Manrope", sans-serif; color: var(--green); }
       .mc-tx-colors { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 600 11px "Manrope", sans-serif; color: rgba(50, 64, 56, .7); }
       .mc-tx-colors > span { margin-right: 4px; }
       .mc-swatch {
-        width: 24px; height: 24px; border-radius: 999px; border: 0; padding: 0; cursor: pointer; background: var(--sw);
+        flex: none; width: 24px; height: 24px; border-radius: 999px; border: 0; padding: 0; cursor: pointer; background: var(--sw);
         box-shadow: 0 0 0 1px rgba(50, 64, 56, .25) inset;
       }
       .mc-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--green); }
@@ -129,8 +136,8 @@
       .mc-btn-primary:hover:not(:disabled) { background: #26322b; border-color: #26322b; }
       .mc-btn-danger { color: #cc2f26; }
 
-      .mc-canvas { position: relative; background: #f1eee6; border-radius: 20px; padding: 16px; display: grid; place-items: center; }
-      #mc-svg { display: block; height: min(78vh, 760px); max-width: 100%; touch-action: none; outline: none; overflow: visible; }
+      .mc-canvas { position: relative; background: #f1eee6; border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+      #mc-svg { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; touch-action: none; outline: none; overflow: visible; }
       #mc-svg:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 4px; }
       .mc-artboard { fill: #fff; }
       .mc-artboard-edge { fill: none; stroke: rgba(50, 64, 56, .35); stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; pointer-events: none; }
@@ -177,7 +184,6 @@
         .merge-layout { grid-template-columns: 1fr; }
         .mc-library-panel, .mc-side { position: static; max-height: none; }
         .mc-pieces { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
-        #mc-svg { height: min(70vh, 640px); }
       }
       @media (max-width: 600px) { .merge { padding: 24px 16px 64px; } .merge-head h1 { font-size: 28px; } }
 
@@ -233,36 +239,38 @@
         .pv-hint { white-space: normal; text-align: center; border-radius: 12px; }
       }
 
-      /* ---- Tablet: banner and "Preview in 3D" first, panels below ---- */
-      @media (min-width: 761px) and (max-width: 1000px) {
-        .mc-main { order: -1; display: flex; flex-direction: column; }
-        .mc-canvas { order: 1; }
-        .mc-preview-row { order: 2; }
-        .mc-toolbar { order: 3; margin: 12px 0 0; }
-        .mc-hint { order: 4; }
+      /* ---- Phones and tablets: app layout. Top bar, canvas fills the screen, one panel at
+         a time in a bottom sheet with tabs; nothing on the page itself scrolls ---- */
+      .mc-tabs { display: none; }
+      .mc-mbar { display: flex; align-items: center; gap: 4px; }
+      .mc-mbtn {
+        width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 999px;
+        background: #fff; color: var(--green); cursor: pointer;
       }
-      /* ---- Phone: app layout. Fixed top bar, canvas fills the screen, one panel at a
-         time in a bottom sheet with tabs; nothing on the page itself scrolls ---- */
-      .mc-mbar, .mc-tabs { display: none; }
-      @media (max-width: 760px) {
+      .mc-mbtn:hover:not(:disabled) { background: #f1eee6; }
+      .mc-mbtn:disabled { opacity: .35; cursor: default; }
+      .mc-mbtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .mc-m-preview { padding: 10px 14px; font-size: 13px; margin-left: 4px; }
+      .mc-mbtn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      @media (max-width: 1000px) {
         body { overflow: hidden; }
         .merge { height: 100vh; height: 100dvh; max-width: none; padding: 0; display: flex; flex-direction: column; }
         .merge-head { display: flex; align-items: center; gap: 8px; margin: 0; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; }
         .merge-head h1 { flex: 1; min-width: 0; margin: 0; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .merge-head p { display: none; }
-        .mc-mbar { display: flex; align-items: center; gap: 4px; }
-        .mc-mbtn {
-          width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 999px;
-          background: #fff; color: var(--green); cursor: pointer;
-        }
-        .mc-mbtn:disabled { opacity: .35; }
-        .mc-mbtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-        .mc-m-preview { padding: 10px 14px; font-size: 13px; margin-left: 4px; }
 
         .merge-layout { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
         .mc-main { display: contents; }
-        .mc-canvas { order: 0; flex: 1; min-height: 0; margin: 0 12px; padding: 8px; border-radius: 18px; display: flex; align-items: center; justify-content: center; }
-        #mc-svg { height: 100%; width: auto; max-width: 100%; }
+        .mc-canvas { order: 0; flex: 1; min-height: 0; margin: 0 12px; padding: 8px; border-radius: 18px; }
+        /* text toolbar on touch screens: one row that scrolls sideways, labels hidden */
+        .mc-textctl { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 8px; gap: 8px; align-items: center; }
+        .mc-textctl::-webkit-scrollbar { display: none; }
+        .mc-textctl label { display: block; font-size: 0; flex: none; }
+        .mc-textctl label.mc-tx-wide:first-child { width: 150px; }
+        .mc-textctl .mc-tx-curve { width: 130px; }
+        .mc-textctl label:has(input[type="number"]) { width: 54px; }
+        .mc-tx-colors { flex: none; flex-wrap: nowrap; }
+        .mc-tx-colors > span { display: none; }
         .mc-preview-row, .mc-hint { display: none; }
 
         /* bottom sheet: only the active tab's panel is shown */
@@ -298,6 +306,32 @@
         .mc-tab[aria-selected="true"] { color: var(--green); background: rgba(50, 64, 56, .07); }
         .mc-tab b { font-weight: 700; }
         .mc-mbtn:focus-visible, .mc-tab:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      }
+
+      /* ---- Desktop: Figma-style workspace. Top bar, pieces docked left, canvas in the
+         middle filling the window, properties + layers docked right. Only the side
+         panels scroll, each on its own. ---- */
+      @media (min-width: 1001px) {
+        body { overflow: hidden; }
+        .merge { height: 100vh; height: 100dvh; max-width: none; padding: 0; display: flex; flex-direction: column; }
+        .merge-head { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 16px; background: #fff; border-bottom: 1px solid #eff0ef; }
+        .merge-head h1 { flex: 1; min-width: 0; margin: 0; font-size: 20px; }
+        .merge-head p { display: none; }
+        .mc-mbtn { background: transparent; }
+        .merge-layout { flex: 1; min-height: 0; grid-template-columns: 280px minmax(0, 1fr) 300px; gap: 0; align-items: stretch; }
+        .mc-library-panel, .mc-side {
+          position: static; max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+          border-radius: 0; padding: 16px;
+        }
+        .mc-library-panel { border-right: 1px solid #eff0ef; }
+        .mc-side { border-left: 1px solid #eff0ef; }
+        .mc-main { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+        .mc-toolbar { margin: 0; }
+        #mc-undo, #mc-redo { display: none; } /* in the top bar */
+        .mc-canvas { flex: 1; min-height: 0; }
+        .mc-preview-row { display: none; }  /* "Preview in 3D" is in the top bar */
+        .mc-hint { margin: 0 4px; font-size: 11.5px; line-height: 1.5; }
+        .mc-layers { max-height: none; }
       }
     </style>
     <script type="importmap">
@@ -631,6 +665,28 @@
           </div>
 
           <div class="mc-canvas">
+            <div id="mc-text" class="mc-textctl" role="toolbar" aria-label="Text" hidden>
+              <label class="mc-tx-wide">Text <input id="mc-tx-text" type="text" maxlength="60" autocomplete="off" /></label>
+              <label>Font
+                <select id="mc-tx-font">
+                  <option value="s">New Spirit</option>
+                  <option value="m">Manrope</option>
+                </select>
+              </label>
+              <label>Weight <select id="mc-tx-weight"></select></label>
+              <label>Size <input id="mc-tx-size" type="number" min="4" max="120" step="1" /></label>
+              <label>Spacing <input id="mc-tx-ls" type="number" min="-5" max="20" step="0.5" /></label>
+              <label class="mc-tx-wide">Curve <span class="mc-tx-curve"><input id="mc-tx-bend" type="range" min="-100" max="100" step="1" /><output id="mc-tx-bend-out"></output></span></label>
+              <div class="mc-tx-wide mc-tx-colors" role="group" aria-label="Text colour">
+                <span>Colour</span>
+                <button type="button" class="mc-swatch" data-color="#f4edd6" style="--sw:#f4edd6" aria-label="Cream"></button>
+                <button type="button" class="mc-swatch" data-color="#dcd70c" style="--sw:#dcd70c" aria-label="Yellow"></button>
+                <button type="button" class="mc-swatch" data-color="#6b202c" style="--sw:#6b202c" aria-label="Maroon"></button>
+                <button type="button" class="mc-swatch" data-color="#324038" style="--sw:#324038" aria-label="Green"></button>
+                <button type="button" class="mc-swatch" data-color="#e2892f" style="--sw:#e2892f" aria-label="Orange"></button>
+                <label class="mc-swatch mc-swatch-custom" aria-label="Custom colour"><input id="mc-tx-color" type="color" /></label>
+              </div>
+            </div>
             <svg id="mc-svg" viewBox="-24 -16 223 473" tabindex="0" role="application" aria-label="Merge canvas artboard">
               <use href="#ribbon" class="mc-artboard" />
               <g id="mc-grid"></g>
@@ -655,28 +711,6 @@
           <div id="mc-inspector" class="mc-inspector" hidden>
             <h3 class="mc-panel-title">Selected</h3>
             <p id="mc-in-name" class="mc-in-name"></p>
-            <div id="mc-text" class="mc-textctl" hidden>
-              <label class="mc-tx-wide">Text <input id="mc-tx-text" type="text" maxlength="60" autocomplete="off" /></label>
-              <label>Font
-                <select id="mc-tx-font">
-                  <option value="s">New Spirit</option>
-                  <option value="m">Manrope</option>
-                </select>
-              </label>
-              <label>Weight <select id="mc-tx-weight"></select></label>
-              <label>Size <input id="mc-tx-size" type="number" min="4" max="120" step="1" /></label>
-              <label>Spacing <input id="mc-tx-ls" type="number" min="-5" max="20" step="0.5" /></label>
-              <label class="mc-tx-wide">Curve <span class="mc-tx-curve"><input id="mc-tx-bend" type="range" min="-100" max="100" step="1" /><output id="mc-tx-bend-out"></output></span></label>
-              <div class="mc-tx-wide mc-tx-colors" role="group" aria-label="Text colour">
-                <span>Colour</span>
-                <button type="button" class="mc-swatch" data-color="#f4edd6" style="--sw:#f4edd6" aria-label="Cream"></button>
-                <button type="button" class="mc-swatch" data-color="#dcd70c" style="--sw:#dcd70c" aria-label="Yellow"></button>
-                <button type="button" class="mc-swatch" data-color="#6b202c" style="--sw:#6b202c" aria-label="Maroon"></button>
-                <button type="button" class="mc-swatch" data-color="#324038" style="--sw:#324038" aria-label="Green"></button>
-                <button type="button" class="mc-swatch" data-color="#e2892f" style="--sw:#e2892f" aria-label="Orange"></button>
-                <label class="mc-swatch mc-swatch-custom" aria-label="Custom colour"><input id="mc-tx-color" type="color" /></label>
-              </div>
-            </div>
             <div class="mc-fields">
               <label>X <input id="mc-in-x" type="number" step="1" /></label>
               <label>Y <input id="mc-in-y" type="number" step="1" /></label>
@@ -1464,13 +1498,13 @@
         function renderInspector() {
           const it = itemById(selected);
           ui.inspector.hidden = !it;
+          renderTextControls(it);
           if (!it) return;
           $("#mc-in-name", ui.inspector).textContent = defs.get(it.key).name;
           $("#mc-in-x", ui.inspector).value = +it.x.toFixed(2);
           $("#mc-in-y", ui.inspector).value = +it.y.toFixed(2);
           $("#mc-in-s", ui.inspector).value = Math.round(it.s * 100);
           $("#mc-in-r", ui.inspector).value = +(it.r || 0).toFixed(1);
-          renderTextControls(it);
         }
 
         function syncButtons() {
@@ -1603,6 +1637,7 @@
           return p.matrixTransform(svg.getScreenCTM().inverse());
         };
         let drag = null;
+        let lastTap = { id: null, t: 0 }; // for double-click / double-tap on text
 
         svg.addEventListener("pointerdown", (e) => {
           if (e.button !== 0) return;
@@ -1621,6 +1656,13 @@
             if (!g) { select(null); return; }
             const it = itemById(+g.dataset.id);
             select(it.id);
+            const now = performance.now();
+            if (defs.get(it.key)?.text && lastTap.id === it.id && now - lastTap.t < 400) {
+              lastTap = { id: null, t: 0 };
+              setTimeout(() => { tx.text.focus(); tx.text.select(); }, 0);
+              return; // a double tap edits; it doesn't start a drag
+            }
+            lastTap = { id: it.id, t: now };
             drag = { mode: "move", it, start: pt, x0: it.x, y0: it.y, moved: false };
           }
           svg.setPointerCapture(e.pointerId);
@@ -1997,7 +2039,6 @@
         function addText() {
           const def = textDef(encodeText(cleanText(TEXT_DEFAULT)));
           addPiece(def.key);
-          if (matchMedia("(max-width: 760px)").matches) setTab("layers"); // phones: show the text controls
           setTimeout(() => { tx.text.focus(); tx.text.select(); }, 0);
         }
 
