@@ -52,6 +52,32 @@
       .mc-group + .mc-group { margin-top: 16px; padding-top: 16px; border-top: 1px solid #eff0ef; }
       .mc-group-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
       .mc-group-head h3 { font: 700 12px "Manrope", sans-serif; margin: 0; }
+      .mc-textctl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+      .mc-textctl label { display: grid; gap: 4px; font: 600 11px "Manrope", sans-serif; color: rgba(50, 64, 56, .7); }
+      .mc-textctl input[type="text"], .mc-textctl input[type="number"], .mc-textctl select {
+        width: 100%; min-width: 0; font: 600 12.5px "Manrope", sans-serif; color: var(--green);
+        border: 1px solid #dee0df; border-radius: 8px; padding: 6px 8px; background: #fff;
+      }
+      .mc-tx-wide { grid-column: 1 / -1; }
+      .mc-tx-curve { display: flex; align-items: center; gap: 8px; }
+      .mc-tx-curve input { flex: 1; accent-color: var(--green); }
+      .mc-tx-curve output { min-width: 3ch; text-align: right; font: 600 12px "Manrope", sans-serif; color: var(--green); }
+      .mc-tx-colors { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 600 11px "Manrope", sans-serif; color: rgba(50, 64, 56, .7); }
+      .mc-tx-colors > span { margin-right: 4px; }
+      .mc-swatch {
+        width: 24px; height: 24px; border-radius: 999px; border: 0; padding: 0; cursor: pointer; background: var(--sw);
+        box-shadow: 0 0 0 1px rgba(50, 64, 56, .25) inset;
+      }
+      .mc-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--green); }
+      .mc-swatch-custom { position: relative; overflow: hidden; background: conic-gradient(#e2892f, #dcd70c, #4caf50, #2f6fed, #6b202c, #e2892f); }
+      .mc-swatch-custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+      .mc-swatch:focus-visible, .mc-swatch-custom:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+      .mc-addtext {
+        border: 1px solid var(--green); background: var(--green); color: #fff; border-radius: 999px; padding: 5px 12px;
+        font: 600 12px "Manrope", sans-serif; cursor: pointer;
+      }
+      .mc-addtext:hover { background: #26322b; }
+      .mc-addtext:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
       .mc-import {
         border: 1px solid #dee0df; background: #fff; color: var(--green); border-radius: 999px; padding: 5px 11px;
         font: 600 12px "Manrope", sans-serif; cursor: pointer;
@@ -629,6 +655,28 @@
           <div id="mc-inspector" class="mc-inspector" hidden>
             <h3 class="mc-panel-title">Selected</h3>
             <p id="mc-in-name" class="mc-in-name"></p>
+            <div id="mc-text" class="mc-textctl" hidden>
+              <label class="mc-tx-wide">Text <input id="mc-tx-text" type="text" maxlength="60" autocomplete="off" /></label>
+              <label>Font
+                <select id="mc-tx-font">
+                  <option value="s">New Spirit</option>
+                  <option value="m">Manrope</option>
+                </select>
+              </label>
+              <label>Weight <select id="mc-tx-weight"></select></label>
+              <label>Size <input id="mc-tx-size" type="number" min="4" max="120" step="1" /></label>
+              <label>Spacing <input id="mc-tx-ls" type="number" min="-5" max="20" step="0.5" /></label>
+              <label class="mc-tx-wide">Curve <span class="mc-tx-curve"><input id="mc-tx-bend" type="range" min="-100" max="100" step="1" /><output id="mc-tx-bend-out"></output></span></label>
+              <div class="mc-tx-wide mc-tx-colors" role="group" aria-label="Text colour">
+                <span>Colour</span>
+                <button type="button" class="mc-swatch" data-color="#f4edd6" style="--sw:#f4edd6" aria-label="Cream"></button>
+                <button type="button" class="mc-swatch" data-color="#dcd70c" style="--sw:#dcd70c" aria-label="Yellow"></button>
+                <button type="button" class="mc-swatch" data-color="#6b202c" style="--sw:#6b202c" aria-label="Maroon"></button>
+                <button type="button" class="mc-swatch" data-color="#324038" style="--sw:#324038" aria-label="Green"></button>
+                <button type="button" class="mc-swatch" data-color="#e2892f" style="--sw:#e2892f" aria-label="Orange"></button>
+                <label class="mc-swatch mc-swatch-custom" aria-label="Custom colour"><input id="mc-tx-color" type="color" /></label>
+              </div>
+            </div>
             <div class="mc-fields">
               <label>X <input id="mc-in-x" type="number" step="1" /></label>
               <label>Y <input id="mc-in-y" type="number" step="1" /></label>
@@ -943,7 +991,7 @@
           );
 
           // 6. Tidy: drop what's no longer referenced or understood by design tools
-          clone.querySelectorAll("pattern, mask, style, textPath").forEach((n) => n.remove());
+          clone.querySelectorAll("pattern, mask, style, textPath, path[id^='tp-']").forEach((n) => n.remove());
           defs.querySelectorAll("path[id]").forEach((p) => !clone.innerHTML.includes(`#${p.id}`) && p.remove());
           clone.querySelectorAll("[style]").forEach((n) => n.removeAttribute("style"));
           ["role", "aria-label", "style"].forEach((a) => clone.removeAttribute(a));
@@ -968,7 +1016,12 @@
       // Banner builder: pull tagged pieces ([data-piece]) out of the hidden banner
       // artwork, drop them on a 175×441 artboard, move/scale them with grid + centre
       // snapping, and export the result through the page's buildStandaloneSVG().
-      document.fonts.ready.then(() => {
+      // Text can use New Spirit 600/700 and Manrope 400/600/700/800: load them all before
+      // measuring anything, so text pieces are sized in the real font
+      Promise.all([
+        "600 16px 'New Spirit'", "700 16px 'New Spirit'",
+        "400 16px Manrope", "600 16px Manrope", "700 16px Manrope", "800 16px Manrope",
+      ].map((f) => document.fonts.load(f).catch(() => {}))).then(() => document.fonts.ready).then(() => {
         const NS = "http://www.w3.org/2000/svg";
         const W = 175, H = 441;
         const CX = W / 2, CY = H / 2;
@@ -1062,6 +1115,90 @@
             g.appendChild(c);
           });
           return g;
+        }
+
+        // ---- Text ------------------------------------------------------------
+        // A text piece's key is "T" + its settings as base64 (with "." for "/" and "-" for "+",
+        // so it never clashes with the link's "," "_" "~" separators). Every distinct text gets
+        // its own catalogue entry, so moving/scaling/layering/export all work unchanged.
+        //   { t: text, f: "s" (New Spirit) | "m" (Manrope), w: weight, z: size,
+        //     c: colour, b: curve -100…100, l: letter spacing }
+        const TEXT_FONTS = {
+          s: { family: "New Spirit", weights: { 600: "SemiBold", 700: "Bold" } },
+          m: { family: "Manrope", weights: { 400: "Regular", 600: "SemiBold", 700: "Bold", 800: "ExtraBold" } },
+        };
+        const TEXT_DEFAULT = { t: "YOUR TEXT", f: "s", w: 700, z: 22, c: "#f4edd6", b: 0, l: 1 };
+        const textSrc = el("svg", { "data-banner": "Text", viewBox: `0 0 ${W} ${H}` });
+        $("#mc-sources").appendChild(textSrc);
+
+        function encodeText(cfg) {
+          const bytes = new TextEncoder().encode(JSON.stringify(cfg));
+          let bin = "";
+          bytes.forEach((b) => (bin += String.fromCharCode(b)));
+          return "T" + btoa(bin).replace(/\+/g, "-").replace(/\//g, ".").replace(/=+$/, "");
+        }
+        function decodeText(code) {
+          try {
+            const b64 = code.slice(1).replace(/-/g, "+").replace(/\./g, "/");
+            const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
+            const cfg = { ...TEXT_DEFAULT, ...JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (ch) => ch.charCodeAt(0)))) };
+            return cleanText(cfg);
+          } catch { return null; }
+        }
+        function cleanText(cfg) {
+          const font = TEXT_FONTS[cfg.f] ? cfg.f : "s";
+          const weights = Object.keys(TEXT_FONTS[font].weights).map(Number);
+          return {
+            t: String(cfg.t || "").slice(0, 60) || "Text",
+            f: font,
+            w: weights.includes(+cfg.w) ? +cfg.w : weights[weights.length - 1],
+            z: Math.max(4, Math.min(120, +cfg.z || 22)),
+            c: /^#[0-9a-f]{6}$/i.test(cfg.c) ? cfg.c.toLowerCase() : "#f4edd6",
+            b: Math.max(-100, Math.min(100, Math.round(+cfg.b || 0))),
+            l: Math.max(-5, Math.min(20, +cfg.l || 0)),
+          };
+        }
+        // Build (once) the catalogue entry for a text setting; returns the def
+        function textDef(code, cfg = decodeText(code)) {
+          if (defs.has(code)) return defs.get(code);
+          if (!cfg) return null;
+          const BASE_Y = 160; // new text lands in the upper part of the banner
+          const g = el("g", { "data-piece": `“${cfg.t}”`, "data-pid": code });
+          const text = el("text", {
+            "font-family": TEXT_FONTS[cfg.f].family, "font-weight": cfg.w, "font-size": cfg.z,
+            "letter-spacing": cfg.l, fill: cfg.c, "text-anchor": "middle",
+          });
+          textSrc.appendChild(g);
+          g.appendChild(text);
+          if (!cfg.b) {
+            text.setAttribute("x", CX);
+            text.setAttribute("y", BASE_Y);
+            text.textContent = cfg.t;
+          } else {
+            // Measure the straight width, then lay it on a circular arc of that length:
+            // positive curve arches up (like a banner's top line), negative bends into a smile
+            text.textContent = cfg.t;
+            const width = Math.max(1, text.getComputedTextLength()) * 1.04;
+            const theta = (Math.abs(cfg.b) / 100) * Math.PI; // how much of a circle it wraps (≤ half)
+            const R = width / theta;
+            const sx = CX - R * Math.sin(theta / 2), ex = CX + R * Math.sin(theta / 2);
+            const dy = R - R * Math.cos(theta / 2);
+            const d = cfg.b > 0
+              ? `M${sx} ${BASE_Y + dy}A${R} ${R} 0 0 1 ${ex} ${BASE_Y + dy}`   // over the top
+              : `M${sx} ${BASE_Y - dy}A${R} ${R} 0 0 0 ${ex} ${BASE_Y - dy}`;  // under the bottom
+            let hash = 5381;
+            for (const ch of code) hash = ((hash * 33) ^ ch.charCodeAt(0)) >>> 0;
+            const pathId = "tp-" + hash.toString(36);
+            g.insertBefore(el("path", { id: pathId, d, fill: "none" }), text);
+            text.textContent = "";
+            const tp = el("textPath", { href: "#" + pathId, startOffset: "50%" });
+            tp.textContent = cfg.t;
+            text.appendChild(tp);
+          }
+          const def = { key: code, banner: "Text", name: `“${cfg.t}”`, els: [g], text: true, cfg };
+          defs.set(code, def);
+          measure(def);
+          return def;
         }
 
         // ---- Your own SVGs ---------------------------------------------------
@@ -1181,6 +1318,7 @@
             if (!tok) continue;
             const hidden = tok.startsWith("~");
             const [code, x, y, sc, r] = (hidden ? tok.slice(1) : tok).split("_");
+            if (code.startsWith("T")) textDef(code); // text: settings travel in the code itself
             if (!defs.has(code)) continue; // piece no longer exists: leave it out
             state.items.push({
               id: state.items.length + 1, key: code, hidden,
@@ -1332,6 +1470,7 @@
           $("#mc-in-y", ui.inspector).value = +it.y.toFixed(2);
           $("#mc-in-s", ui.inspector).value = Math.round(it.s * 100);
           $("#mc-in-r", ui.inspector).value = +(it.r || 0).toFixed(1);
+          renderTextControls(it);
         }
 
         function syncButtons() {
@@ -1719,7 +1858,14 @@
         function renderLibrary() {
           ui.library.replaceChildren();
 
-          // Your own SVGs first: always shown, so the Import button is easy to find
+          // Text first
+          const addTextBtn = h("button", { type: "button", class: "mc-addtext" }, "Add text");
+          addTextBtn.addEventListener("click", addText);
+          ui.library.append(h("section", { class: "mc-group" },
+            h("div", { class: "mc-group-head" }, h("h3", {}, "Text"), addTextBtn),
+            h("p", { class: "mc-upload-hint" }, "Straight or curved, in New Spirit or Manrope.")));
+
+          // Your own SVGs: always shown, so the Import button is easy to find
           const importBtn = h("button", { type: "button", class: "mc-import" }, "Import SVG");
           importBtn.addEventListener("click", () => filePick.click());
           const mine = [...defs.values()].filter((d) => d.upload);
@@ -1731,7 +1877,7 @@
 
           const groups = new Map(TYPES.map(([t]) => [t, new Map()]));
           defs.forEach((d) => {
-            if (d.upload) return; // listed above
+            if (d.upload || d.text) return; // listed above / not a library tile
             const bucket = groups.get(typeOf(d.name));
             const sig = signature(d);
             if (!bucket.has(sig)) bucket.set(sig, { d, sources: [] });
@@ -1788,6 +1934,72 @@
         action("#mc-in-reset", (it) => { it.x = 0; it.y = 0; it.s = 1; it.r = 0; updateItemTransform(it); commit(); });
         action("#mc-in-dup", (it) => duplicate(it.id));
         action("#mc-in-del", (it) => remove(it.id));
+
+        // ---- Text tool -------------------------------------------------------
+        const tx = {
+          box: $("#mc-text"), text: $("#mc-tx-text"), font: $("#mc-tx-font"), weight: $("#mc-tx-weight"),
+          size: $("#mc-tx-size"), ls: $("#mc-tx-ls"), bend: $("#mc-tx-bend"), bendOut: $("#mc-tx-bend-out"),
+          color: $("#mc-tx-color"), swatches: [...document.querySelectorAll(".mc-swatch[data-color]")],
+        };
+        function renderTextControls(it) {
+          const d = it && defs.get(it.key);
+          tx.box.hidden = !d?.text;
+          if (!d?.text) return;
+          const c = d.cfg;
+          if (document.activeElement !== tx.text) tx.text.value = c.t; // don't fight the caret while typing
+          tx.font.value = c.f;
+          tx.weight.replaceChildren(...Object.entries(TEXT_FONTS[c.f].weights).map(([w, label]) => {
+            const o = document.createElement("option");
+            o.value = w; o.textContent = label;
+            return o;
+          }));
+          tx.weight.value = String(c.w);
+          if (document.activeElement !== tx.size) tx.size.value = c.z;
+          if (document.activeElement !== tx.ls) tx.ls.value = c.l;
+          tx.bend.value = c.b;
+          tx.bendOut.value = c.b === 0 ? "Flat" : (c.b > 0 ? "↑ " : "↓ ") + Math.abs(c.b);
+          tx.color.value = c.c;
+          tx.swatches.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.color === c.c)));
+        }
+        // Change a text piece's settings. `final` = record an undo step (on change/blur);
+        // live edits (typing, dragging the curve) only redraw.
+        function updateText(patch, final) {
+          const it = itemById(selected);
+          const d = it && defs.get(it.key);
+          if (!d?.text) return;
+          const cfg = cleanText({ ...d.cfg, ...patch });
+          const code = encodeText(cfg);
+          if (code !== it.key) {
+            textDef(code, cfg);
+            it.key = code;
+            renderContent();
+            renderSelection();
+            renderLayers();
+            renderTextControls(it);
+            persist();
+          }
+          if (final) commit();
+        }
+        tx.text.addEventListener("input", () => tx.text.value.trim() && updateText({ t: tx.text.value }, false));
+        tx.text.addEventListener("change", () => updateText({ t: tx.text.value.trim() || "Text" }, true));
+        tx.font.addEventListener("change", () => updateText({ f: tx.font.value }, true));
+        tx.weight.addEventListener("change", () => updateText({ w: +tx.weight.value }, true));
+        tx.size.addEventListener("input", () => +tx.size.value >= 4 && updateText({ z: +tx.size.value }, false));
+        tx.size.addEventListener("change", () => updateText({ z: +tx.size.value }, true));
+        tx.ls.addEventListener("input", () => tx.ls.value !== "" && updateText({ l: +tx.ls.value }, false));
+        tx.ls.addEventListener("change", () => updateText({ l: +tx.ls.value }, true));
+        tx.bend.addEventListener("input", () => updateText({ b: +tx.bend.value }, false));
+        tx.bend.addEventListener("change", () => updateText({ b: +tx.bend.value }, true));
+        tx.color.addEventListener("input", () => updateText({ c: tx.color.value }, false));
+        tx.color.addEventListener("change", () => updateText({ c: tx.color.value }, true));
+        tx.swatches.forEach((b) => b.addEventListener("click", () => updateText({ c: b.dataset.color }, true)));
+
+        function addText() {
+          const def = textDef(encodeText(cleanText(TEXT_DEFAULT)));
+          addPiece(def.key);
+          if (matchMedia("(max-width: 760px)").matches) setTab("layers"); // phones: show the text controls
+          setTimeout(() => { tx.text.focus(); tx.text.select(); }, 0);
+        }
 
         // ---- Export ----------------------------------------------------------
         function compositionSVG() {
